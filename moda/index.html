@@ -703,7 +703,7 @@ const CITIES=[
  {id:'mlk',n:'Malkara',x:100,y:226,c:'#ffb300',ic:'aycicek',lv:1,pv:'tekirdag',t:1,mk:true},
  {id:'izm',n:'İzmir',x:94,y:386,c:'#4fb7ff',ic:'saat',lv:1,pv:'izmir',t:0},
  {id:'bur',n:'Bursa',x:205,y:296,c:'#7be0b4',ic:'cami',lv:3,pv:'bursa',t:1},
- {id:'edi',n:'Edirne',x:62,y:178,c:'#e8406a',ic:'cami',lv:4,pv:'edirne',t:1},
+ {id:'edi',n:'Edirne',x:84,y:167,c:'#e8406a',ic:'cami',lv:4,pv:'edirne',t:1},
  {id:'can',n:'Çanakkale',x:60,y:282,c:'#4fc3f7',ic:'kale',lv:6,pv:'canakkale',t:2},
  {id:'ank',n:'Ankara',x:377,y:315,c:'#8b5cff',ic:'anit',lv:8,pv:'ankara',t:2},
  {id:'esk',n:'Eskişehir',x:299,y:325,c:'#ff8fc8',ic:'saat',lv:9,pv:'eskisehir',t:2},
@@ -816,7 +816,7 @@ function flyZoom(tk,tx,ty){const k0=MZ.k,x0=MZ.cx,y0=MZ.cy,t0=performance.now(),
  $('#v-map').appendChild(zb);
  zb.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;SND.tap();const z=b.dataset.z,r=w.getBoundingClientRect();
   if(z==='in')zoomAt(1.8,r.left+r.width/2,r.top+r.height/2);else if(z==='out'){if(MZ.k/1.8<1.3)flyZoom(1,MZ.base.cx,MZ.base.cy);else zoomAt(1/1.8,r.left+r.width/2,r.top+r.height/2)}
-  else{const m=CI('mlk');flyZoom(30,m.x,m.y+1)}})})();
+  else{const m=CI('mlk');flyZoom(40,m.x,m.y+.7)}})})();
 
 addEventListener('resize',fitWorld);
 function renderMapUi(){const c=CI(S.city);$('#locPill').innerHTML=S.travel?`${I('plane')} ${CI(S.travel.from).n} → ${CI(S.travel.to).n}`:`${I('pin')} ${c.n}`;
@@ -1081,7 +1081,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='10';
+const APPV='11';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -1163,7 +1163,7 @@ async function cheatCheck(k){try{const b=await crypto.subtle.digest('SHA-256',ne
 /* =====================================================================
    MALKARA: yaklaşınca 3D binalar (gerçeğe yakın tahmini plan)
    ===================================================================== */
-const TOWN=(()=>{const O={x:100,y:226},S=1,rot=-.14,cs=Math.cos(rot),sn=Math.sin(rot);
+const TOWN=(()=>{const O={x:100,y:226},S=.7,rot=-.14,cs=Math.cos(rot),sn=Math.sin(rot);
  const P=(x,y)=>[O.x+(x*cs-y*sn)*S,O.y+(x*sn+y*cs)*S];
  /* caddeler: [noktalar], genişlik, ad */
  const roads=[
@@ -1223,7 +1223,7 @@ function renderTown(){const g=document.getElementById('town');if(!g)return;const
   L.push(s)});
  items.sort((p,q)=>p.y-q.y).forEach(it=>o+=it.f());
  /* etiketler */
- if(k>9){const fs=12*upp,ls=Math.min(1,(k-9)/4);
+ if(k>16){const fs=12*upp,ls=Math.min(1,(k-16)/5);
   L.forEach(s=>{const c=P(s.x,s.y);const tall=s.k==='cami'?4.6:s.k==='bel'?2.4:1.8;const y=c[1]-H(tall)-fs*.9;
    o+=`<g opacity="${ls}"><text x="${c[0]}" y="${y}" text-anchor="middle" font-size="${fs.toFixed(3)}" font-weight="800" fill="#4a2f8f" style="paint-order:stroke" stroke="#fff" stroke-width="${(3*upp).toFixed(3)}">${s.n}</text></g>`});
   T.roads.filter(r=>r.n).forEach(r=>{const m=r.p[Math.floor(r.p.length/2)],m2=r.p[Math.floor(r.p.length/2)+1]||r.p[r.p.length-1],c=P(...m),c2=P(...m2),ang=Math.atan2(c2[1]-c[1],c2[0]-c[0])*180/Math.PI;
