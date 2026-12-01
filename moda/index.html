@@ -5995,7 +5995,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='12';
+const APPV='13';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6143,6 +6143,7 @@ function drawTown(){let cv=$('#townCv');if(!cv)return;const k=MZ.k,ctx=cv.getCon
    const mx=b.cx+R2*1.5,my=b.cy,mh=hh*2.6+R2;ctx.fillStyle='#f4f0e8';ctx.fillRect(mx-R2*.12,my-mh,R2*.24,mh);ctx.fillStyle='#9fb2cc';ctx.beginPath();ctx.moveTo(mx-R2*.17,my-mh);ctx.lineTo(mx,my-mh-R2*.7);ctx.lineTo(mx+R2*.17,my-mh);ctx.fill()}}
  /* etiketler */
  ctx.globalAlpha=1;
+ ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font='600 11px system-ui,sans-serif';ctx.textAlign='right';ctx.fillStyle='rgba(74,47,143,.75)';ctx.fillText('Harita verisi © OpenStreetMap katkıcıları',F.cw-10,F.ch-10);ctx.restore();
  if(k>14){const fs=12*px,boxes=[];ctx.font=`800 ${fs}px system-ui,-apple-system,Segoe UI,sans-serif`;ctx.textAlign='center';ctx.lineWidth=3.5*px;ctx.strokeStyle='#fff';ctx.fillStyle='#4a2f8f';
   const maxL=k<30?8:k<60?22:60;let n2=0;
   for(const l of MKT.L){if(n2>=maxL)break;if(!vis(l.x,l.y,0))continue;const y=l.y-(l.h||0)*T-fs*.8,w=ctx.measureText(l.n).width;const bx=[l.x-w/2,y-fs,l.x+w/2,y+fs*.2];
