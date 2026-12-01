@@ -6,23 +6,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gezgin Moda">
-<meta name="theme-color" content="#1b1033">
+<meta name="theme-color" content="#7b5cd6">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>Gezgin Moda</title>
 <style>
-:root{--bg:#140b2a;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--mut:rgba(255,255,255,.62);--pink:#ff5fa8;--vio:#8b5cff;--gold:#ffd166;--ok:#4ade80}
+:root{--bg:#6a4bc4;--card:rgba(255,255,255,.16);--line:rgba(255,255,255,.26);--mut:rgba(255,255,255,.82);--pink:#ff5fa8;--vio:#8b5cff;--gold:#ffd166;--ok:#4ade80}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:manipulation;
- background:radial-gradient(1200px 800px at 15% 10%,#3b1d73 0%,transparent 60%),radial-gradient(900px 700px at 90% 90%,#5a1546 0%,transparent 60%),var(--bg)}
+ background:radial-gradient(1200px 800px at 15% 10%,#9a7bf0 0%,transparent 60%),radial-gradient(900px 700px at 90% 90%,#e57bbf 0%,transparent 60%),var(--bg)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .screen{position:fixed;inset:0;display:none;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .screen.on{display:flex}
-.glass{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.32)}
-.logo{font-weight:900;letter-spacing:-.5px;font-size:24px;background:linear-gradient(90deg,#ffd1e8,#ff5fa8 40%,#a78bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(40,10,90,.25)}
+.logo{font-weight:900;letter-spacing:-.5px;font-size:24px;color:#fff;text-shadow:0 2px 0 #ff5fa8,0 4px 14px rgba(120,40,160,.4)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;background:linear-gradient(135deg,#ff5fa8,#8b5cff);box-shadow:0 10px 24px rgba(255,95,168,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s}
 .btn:active{transform:scale(.96)}.btn.ghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}.btn.gold{background:linear-gradient(135deg,#ffd166,#ff8a5c);color:#2a1300}
 .btn[disabled]{opacity:.45;pointer-events:none}
@@ -34,7 +34,7 @@ h3{margin:16px 2px 10px;font-size:13px;letter-spacing:.5px;text-transform:upperc
 #create .left{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
 #create .right{flex:1.05;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 @media (orientation:portrait){#create{flex-direction:column}#create .left{flex:1}#create .right{flex:1.1}}
-.stagebg{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:radial-gradient(500px 360px at 50% 32%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#2a1757,#1a0f38 70%,#120a26)}
+.stagebg{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:radial-gradient(500px 360px at 50% 32%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#9d84ec,#7b62d6 70%,#6a50c6)}
 .stagebg:before{content:"";position:absolute;left:50%;bottom:9%;width:56%;height:8%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,95,168,.45),transparent)}
 .stagebg i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.1}}
@@ -108,7 +108,7 @@ h3{margin:16px 2px 10px;font-size:13px;letter-spacing:.5px;text-transform:upperc
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
 .chip.ok{background:rgba(74,222,128,.18);color:#86efac}.chip.gold{background:rgba(255,209,102,.16);color:var(--gold)}
 /* sayfa altı pencere */
-.sheet{position:fixed;left:50%;bottom:-110%;transform:translateX(-50%);width:min(560px,calc(94vw / var(--z,1)));max-height:calc(86vh / var(--z,1));overflow-y:auto;border-radius:28px;transition:bottom .35s cubic-bezier(.2,1,.3,1);z-index:20;background:rgba(30,18,60,.96)}
+.sheet{position:fixed;left:50%;bottom:-110%;transform:translateX(-50%);width:min(560px,calc(94vw / var(--z,1)));max-height:calc(86vh / var(--z,1));overflow-y:auto;border-radius:28px;transition:bottom .35s cubic-bezier(.2,1,.3,1);z-index:20;background:rgba(104,72,186,.97)}
 .sheet.on{bottom:max(14px,env(safe-area-inset-bottom))}
 .sheet .ban{height:140px;position:relative}.sheet .ban svg{width:100%;height:100%;display:block}
 .xbtn{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:3}
@@ -118,14 +118,14 @@ h3{margin:16px 2px 10px;font-size:13px;letter-spacing:.5px;text-transform:upperc
 .evc .ico .ic{width:26px;height:26px}
 .evc b{display:block}.evc .sm{display:block}
 .evc .go{margin-left:auto}
-.modal{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:rgba(10,5,25,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:rgba(40,20,80,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
 .modal.on{display:grid}
-.modal .box{width:min(460px,calc(94vw / var(--z,1)));max-height:calc(90vh / var(--z,1));overflow:auto;padding:24px;text-align:center;background:rgba(30,18,60,.97)}
+.modal .box{width:min(460px,calc(94vw / var(--z,1)));max-height:calc(90vh / var(--z,1));overflow:auto;padding:24px;text-align:center;background:rgba(104,72,186,.98)}
 .modal h2{margin:8px 0;font-size:26px}
 .modal p{color:var(--mut);font-weight:600;line-height:1.45}
 .big-ic{width:64px;height:64px;margin:0 auto;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#ff5fa8,#8b5cff)}
 .big-ic .ic{width:34px;height:34px}
-#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-180%);padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;transition:transform .35s cubic-bezier(.3,1.5,.6,1);background:rgba(30,18,60,.97);border:1px solid var(--line);pointer-events:none;max-width:calc(92vw / var(--z,1));text-align:center}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-180%);padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;transition:transform .35s cubic-bezier(.3,1.5,.6,1);background:rgba(104,72,186,.98);border:1px solid var(--line);pointer-events:none;max-width:calc(92vw / var(--z,1));text-align:center}
 #toast.on{transform:translate(-50%,0)}
 /* etkinlik / stil ekranı */
 #event{gap:12px}
@@ -173,9 +173,9 @@ button:disabled{cursor:not-allowed}
 /* ---- öğretici ---- */
 #tut{position:fixed;inset:0;z-index:80;display:none}
 #tut.on{display:block}
-#tut .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,4,25,.72),0 0 0 3px #ff5fa8,0 0 24px 6px rgba(255,95,168,.6);transition:all .35s cubic-bezier(.2,1,.3,1);pointer-events:none}
-#tut .hole.none{width:0!important;height:0!important;left:50%!important;top:45%!important;box-shadow:0 0 0 9999px rgba(10,4,25,.78)}
-#tut .tcard{position:absolute;width:min(380px,calc(92vw / var(--z,1)));padding:18px 18px 14px;border-radius:22px;background:rgba(30,18,60,.98);border:1px solid rgba(255,255,255,.18);transition:all .35s cubic-bezier(.2,1,.3,1);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#tut .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(30,14,60,.6),0 0 0 3px #ff5fa8,0 0 24px 6px rgba(255,95,168,.6);transition:all .35s cubic-bezier(.2,1,.3,1);pointer-events:none}
+#tut .hole.none{width:0!important;height:0!important;left:50%!important;top:45%!important;box-shadow:0 0 0 9999px rgba(30,14,60,.65)}
+#tut .tcard{position:absolute;width:min(380px,calc(92vw / var(--z,1)));padding:18px 18px 14px;border-radius:22px;background:rgba(104,72,186,.98);border:1px solid rgba(255,255,255,.18);transition:all .35s cubic-bezier(.2,1,.3,1);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 #tut .tcard h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;color:#fff}
 #tut .tcard h3 .ic{width:24px;height:24px;color:#ff8fc8}
 #tut .tcard p{margin:0 0 12px;font-size:15px;line-height:1.45;color:#e8defc}
@@ -601,7 +601,7 @@ const capF=t=>t[0].toLocaleUpperCase('tr')+t.slice(1);
 /* ---------- eşya erişimi ---------- */
 const CATOBJ={dress:DRESS,top:TOPS,bottom:BOTTOMS,shoes:SHOES,acc:ACC,hair:HAIR};
 const isPrem=it=>!!(it&&(it.lock||it.price));
-const premPrice=it=>it.price||[150,180,220,260][(it.n||'').length%4];
+const premPrice=it=>it.price?Math.max(1000,Math.round(it.price*8/250)*250):[1000,1250,1500,2000,2500][(it.n||'').length%5];
 const owns=(cat,k)=>{const it=CATOBJ[cat][k];return !isPrem(it)||S.owned.includes(cat+':'+k)};
 const baseKeys=cat=>Object.keys(CATOBJ[cat]).filter(k=>k!=='yok'&&!isPrem(CATOBJ[cat][k])&&k!=='pelerin');
 const ALLPREM=()=>Object.entries(CATOBJ).flatMap(([c,o])=>Object.keys(o).filter(k=>isPrem(o[k])).map(k=>c+':'+k));
@@ -722,21 +722,21 @@ function travelPos(){const t=S.travel;if(!t)return null;const a=CI(t.from),b=CI(
  const q=(p0,p1,p2)=>(1-k)*(1-k)*p0+2*k*(1-k)*p1+k*k*p2;return {x:q(a.x,mx,b.x),y:q(a.y,my,b.y),a,b,mx,my,k}}
 
 /* ---------- harita çizimi ---------- */
-function drawWorld(){const lv=lvlOf(S.fame);let o=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b6b"/><stop offset="1" stop-color="#2a1757"/></linearGradient>
+function drawWorld(){const lv=lvlOf(S.fame);let o=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fe8"/><stop offset="1" stop-color="#7a6ee0"/></linearGradient>
  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3fa3"/><stop offset="1" stop-color="#3b2575"/></linearGradient>
  <radialGradient id="glow"><stop offset="0" stop-color="#ff5fa8" stop-opacity=".5"/><stop offset="1" stop-color="#ff5fa8" stop-opacity="0"/></radialGradient>
  <clipPath id="avc"><circle r="17"/></clipPath></defs><rect x="-300" y="-300" width="1600" height="1220" fill="url(#sea)"/>`;
  for(let i=0;i<40;i++)o+=`<path d="M${-220+(i%16)*90} ${-260+Math.floor(i/4)*120+(i%3)*30} q30 -10 60 0 t60 0" stroke="#fff" stroke-width="2" fill="none" opacity=".07"/>`;
  const lit=new Set(CITIES.filter(c=>c.lv<=lv).map(c=>c.pv));
- o+=`<g stroke-linejoin="round">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#7a4fd0':lit.has(k)?'#6446b8':'#4a2f8f'}" stroke="#9c86ee" stroke-width="1" stroke-opacity=".45"/>`).join('')}</g>
+ o+=`<g stroke-linejoin="round">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#c58cf0':lit.has(k)?'#c9b8fa':'#9c88e2'}" stroke="#fff" stroke-width="1" stroke-opacity=".45"/>`).join('')}</g>
  <g font-weight="800" font-size="22" fill="#fff" opacity=".22" font-style="italic" text-anchor="middle"><text x="470" y="150">Karadeniz</text><text x="420" y="590">Akdeniz</text><text x="30" y="330" transform="rotate(-70 30 330)">Ege Denizi</text></g>`;
  const cur=CI(S.city);
  CITIES.forEach(c=>{if(c.id===S.city)return;const mx=(cur.x+c.x)/2,my=Math.min(cur.y,c.y)-70;o+=`<path d="M${cur.x} ${cur.y} Q${mx} ${my} ${c.x} ${c.y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 7" fill="none" opacity="${c.lv<=lv?.22:.08}"/>`});
  CITIES.forEach((c,i)=>{const open=c.lv<=lv,ev=open?cityEvents(i):[],here=c.id===S.city&&!S.travel;
   o+=`<g class="pin" data-i="${i}" transform="translate(${c.x} ${c.y})" opacity="${open?1:.55}">${c.home?'<circle r="46" fill="url(#glow)"/>':''}<circle class="halo" r="10" fill="${open?c.c:'#64748b'}" opacity=".45"/>
    <g transform="translate(0 -4)">${landmark(c.ic,open?c.c:'#94a3b8')}</g><circle r="7" fill="${open?c.c:'#64748b'}" stroke="#fff" stroke-width="2.5"/>
-   <text y="23" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="#1b1033" stroke-width="4">${c.n}</text>
-   ${!open?`<g transform="translate(-12 -62)"><rect width="24" height="24" rx="12" fill="#1b1033" stroke="#94a3b8"/>${ICS('lock',5,5,14,'#cbd5e1')}</g>`:''}
+   <text y="23" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="#4a2f8f" stroke-width="4">${c.n}</text>
+   ${!open?`<g transform="translate(-12 -62)"><rect width="24" height="24" rx="12" fill="#5a3fa8" stroke="#94a3b8"/>${ICS('lock',5,5,14,'#cbd5e1')}</g>`:''}
    ${open&&ev.length?`<g class="bob" transform="translate(14 -50)"><rect x="-2" y="-16" rx="12" width="${ev.length*24+8}" height="26" fill="#fff"/>${ev.map((e,k)=>{const dn=S.done[e.id]!==undefined;return dn?ICS('check',3+k*24,-13,20,'#22c55e'):ICS(EVT[e.t].ic,3+k*24,-13,20,'#8b5cff')}).join('')}</g>`:''}
    ${here?`<g transform="translate(-30 -16)"><circle r="19" fill="#fff"/><g clip-path="url(#avc)"><rect x="-17" y="-17" width="34" height="34" fill="#ffd1e8"/><svg x="-17" y="-17" width="34" height="34" viewBox="86 40 128 140">${doll(CH)}</svg></g><circle r="17" fill="none" stroke="#ff5fa8" stroke-width="3"/></g>`:''}</g>`});
  const tp=travelPos();
@@ -753,7 +753,7 @@ function openCity(i){const c=CITIES[i],lv=lvlOf(S.fame);SND.tap();
  if(c.lv>lv){sheet(`<div class="in"><h2 class="title">${c.n}</h2><p class="mut">Bu şehir <b>Seviye ${c.lv}</b>'de açılıyor. Etkinliklerde stil yaparak ün kazan!</p><button class="btn ghost" data-close style="width:100%">Tamam</button></div>`);return}
  const ev=cityEvents(i),here=S.city===c.id&&!S.travel,from=CI(S.city);
  let h=`<div class="ban"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.c}"/><stop offset="1" stop-color="#2a1757"/></linearGradient></defs>
-  <rect width="400" height="140" fill="url(#bn)"/>${Array.from({length:12},(_,k)=>`<rect x="${k*34}" y="${55+((k*37)%45)}" width="28" height="120" fill="#1b1033" opacity="${.22+(k%3)*.1}"/>`).join('')}
+  <rect width="400" height="140" fill="url(#bn)"/>${Array.from({length:12},(_,k)=>`<rect x="${k*34}" y="${55+((k*37)%45)}" width="28" height="120" fill="#3b2575" opacity="${.22+(k%3)*.1}"/>`).join('')}
   <g transform="translate(330 132) scale(2.2)">${landmark(c.ic,'#fff')}</g></svg><button class="xbtn" data-close>${I('x')}</button></div><div class="in">
   <div class="row"><h2 class="title" style="margin:0">${c.n}</h2>${c.home?`<span class="chip gold">${I('home')} Evin</span>`:''}${here?`<span class="chip ok">${I('pin')} Buradasın</span>`:''}</div>
   <p class="sm" style="margin:4px 0 0">Bugünün işleri · yarın hepsi değişecek</p>`;
@@ -818,8 +818,8 @@ $('#evDone').onclick=()=>{const done=EV.reqs.filter(q=>q.ok()).length,n=EV.reqs.
    BÖLGE VE DÜKKÂNLAR (gerçek zamanlı)
    ===================================================================== */
 const SHOPT={
- cicek:{n:'Çiçekçi',cost:500,inc:60,c:'#7be0b4',sign:'ÇİÇEK'},kafe:{n:'Kafe',cost:650,inc:75,c:'#c8a27c',sign:'KAFE'},pastane:{n:'Pastane',cost:800,inc:90,c:'#ff9ccf',sign:'PASTA'},
- butik:{n:'Butik',cost:1000,inc:110,c:'#ff5fa8',sign:'BUTİK'},kuafor:{n:'Kuaför',cost:1300,inc:135,c:'#8b5cff',sign:'KUAFÖR'},taki:{n:'Takı Dükkânı',cost:1800,inc:175,c:'#ffd166',sign:'TAKI'}};
+ cicek:{n:'Çiçekçi',cost:2000,inc:90,c:'#7be0b4',sign:'ÇİÇEK'},kafe:{n:'Kafe',cost:2500,inc:110,c:'#c8a27c',sign:'KAFE'},pastane:{n:'Pastane',cost:3000,inc:130,c:'#ff9ccf',sign:'PASTA'},
+ butik:{n:'Butik',cost:4000,inc:160,c:'#ff5fa8',sign:'BUTİK'},kuafor:{n:'Kuaför',cost:5000,inc:200,c:'#8b5cff',sign:'KUAFÖR'},taki:{n:'Takı Dükkânı',cost:7000,inc:260,c:'#ffd166',sign:'TAKI'}};
 const PLOTLV=[1,1,2,3,4,6],CAPH=8,MAXL=5;
 const rate=s=>3+s.lvl*1.5;                 /* saatte harcanan stok */
 const stockMax=s=>16+s.lvl*8;
@@ -828,7 +828,7 @@ const upCost=s=>Math.round(SHOPT[s.type].cost*(.8+s.lvl*.7));
 const unitCost=s=>Math.max(2,Math.round(SHOPT[s.type].inc/14));
 function accrue(s){const now=Date.now(),h=Math.min(CAPH,(now-s.last)/36e5);if(h<=0){s.last=now;return}
  const can=Math.min(h,s.stock/rate(s));s.pend=(s.pend||0)+incomeH(s)*can;s.stock=Math.max(0,s.stock-can*rate(s));s.pend=Math.min(s.pend,incomeH(s)*CAPH);s.last=now}
-function shopArt(t,lvl){const T=SHOPT[t],c=T.c,d=shade(c,.75);let o=`<rect width="200" height="96" fill="#2a1757"/><rect x="18" y="26" width="164" height="70" fill="#fff6fb"/>
+function shopArt(t,lvl){const T=SHOPT[t],c=T.c,d=shade(c,.75);let o=`<rect width="200" height="96" fill="#8f7ae0"/><rect x="18" y="26" width="164" height="70" fill="#fff6fb"/>
  <rect x="18" y="26" width="164" height="70" fill="none" stroke="${d}" stroke-width="3"/>`;
  for(let i=0;i<8;i++)o+=`<path d="M${18+i*20.5} 26 h20.5 v12 a10.25 10 0 01-20.5 0z" fill="${i%2?'#fff':c}" stroke="${d}" stroke-width="1.5"/>`;
  o+=`<rect x="60" y="6" width="80" height="18" rx="6" fill="${c}" stroke="${d}" stroke-width="2"/><text x="100" y="19.5" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="system-ui">${T.sign}</text>
@@ -875,7 +875,7 @@ function renderShop(){const items=vitrin(),left=(()=>{const n=new Date(),m=new D
  let h=`<div class="row"><div><h2 class="title">Günün Vitrini</h2><span class="sm">${I('clock')} Yenilenmesine ${fmtT(left)} · Kaçırırsan uzun süre gelmeyebilir!</span></div></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px">`;
  items.forEach(x=>{const [c,k]=x.split(':'),it=CATOBJ[c][k],own=S.owned.includes(x),pr=premPrice(it);
   h+=`<button class="it ${own?'on':''}" style="aspect-ratio:1/1.2" data-a="${own?'':'buy'}" data-v="${x}">${thumbOf(c,k,CH)}<span>${it.n}<br>${own?'Senin':`<b style="color:#b45309">${fmt(pr)} altın</b>`}</span></button>`});
- h+=`</div><h3>Elmas bozdur</h3><div class="card row"><span>${I('gem')} 1 elmas = 120 altın</span><div class="sp"></div><button class="btn gold" data-a="gem2coin" ${S.gems<1?'disabled':''}>Bozdur</button></div>`;
+ h+=`</div><h3>Elmas bozdur</h3><div class="card row"><span>${I('gem')} 1 elmas = 300 altın</span><div class="sp"></div><button class="btn gold" data-a="gem2coin" ${S.gems<1?'disabled':''}>Bozdur</button></div>`;
  $('#shopBody').innerHTML=h}
 function buy(x){const [c,k]=x.split(':'),it=CATOBJ[c][k],pr=premPrice(it);if(S.owned.includes(x))return;if(S.coins<pr){SND.no();toast(`${fmt(pr)} altın lazım`);return}
  S.coins-=pr;S.owned.push(x);save();SND.win();toast(`${it.n} gardırobuna eklendi!`);renderHud();renderShop()}
@@ -983,7 +983,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){close
   case 'buildMenu':buildMenu(+v);break;
   case 'build':case 'collect':case 'collectAll':case 'restock':case 'upgrade':shopAct(a,v);break;
   case 'buy':buy(v);break;
-  case 'gem2coin':if(S.gems>0){S.gems--;addCoins(120);renderShop()}break;
+  case 'gem2coin':if(S.gems>0){S.gems--;addCoins(300);renderShop()}break;
   case 'copyCode':navigator.clipboard&&navigator.clipboard.writeText(S.code).then(()=>toast('Kod kopyalandı'));break;
   case 'copyRec':navigator.clipboard&&navigator.clipboard.writeText(S.recKey).then(()=>toast('Kurtarma kodu kopyalandı'));break;
   case 'addFriend':addFriend($('#fcode').value);break;
@@ -1004,7 +1004,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='3';
+const APPV='5';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
