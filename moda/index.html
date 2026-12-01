@@ -11,6 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>Gezgin Moda</title>
+<script>try{if(localStorage.getItem('moda-tercih')==='eski'&&!location.search.includes('yeni'))location.replace('eski.html')}catch(e){}</script>
 <style>
 :root{--bg:#6a4bc4;--card:rgba(255,255,255,.16);--line:rgba(255,255,255,.26);--mut:rgba(255,255,255,.82);--pink:#ff5fa8;--vio:#8b5cff;--gold:#ffd166;--ok:#4ade80}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -183,6 +184,7 @@ button:disabled{cursor:not-allowed}
 #tut .dots{display:flex;gap:4px;flex:1}#tut .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.25)}#tut .dots i.on{background:#ff5fa8;width:16px}
 #tut .skip{background:none;border:0;color:#b9a8e6;font-weight:700;font-size:14px;padding:8px}
 #helpBtn{border:0;color:#fff;cursor:pointer}#helpBtn .ic{width:18px;height:18px}
+#oldBtn{color:#fff;text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
@@ -204,6 +206,7 @@ button:disabled{cursor:not-allowed}
  <div class="hud">
   <div class="me glass" id="meBtn"><div class="av" id="miniAv"></div><div><b id="hudName"></b><small id="hudLvl"></small><div class="lvl"><i id="hudBar"></i></div></div></div>
   <div class="sp"></div>
+  <a class="pill glass" id="oldBtn" href="eski.html" title="Eski Moda Dünyası">Eski oyun</a>
   <button class="pill glass" id="helpBtn" title="Nasıl oynanır?"></button>
   <div class="pill glass fire" id="pStreak"></div>
   <div class="pill glass gem" id="pGem"></div>
@@ -1004,7 +1007,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='6';
+const APPV='7';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
