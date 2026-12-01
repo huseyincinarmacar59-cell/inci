@@ -939,7 +939,7 @@ async function renderFriends(){const el=$('#friendsBody');
  if(!$('#flist'))return;$('#flist').innerHTML=rows.map(({f,p})=>p?`<div class="fr"><div class="av"><svg viewBox="86 40 128 140">${doll(p.char)}</svg></div><div><b>${esc(p.name)}</b><div class="sm">Seviye ${p.lvl||1} · ${(CI(p.city)||CITIES[0]).n}</div></div><div class="sp"></div>
   <button class="btn ghost" data-a="visit" data-v="${f.u}" style="padding:9px 12px">${I('home')}</button><button class="btn" data-a="gift" data-v="${f.u}" style="padding:9px 12px" ${S.sentGift[f.u]===dayNum()?'disabled':''}>${I('gift')}</button></div>`
   :`<div class="fr"><div class="av"></div><div><b>${f.code}</b><div class="sm">Bilgi alınamadı</div></div></div>`).join('')}
-async function restore(k){k=(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==12){toast('Kurtarma kodu 12 karakter');return}if(!DB){toast('İnternet yok');return}
+async function restore(k){k=(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(await cheatCheck(k))return;if(k.length!==12){toast('Kurtarma kodu 12 karakter');return}if(!DB){toast('İnternet yok');return}
  try{const v=(await DB.ref('backups/'+k).get()).val();if(!v){SND.no();toast('Bu kodla yedek bulunamadı');return}
   modal(`<div class="big-ic">${I('key')}</div><h2>Yedek bulundu</h2><p>${new Date(v.t).toLocaleString('tr-TR')} tarihli kayıt yüklensin mi? Bu cihazdaki kayıt değişecek.</p><div class="row"><button class="btn ghost" data-close style="flex:1">Vazgeç</button><button class="btn" id="doRestore" style="flex:1">Yükle</button></div>`);
   $('#doRestore').onclick=()=>{localStorage.setItem(KEY,v.s);location.reload()}}catch(e){toast('Bağlanılamadı')}}
@@ -1004,7 +1004,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='5';
+const APPV='6';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -1073,6 +1073,14 @@ addEventListener('resize',()=>{if(TUT)setTimeout(tutShow,60)});
 $('#helpBtn').innerHTML=I('help');$('#helpBtn').onclick=()=>{SND.tap();startTut()};
 /* öğreticiyi görmemiş eski kayıtlar için */
 if(S.name&&!S.tutDone)setTimeout(startTut,600);
+
+/* ---------- gizli kod: her şey açık ---------- */
+async function cheatCheck(k){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(h!=='bd696527a178d82ef01a39381241a1f9565a17fe79cc378cccb80c73cbd9a2ec')return false}catch(e){return false}
+ S.coins=999999;S.gems=9999;S.fame=Math.max(S.fame,6000);S.owned=ALLPREM();S.visited=CITIES.map(c=>c.id);
+ const types=Object.keys(SHOPT);S.shops=S.shops.map((x,i)=>{const s={type:x?x.type:types[i%types.length],lvl:MAXL,pend:0,last:Date.now()};s.stock=stockMax(s);return s});
+ saveNow();renderAll();SND.win();modal(`<div class="big-ic">${I('key')}</div><h2>Her şey açıldı!</h2><p>999.999 altın, 9.999 elmas, Seviye ${lvlOf(S.fame)}, tüm şehirler, tüm özel kıyafetler ve 6 dükkânın hepsi en üst seviyede.</p><button class="btn" data-close style="width:100%">Süper</button>`);
+ const r=$('#rcode');if(r)r.value='';return true}
 </script>
 </body>
 </html>
