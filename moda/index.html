@@ -169,6 +169,20 @@ button:disabled{cursor:not-allowed}
 .nav button{position:relative}.nav .kbd{position:absolute;top:5px;right:10px;margin:0}
 .kbd{display:inline-block;font-size:11px;font-weight:800;opacity:.55;border:1px solid currentColor;border-radius:5px;padding:0 4px;margin-left:4px}
 @media not all and (hover:hover) and (pointer:fine){.kbd{display:none}}
+
+/* ---- öğretici ---- */
+#tut{position:fixed;inset:0;z-index:80;display:none}
+#tut.on{display:block}
+#tut .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,4,25,.72),0 0 0 3px #ff5fa8,0 0 24px 6px rgba(255,95,168,.6);transition:all .35s cubic-bezier(.2,1,.3,1);pointer-events:none}
+#tut .hole.none{width:0!important;height:0!important;left:50%!important;top:45%!important;box-shadow:0 0 0 9999px rgba(10,4,25,.78)}
+#tut .tcard{position:absolute;width:min(380px,calc(92vw / var(--z,1)));padding:18px 18px 14px;border-radius:22px;background:rgba(30,18,60,.98);border:1px solid rgba(255,255,255,.18);transition:all .35s cubic-bezier(.2,1,.3,1);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#tut .tcard h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;color:#fff}
+#tut .tcard h3 .ic{width:24px;height:24px;color:#ff8fc8}
+#tut .tcard p{margin:0 0 12px;font-size:15px;line-height:1.45;color:#e8defc}
+#tut .tcard .tf{display:flex;align-items:center;gap:8px}
+#tut .dots{display:flex;gap:4px;flex:1}#tut .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.25)}#tut .dots i.on{background:#ff5fa8;width:16px}
+#tut .skip{background:none;border:0;color:#b9a8e6;font-weight:700;font-size:14px;padding:8px}
+#helpBtn{border:0;color:#fff;cursor:pointer}#helpBtn .ic{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -190,6 +204,7 @@ button:disabled{cursor:not-allowed}
  <div class="hud">
   <div class="me glass" id="meBtn"><div class="av" id="miniAv"></div><div><b id="hudName"></b><small id="hudLvl"></small><div class="lvl"><i id="hudBar"></i></div></div></div>
   <div class="sp"></div>
+  <button class="pill glass" id="helpBtn" title="Nasıl oynanır?"></button>
   <div class="pill glass fire" id="pStreak"></div>
   <div class="pill glass gem" id="pGem"></div>
   <div class="pill glass coin" id="pCoin"></div>
@@ -221,6 +236,7 @@ button:disabled{cursor:not-allowed}
 
 <div class="sheet glass" id="sheet"></div>
 <div class="modal" id="modal"><div class="box glass" id="modalBox"></div></div>
+<div id="tut"><div class="hole"></div><div class="tcard glass"></div></div>
 <div id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -559,6 +575,7 @@ const ICONS={
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/>',
  send:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.8-2.5 2-2.5 4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'};
 const I=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
 const ICS=(n,x,y,s,col)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
@@ -669,7 +686,7 @@ $('#rndBtn').onclick=()=>{const r=Math.random,p=a=>a[Math.floor(r()*a.length)];
 function openCreate(edit){editMode=edit;show('create');$('#nameRow').style.display=edit?'none':'';$('#createGo').innerHTML=edit?I('check')+' Kaydet':I('plane')+' Dünyaya Çık';
  $('#nameIn').value=S.name||'';renderCreate()}
 $('#createGo').onclick=()=>{if(!editMode){const n=$('#nameIn').value.trim();if(!n){toast('Önce adını yaz');$('#nameIn').focus();return}S.name=n.slice(0,16)}
- S.char=CH;save();SND.ok();openMain();if(!editMode)setTimeout(()=>modal(`<div class="big-ic">${I('plane')}</div><h2>Dünya senin, ${esc(S.name)}!</h2><p>Haritadaki şehirlere dokun. Her gün farklı şehirlerde konserler, defileler ve çekimler oluyor; kaçırdığın iş bir daha aynı gelmez. İstanbul'daki bölgende dükkân açıp para kazan, arkadaşlarını ekle.</p><button class="btn" data-close style="width:100%">Hadi başlayalım</button>`),400)};
+ S.char=CH;save();SND.ok();openMain();if(!editMode){setTimeout(()=>startTut(),500)}else if(0)setTimeout(()=>modal(`<div class="big-ic">${I('plane')}</div><h2>Dünya senin, ${esc(S.name)}!</h2><p>Haritadaki şehirlere dokun. Her gün farklı şehirlerde konserler, defileler ve çekimler oluyor; kaçırdığın iş bir daha aynı gelmez. İstanbul'daki bölgende dükkân açıp para kazan, arkadaşlarını ekle.</p><button class="btn" data-close style="width:100%">Hadi başlayalım</button>`),400)};
 
 /* =====================================================================
    ŞEHİRLER VE GÜNLÜK ETKİNLİKLER
@@ -743,7 +760,7 @@ function openCity(i){const c=CITIES[i],lv=lvlOf(S.fame);SND.tap();
  ev.forEach(e=>{const E=EVT[e.t],st=S.done[e.id];h+=`<div class="evc"><div class="ico">${I(E.ic)}</div><div><b>${e.n}</b><span class="sm">${E.desc} · ${fmt(E.pay)}+ altın</span></div>
   ${st!==undefined?`<span class="chip ok go">${I('check')} ${'★'.repeat(st)}</span>`:here?`<button class="btn go" data-a="event" data-v="${i}:${ev.indexOf(e)}" style="padding:10px 16px">Başla</button>`:`<span class="chip go">${I('lock')} Orada değilsin</span>`}</div>`});
  if(c.home)h+=`<button class="btn ghost" data-a="nav" data-v="region" style="width:100%;margin-top:14px">${I('store')} Bölgeme git</button>`;
- if(!here&&!S.travel){const ms=flightMs(from,c),cost=flightCost(from,c);h+=`<button class="btn" data-a="fly" data-v="${c.id}" style="width:100%;margin-top:14px">${I('plane')} Uç · ${fmtT(ms)} · ${cost} altın</button>`}
+ if(!here&&!S.travel){const ms=flightMs(from,c),cost=flightCost(from,c);h+=`<button class="btn" data-a="fly" data-v="${c.id}" style="width:100%;margin-top:14px">${I('plane')} Yolculuk · ${fmtT(ms)} · ${cost} altın</button>`}
  if(S.travel)h+=`<p class="sm" style="text-align:center;margin-top:14px">Şu an yoldasın, inince başka yere uçabilirsin.</p>`;
  sheet(h+'</div>')}
 function fly(id){const a=CI(S.city),b=CI(id),cost=flightCost(a,b);if(S.coins<cost){SND.no();toast(`Bilet için ${cost} altın lazım`);return}
@@ -753,7 +770,7 @@ function arrive(){const t=S.travel;if(!t)return;S.city=t.to;S.travel=null;if(!S.
 /* =====================================================================
    ETKİNLİK: STİL GÖREVİ
    ===================================================================== */
-let EV=null,ecat='dress';
+let EV=null,ecat='dress',TUT=null;
 const CLN={'#ff5fa2':'pembe','#ff9ccf':'açık pembe','#c78bff':'mor','#7ec8ff':'mavi','#7be0b4':'yeşil','#ffe066':'sarı','#ff8a5c':'turuncu','#e8406a':'kırmızı','#ffffff':'beyaz','#3b3b58':'lacivert'};
 const LIPN={'#e8406a':'kırmızı','#ff7aa8':'pembe','#c2185b':'koyu pembe','#ff8a5c':'mercan','#9b4dca':'mor'};
 const SHN={'#c78bff':'mor','#7ec8ff':'mavi','#ff9ccf':'pembe','#7be0b4':'yeşil','#ffd23f':'sarı'};
@@ -978,16 +995,16 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').cl
 /* ---------- zaman döngüsü ---------- */
 function tick(){if(S.travel&&Date.now()>=S.travel.end)arrive();
  if(view==='map'&&$('#main').classList.contains('on')){if(S.travel){drawWorld();const t=$('#tLeft');if(t)t.textContent=fmtT(S.travel.end-Date.now())}}
- const d=dayNum();if(S.name&&S.lastDay!==d){dailyCheck();if(view==='map')drawWorld()}}
+ const d=dayNum();if(S.name&&S.lastDay!==d&&!TUT&&S.tutDone){dailyCheck();if(view==='map')drawWorld()}}
 setInterval(tick,1000);
 setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='region')renderRegion()}},30000);
 
 /* ---------- başlat ---------- */
 fbInit();
-if(S.name){openMain();dailyCheck()}else openCreate(false);
+if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='2';
+const APPV='3';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -1006,6 +1023,56 @@ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLower
  if(tag==='input'||e.ctrlKey||e.metaKey||e.altKey)return;
  if($('#main').classList.contains('on')&&!$('#modal').classList.contains('on')){const n=+e.key;if(n>=1&&n<=NAV.length){closeSheet();SND.tap();setView(NAV[n-1][0])}}});
 if(PC){const _rn=renderNav;renderNav=function(){_rn();document.querySelectorAll('#nav [data-nav]').forEach((b,i)=>{if(!b.querySelector('.kbd'))b.insertAdjacentHTML('beforeend',`<span class="kbd">${i+1}</span>`)})};renderNav()}
+
+/* =====================================================================
+   ÖĞRETİCİ (ilk açılışta + ? düğmesi)
+   ===================================================================== */
+const TSTEPS=[
+ {ic:'sparkle',t:'Gezgin Moda\'ya hoş geldin!',p:'Burada ünlü bir stilistsin. Türkiye\'yi gezip şarkıcıları, mankenleri ve kapak yüzlerini hazırlıyor, kendi dükkânlarını işletiyorsun. Hikâye yok, sıra yok: ne zaman ne yapacağına sen karar verirsin. Hızlıca her şeyi göstereyim.'},
+ {el:'#meBtn',ic:'star',t:'Profilin',p:'Adın, seviyen ve ün çubuğun burada. Stil işleri yaptıkça ün kazanırsın, çubuk dolunca seviye atlarsın. Seviye atladıkça yeni şehirler ve yeni dükkân arsaları açılır. Buraya dokunursan kıyafetini değiştirirsin.'},
+ {el:'#pCoin',ic:'coin',t:'Altın',p:'Oyunun parası. İşlerden ve dükkânlarından kazanırsın; yolculuk bileti, dükkân, stok ve vitrin kıyafetleri için harcarsın.'},
+ {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
+ {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
+ {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır: İzmir, Bursa, Ankara, Antalya, Bodrum, Kapadokya, Trabzon, Gaziantep...'},
+ {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. İşler <b>her gün değişir</b>; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
+ {el:'#locPill',view:'map',ic:'plane',t:'Neredesin?',p:'Bir işi yapmak için o şehirde olman lazım. Başka bir şehre dokunup <b>Yolculuk</b> dersen bilet alırsın; yolculuk gerçek zamanlı sürer (1-4 dakika). Oyunu kapatsan da devam eder, açınca oraya varmış olursun.'},
+ {ic:'dress',t:'Stil işi nasıl yapılır?',p:'İşe girince solda sanatçıyı, yukarıda da <b>isteklerini</b> görürsün (ör. "Yazlık elbise", "Pembe ruj"). Alttaki kıyafet ve makyajlarla onu giydir; yapılan istek yeşile döner. "Hazır, gönder!" deyince yıldız alırsın: 3 yıldız = en çok altın, ün, 1 elmas ve <b>özel kıyafet hediye şansı</b>.'},
+ {el:'#nav [data-nav="region"]',ic:'store',t:'Bölgem: dükkânların',p:'İstanbul\'daki Moda Sokağı senin. Boş arsaya butik, kafe, kuaför, pastane, çiçekçi ya da takıcı açarsın. Dükkânlar <b>sen yokken de satış yapar</b> ama stok bittikçe durur. Ara ara gelip kasayı topla, stok al, dükkânı geliştir. Kasa en fazla 8 saatlik para biriktirir.'},
+ {el:'#nav [data-nav="ward"]',ic:'hanger',t:'Gardırop',p:'Kendi karakterini istediğin zaman değiştirirsin. Vitrinden aldığın ya da işlerden kazandığın özel kıyafetler de burada çıkar.'},
+ {el:'#nav [data-nav="shop"]',ic:'bag',t:'Günün Vitrini',p:'Her gece yenilenen özel kıyafetler. Beğendiğini kaçırma, aynı eşya uzun süre tekrar gelmeyebilir. Fazla elmasını burada altına bozdurabilirsin.'},
+ {el:'#nav [data-nav="album"]',ic:'photo',t:'Albüm',p:'Yaptığın her stil işinin fotoğrafı burada saklanır. Gezdiğin şehirleri ve topladığın özel eşyaları da görürsün. Hepsini toplamaya çalış!'},
+ {el:'#nav [data-nav="friends"]',ic:'users',t:'Arkadaşlar ve kayıt güvenliği',p:'Kendi kodunu paylaş, arkadaşının kodunu ekle. Birbirinizin dükkânlarını gezip her gün hediye altın gönderebilirsiniz. Burada bir de <b>kurtarma kodu</b> var: onu mutlaka bir yere yaz, kayıt silinirse oyununu onunla geri getirirsin.'},
+ {el:'#helpBtn',ic:'help',t:'Hepsi bu kadar!',p:'Bu anlatımı tekrar görmek istersen bu soru işaretine dokunman yeterli. Şimdi İstanbul\'a dokun ve ilk işine başla. İyi eğlenceler!'}];
+const tutEl=$('#tut');
+function startTut(){closeSheet();$('#modal').classList.remove('on');if(!$('#main').classList.contains('on'))openMain();TUT={i:0};tutEl.classList.add('on');tutShow()}
+function endTut(){tutEl.classList.remove('on');TUT=null;S.tutDone=1;save();if(view!=='map')setView('map');if(S.lastDay!==dayNum())dailyCheck()}
+function tutShow(){const st=TSTEPS[TUT.i],hole=tutEl.querySelector('.hole'),card=tutEl.querySelector('.tcard');
+ if(st.view&&view!==st.view)setView(st.view);
+ const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
+ const vw=innerWidth/(document.documentElement.style.zoom?z:1),vh=innerHeight/(document.documentElement.style.zoom?z:1);
+ const last=TUT.i===TSTEPS.length-1;
+ card.innerHTML=`<h3>${I(st.ic)} ${st.t}</h3><p>${st.p}</p><div class="tf"><div class="dots">${TSTEPS.map((_,k)=>`<i class="${k===TUT.i?'on':''}"></i>`).join('')}</div>
+  ${last?'':`<button class="skip" data-t="skip">Geç</button>`}${TUT.i?`<button class="btn ghost" data-t="prev" style="padding:9px 12px">${I('back')}</button>`:''}<button class="btn" data-t="next" style="padding:9px 16px">${last?'Başla!':'İleri'}</button></div>`;
+ requestAnimationFrame(()=>{const el=st.el&&document.querySelector(st.el);const cw=card.offsetWidth,ch=card.offsetHeight;
+  if(!el){hole.classList.add('none');card.style.left=(vw-cw)/2+'px';card.style.top=Math.max(12,(vh-ch)/2)+'px';return}
+  hole.classList.remove('none');let r=el.getBoundingClientRect();
+  /* yakınlaştırma varsa koordinatları CSS pikseline çevir */
+  const k=probeScale();let x=r.left/k,y=r.top/k,w=r.width/k,h=r.height/k;const pad=st.pad||8;
+  if(st.pad){const cx=x+w/2,cy=y+h/2;w=h=pad*2;x=cx-pad;y=cy-pad-14}
+  x=Math.max(4,x-(st.pad?0:pad));y=Math.max(4,y-(st.pad?0:pad));w=Math.min(vw-x-4,w+(st.pad?0:pad*2));h=Math.min(vh-y-4,h+(st.pad?0:pad*2));
+  Object.assign(hole.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  let cy=y+h+14;if(cy+ch>vh-8)cy=y-ch-14;if(cy<8)cy=Math.max(8,(vh-ch)/2);if(h>vh*.6)cy=Math.max(8,y+h/2-ch/2);
+  let cx=Math.min(vw-cw-10,Math.max(10,x+w/2-cw/2));card.style.left=cx+'px';card.style.top=cy+'px'})}
+/* getBoundingClientRect ile CSS konumu arasındaki oranı ölç (tarayıcılar zoom'u farklı işliyor) */
+function probeScale(){const d=document.createElement('div');d.style.cssText='position:fixed;left:100px;top:0;width:1px;height:1px';document.body.appendChild(d);const k=d.getBoundingClientRect().left/100;d.remove();return k||1}
+tutEl.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;SND.tap();const t=b.dataset.t;
+ if(t==='skip'){endTut();return}if(t==='prev'){TUT.i=Math.max(0,TUT.i-1);tutShow();return}
+ if(TUT.i>=TSTEPS.length-1){endTut();return}TUT.i++;tutShow()});
+document.addEventListener('keydown',e=>{if(!TUT)return;e.stopImmediatePropagation();if(e.key==='ArrowRight'||e.key==='Enter'){tutEl.querySelector('[data-t=next]').click()}else if(e.key==='ArrowLeft'){const p=tutEl.querySelector('[data-t=prev]');p&&p.click()}else if(e.key==='Escape')endTut()},true);
+addEventListener('resize',()=>{if(TUT)setTimeout(tutShow,60)});
+$('#helpBtn').innerHTML=I('help');$('#helpBtn').onclick=()=>{SND.tap();startTut()};
+/* öğreticiyi görmemiş eski kayıtlar için */
+if(S.name&&!S.tutDone)setTimeout(startTut,600);
 </script>
 </body>
 </html>
