@@ -5674,11 +5674,11 @@ function drawWorld(){const lv=lvlOf(S.fame);let o=`<defs><linearGradient id="sea
  <clipPath id="avc"><circle r="15"/></clipPath></defs><rect x="-300" y="-300" width="1600" height="1220" fill="url(#sea)"/>`;
  for(let i=0;i<40;i++)o+=`<path d="M${-220+(i%16)*90} ${-260+Math.floor(i/4)*120+(i%3)*30} q30 -10 60 0 t60 0" stroke="#fff" stroke-width="2" fill="none" opacity=".07"/>`;
  const lit=new Set(CITIES.filter(c=>c.lv<=lv).map(c=>c.pv));
- o+=`<g stroke-linejoin="round">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#c58cf0':lit.has(k)?'#c9b8fa':'#9c88e2'}" stroke="#fff" stroke-width="1" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>`).join('')}</g>
+ o+=`<g id="provG" stroke-linejoin="round" stroke-width="1">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#c58cf0':lit.has(k)?'#c9b8fa':'#9c88e2'}" stroke="#fff" stroke-opacity=".45"/>`).join('')}</g>
  <g font-weight="800" font-size="22" fill="#fff" opacity=".22" font-style="italic" text-anchor="middle"><text x="470" y="150">Karadeniz</text><text x="420" y="590">Akdeniz</text><text x="30" y="330" transform="rotate(-70 30 330)">Ege Denizi</text></g>`;
  const base=o;o='';
  const cur=CI(S.city);
- CITIES.forEach(c=>{if(c.id===S.city||c.lv>lv)return;const mx=(cur.x+c.x)/2,my=Math.min(cur.y,c.y)-70;o+=`<path d="M${cur.x} ${cur.y} Q${mx} ${my} ${c.x} ${c.y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 7" fill="none" opacity=".25" vector-effect="non-scaling-stroke"/>`});
+ CITIES.forEach(c=>{if(c.id===S.city||c.lv>lv)return;const mx=(cur.x+c.x)/2,my=Math.min(cur.y,c.y)-70;o+=`<path d="M${cur.x} ${cur.y} Q${mx} ${my} ${c.x} ${c.y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 7" fill="none" opacity=".25" class="nss"/>`});
  CITIES.forEach((c,i)=>{const open=c.lv<=lv,here=c.id===S.city&&!S.travel;
   if(!open){o+=`<g class="pin pz" data-i="${i}" data-x="${c.x}" data-y="${c.y}" transform="translate(${c.x} ${c.y})" opacity=".8"><circle r="5" fill="#8a7cc0" stroke="#fff" stroke-width="1.5"/>
    <text y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#f1ecff" style="paint-order:stroke" stroke="#5a3fa8" stroke-width="3">${c.n}</text>
@@ -5690,7 +5690,7 @@ function drawWorld(){const lv=lvlOf(S.fame);let o=`<defs><linearGradient id="sea
    ${ev.length?`<g class="bob" transform="translate(10 -44)"><rect x="0" y="-12" rx="10" width="36" height="20" fill="${left?'#fff':'#dcfce7'}"/>${left?ICS('sparkle',3,-10,16,'#8b5cff')+`<text x="27" y="3" text-anchor="middle" font-size="12" font-weight="900" fill="#5b21b6">${left}</text>`:ICS('check',10,-10,16,'#16a34a')}</g>`:''}
    ${here?`<g transform="translate(-28 -14)"><circle r="17" fill="#fff"/><g clip-path="url(#avc)"><rect x="-17" y="-17" width="34" height="34" fill="#ffd1e8"/><svg x="-17" y="-17" width="34" height="34" viewBox="86 40 128 140">${doll(CH)}</svg></g><circle r="15.5" fill="none" stroke="#ff5fa8" stroke-width="3"/></g>`:''}</g>`});
  const tp=travelPos();
- if(tp){o+=`<path d="M${tp.a.x} ${tp.a.y} Q${tp.mx} ${tp.my} ${tp.b.x} ${tp.b.y}" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" fill="none" vector-effect="non-scaling-stroke"/>
+ if(tp){o+=`<path d="M${tp.a.x} ${tp.a.y} Q${tp.mx} ${tp.my} ${tp.b.x} ${tp.b.y}" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" fill="none" class="nss"/>
   <g class="pz" data-x="${tp.x}" data-y="${tp.y}" transform="translate(${tp.x} ${tp.y})"><circle r="16" fill="#ffd166"/>${ICS('plane',-10,-10,20,'#2a1300')}</g>`}
  $('#world').innerHTML=base;$('#worldTop').innerHTML=o;fitWorld()}
 let MZ={k:1,cx:null,cy:null,base:null};
@@ -5702,6 +5702,7 @@ function toUser(cx,cy){const w=$('#world'),r=w.getBoundingClientRect(),F=mapFit(
 function applyZoom(){const w=$('#world'),top=$('#worldTop'),B=MZ.base;if(!B)return;const k=MZ.k;
  MZ.cx=Math.max(20,Math.min(1030,MZ.cx));MZ.cy=Math.max(150,Math.min(590,MZ.cy));if(k<=1.01){MZ.cx=B.cx;MZ.cy=B.cy}
  const v=vbNow(),vb=`${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}`;w.setAttribute('viewBox',vb);top.setAttribute('viewBox',vb);
+ const pg=$('#provG');if(pg)pg.setAttribute('stroke-width',(1/k).toFixed(4));top.querySelectorAll('.nss').forEach(p=>{p.dataset.sw=p.dataset.sw||p.getAttribute('stroke-width');p.setAttribute('stroke-width',(p.dataset.sw/k).toFixed(4))});w.querySelectorAll('.nss').forEach(p=>{p.dataset.sw=p.dataset.sw||p.getAttribute('stroke-width');p.setAttribute('stroke-width',(p.dataset.sw/k).toFixed(4))});
  const ps=1/Math.pow(k,.92);top.querySelectorAll('.pz').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${ps.toFixed(5)})`));
  const mp=top.querySelector(`.pin[data-i="${CITIES.findIndex(c=>c.mk)}"]`);if(mp){mp.style.opacity=k>8?Math.max(0,1-(k-8)/3):'';mp.style.pointerEvents=k>10?'none':''}
  if(!MZ.raf)MZ.raf=requestAnimationFrame(()=>{MZ.raf=0;drawTown()});const zb=$('#zoomBox');if(zb)zb.querySelector('[data-z=out]').disabled=k<=1.01}
@@ -5995,7 +5996,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='13';
+const APPV='14';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6091,6 +6092,7 @@ const MKT=(()=>{const M=230,O={x:100,y:226},LIM=[2700,2150];const T={ok:false,B:
   const inb=q=>Math.abs(q[0])<LIM[0]&&Math.abs(q[1])<LIM[1];
   if(hw){const w=RW[hw];if(!w)continue;const pts=[];for(const q of p){if(inb(q))pts.push([X(q[0]),Y(q[1])]);else if(pts.length){T.R.push({p:pts.slice(),w:w/M,t:hw,n:nm});pts.length=0}}
    if(pts.length>1)T.R.push({p:pts,w:w/M,t:hw,n:nm});continue}
+  
   if(ww){T.R.push({p:p.filter(inb).map(q=>[X(q[0]),Y(q[1])]),w:4/M,t:'water'});continue}
   if(!p.every(inb)&&!bd)continue;
   const pp=p.map(q=>[X(q[0]),Y(q[1])]);
@@ -6103,17 +6105,25 @@ const MKT=(()=>{const M=230,O={x:100,y:226},LIM=[2700,2150];const T={ok:false,B:
    const small=h<7.5&&A<260&&d>500;
    col=kind==='cami'?'#f4f0e8':bd==='industrial'||bd==='warehouse'?'#d9d4e2':bd==='school'?'#ffe2b8':bd==='hospital'?'#ffffff':rpick(r,['#fff6ec','#ffeef5','#f3eeff','#fff4da','#eaf6ff','#f7f1e6','#eef8ea']);
    if(small)top=rpick(r,['#d9614c','#c8553d','#e07a5f','#cf6a4a']);
-   T.B.push({p:pp,h:h/M,c:col,top,kind,cx:X(cx),cy:Y(cy),A,ymax:Math.max(...pp.map(q=>q[1]))});
+   let sg=0;for(let j=0;j<pp.length-1;j++)sg+=pp[j][0]*pp[j+1][1]-pp[j+1][0]*pp[j][1];const xsB=pp.map(q=>q[0]),ysB=pp.map(q=>q[1]);T.B.push({p:pp,h:h/M,c:col,top,kind,cx:X(cx),cy:Y(cy),A,sg:sg>0?1:-1,bx:[Math.min(...xsB),Math.min(...ysB),Math.max(...xsB),Math.max(...ysB)],ymax:Math.max(...ysB),s1:shade(col,.78),s2:shade(col,.88),s3:shade(top||col,.72)});
    if(nm&&(kind==='cami'||am))T.L.push({x:X(cx),y:Y(cy),n:nm,pr:kind==='cami'?2:am==='townhall'||am==='hospital'?3:1,h:h/M});continue}
-  const ac=AC[le]||AC[lu]||AC[am];if(ac&&pp.length>2)T.A.push({p:pp,c:ac,t:le||lu||am,big:!p.every(inb)});
+  const ac=AC[le]||AC[lu]||AC[am];if(ac&&pp.length>2){const xa=pp.map(q=>q[0]),ya=pp.map(q=>q[1]);T.A.push({p:pp,c:ac,t:le||lu||am,big:!p.every(inb),bx:[Math.min(...xa),Math.min(...ya),Math.max(...xa),Math.max(...ya)]})}
   if(nm&&(le==='pitch'&&/Stad/i.test(nm)||le==='park'&&/Parkı/.test(nm)||am==='marketplace'||am==='bus_station'))T.L.push({x:X(pp.reduce((a,q)=>a+q[0],0)/pp.length),y:Y(0)+(pp.reduce((a,q)=>a+q[1],0)/pp.length-Y(0)),n:nm,pr:am==='marketplace'||/Stad/.test(nm)?3:1})}
   /* tekrarlanan etiketleri ayıkla */
   const seen=new Set();T.L=T.L.filter(l=>{const k2=l.n.toLowerCase();if(seen.has(k2))return false;seen.add(k2);return true}).sort((a,b)=>b.pr-a.pr);
   T.B.sort((a,b)=>a.ymax-b.ymax);T.A.sort((a,b)=>(a.t==='residential'?0:1)-(b.t==='residential'?0:1));
+  for(const R of T.R){const xr=R.p.map(q=>q[0]),yr=R.p.map(q=>q[1]);R.bx=[Math.min(...xr),Math.min(...yr),Math.max(...xr),Math.max(...yr)]}
   T.bb=[X(-LIM[0]),Y(LIM[1]),X(LIM[0]),Y(-LIM[1])];T.ok=true}catch(e){console.warn('malkara',e)}
  return T})();
-function drawTown(){let cv=$('#townCv');if(!cv)return;const k=MZ.k,ctx=cv.getContext('2d'),F=mapFit(),dpr=Math.min(2,devicePixelRatio||1);
- if(cv.width!==Math.round(F.cw*dpr)||cv.height!==Math.round(F.ch*dpr)){cv.width=Math.round(F.cw*dpr);cv.height=Math.round(F.ch*dpr)}
+let TC=null,TCt=0;
+function drawTown(){const cv=$("#townCv");if(!cv)return;const F=mapFit(),dpr=Math.min(1.5,devicePixelRatio||1),ctx=cv.getContext('2d');
+ if(cv.width!==Math.round(F.cw*dpr)||cv.height!==Math.round(F.ch*dpr)){cv.width=Math.round(F.cw*dpr);cv.height=Math.round(F.ch*dpr);TC=null}
+ if(!MKT.ok||MZ.k<2.2){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);TC=null;return}
+ /* hareket halindeyken: son tam çizimi ölçekleyip göster (çok hızlı), durunca keskin çiz */
+ if(TC&&MZ.k>2.2){const r=F.s/TC.s;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  const dx=(F.ox+(TC.v.x-F.v.x)*F.s)*dpr-TC.ox*dpr*r,dy=(F.oy+(TC.v.y-F.v.y)*F.s)*dpr-TC.oy*dpr*r;ctx.drawImage(TC.cv,dx,dy,TC.cv.width*r,TC.cv.height*r)}
+ clearTimeout(TCt);TCt=setTimeout(()=>drawTownFull(),TC?140:0)}
+function drawTownFull(){const cv=$("#townCv");if(!cv)return;const k=MZ.k,ctx=cv.getContext("2d"),F=mapFit(),dpr=Math.min(1.5,devicePixelRatio||1);
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!MKT.ok||k<2.2)return;
  const a=Math.min(1,(k-2.2)/2),hf=Math.min(1,Math.max(0,(k-5)/30)),S=F.s,V=F.v;
  ctx.setTransform(dpr*S,0,0,dpr*S,dpr*(F.ox-V.x*S),dpr*(F.oy-V.y*S));ctx.globalAlpha=a;
@@ -6122,23 +6132,23 @@ function drawTown(){let cv=$('#townCv');if(!cv)return;const k=MZ.k,ctx=cv.getCon
  /* kasaba zemini */
  ctx.fillStyle='#e9f3dc';ctx.beginPath();ctx.ellipse(cxx,cyy,(bb[2]-bb[0])/2*1.04,(bb[3]-bb[1])/2*1.04,0,0,7);ctx.fill();
  const poly=(p)=>{ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);ctx.closePath()};
- for(const A of MKT.A){if(A.big)continue;ctx.fillStyle=A.c;poly(A.p);ctx.fill()}
+ for(const A of MKT.A){if(A.big||A.bx[2]<V.x||A.bx[0]>V.x+V.w||A.bx[3]<V.y||A.bx[1]>V.y+V.h)continue;ctx.fillStyle=A.c;poly(A.p);ctx.fill()}
  /* yollar */
  ctx.lineCap='round';ctx.lineJoin='round';
  const minw=1.2*px;
- for(const pass of [0,1])for(const R of MKT.R){if(R.t==='water'){if(pass)continue;ctx.strokeStyle='#8fc9f5';ctx.lineWidth=Math.max(R.w,minw*1.5)}
+ for(const pass of [0,1])for(const R of MKT.R){if(R.bx[2]<V.x||R.bx[0]>V.x+V.w||R.bx[3]<V.y||R.bx[1]>V.y+V.h)continue;if(R.t==='water'){if(pass)continue;ctx.strokeStyle='#8fc9f5';ctx.lineWidth=Math.max(R.w,minw*1.5)}
   else{if(R.t==='footway'||R.t==='steps'){if(k<40||pass===0)continue;ctx.strokeStyle='#f6f1e4';ctx.lineWidth=Math.max(R.w,px*.8)}
    else{const w=Math.max(R.w,minw*(R.w>8/230?2:1.3));ctx.strokeStyle=pass?(R.t.startsWith('trunk')||R.t.startsWith('secondary')?'#fff4cf':'#ffffff'):'#c7bfd8';ctx.lineWidth=pass?w:w+1.6*px}}
   ctx.beginPath();ctx.moveTo(R.p[0][0],R.p[0][1]);for(let i=1;i<R.p.length;i++)ctx.lineTo(R.p[i][0],R.p[i][1]);ctx.stroke()}
  /* binalar: arkadan öne, dikey yükselme */
  const T=.9*hf;ctx.lineWidth=.6*px;
- for(const b of MKT.B){if(!vis(b.cx,b.cy,.2))continue;const hh=b.h*T,p=b.p,n=p.length-1;
-  if(hh<.2*px){ctx.fillStyle=shade(b.c,.88);poly(p);ctx.fill();continue}
+ for(const b of MKT.B){const q=b.bx;if(q[2]<V.x||q[0]>V.x+V.w||q[1]>V.y+V.h||q[3]<V.y-.5)continue;const hh=b.h*T,p=b.p,n=p.length-1;
+  if(hh<.2*px||(q[2]-q[0])<1.2*px){ctx.fillStyle=b.top||b.s2;poly(p);ctx.fill();continue}
   for(let i=0;i<n;i++){const A=p[i],B=p[i+1],ex=B[0]-A[0],ey=B[1]-A[1];/* izleyiciye (aşağı) bakan kenarlar */
-   const nx=ey,ny=-ex;const sign=(()=>{let s2=0;for(let j=0;j<n;j++)s2+=p[j][0]*p[j+1][1]-p[j+1][0]*p[j][1];return s2>0?1:-1})();
-   if(ny*sign>0){ctx.fillStyle=shade(b.c,nx*sign>0?.78:.88);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(B[0],B[1]-hh);ctx.lineTo(A[0],A[1]-hh);ctx.closePath();ctx.fill()}}
+   const nx=ey,ny=-ex,sign=b.sg;
+   if(ny*sign>0){ctx.fillStyle=nx*sign>0?b.s1:b.s2;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(B[0],B[1]-hh);ctx.lineTo(A[0],A[1]-hh);ctx.closePath();ctx.fill()}}
   ctx.fillStyle=b.top||b.c;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]-hh);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]-hh);ctx.closePath();ctx.fill();
-  if(k>30){ctx.strokeStyle=shade(b.top||b.c,.72);ctx.stroke()}
+  if(k>30){ctx.strokeStyle=b.s3;ctx.stroke()}
   if(b.kind==='cami'){const R2=Math.sqrt(b.A)/230*.32,cy=b.cy-hh;ctx.fillStyle='#cfd9e8';ctx.beginPath();ctx.ellipse(b.cx,cy,R2,R2*(.45+.55*hf),0,Math.PI,0);ctx.fill();
    const mx=b.cx+R2*1.5,my=b.cy,mh=hh*2.6+R2;ctx.fillStyle='#f4f0e8';ctx.fillRect(mx-R2*.12,my-mh,R2*.24,mh);ctx.fillStyle='#9fb2cc';ctx.beginPath();ctx.moveTo(mx-R2*.17,my-mh);ctx.lineTo(mx,my-mh-R2*.7);ctx.lineTo(mx+R2*.17,my-mh);ctx.fill()}}
  /* etiketler */
@@ -6151,7 +6161,9 @@ function drawTown(){let cv=$('#townCv');if(!cv)return;const k=MZ.k,ctx=cv.getCon
   if(k>45){ctx.font=`700 ${fs*.85}px system-ui,-apple-system,Segoe UI,sans-serif`;ctx.fillStyle='#7a6aa8';ctx.lineWidth=2.5*px;const done=new Set();
    for(const R of MKT.R){if(!R.n||done.has(R.n)||R.p.length<2)continue;const i=Math.floor(R.p.length/2),A=R.p[i-1]||R.p[0],B=R.p[i];if(!vis(A[0],A[1],0))continue;const L2=Math.hypot(B[0]-A[0],B[1]-A[1]);
     const w=ctx.measureText(R.n).width;if(w>L2*2.5&&R.p.length<4)continue;done.add(R.n);let ang=Math.atan2(B[1]-A[1],B[0]-A[0]);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
-    ctx.save();ctx.translate((A[0]+B[0])/2,(A[1]+B[1])/2);ctx.rotate(ang);ctx.strokeText(R.n,0,fs*.3);ctx.fillText(R.n,0,fs*.3);ctx.restore()}}}}
+    ctx.save();ctx.translate((A[0]+B[0])/2,(A[1]+B[1])/2);ctx.rotate(ang);ctx.strokeText(R.n,0,fs*.3);ctx.fillText(R.n,0,fs*.3);ctx.restore()}}}
+ if(!TC||TC.cv.width!==cv.width||TC.cv.height!==cv.height){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;TC={cv:c2}}
+ const c2=TC.cv.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,cv.width,cv.height);c2.drawImage(cv,0,0);TC.s=F.s;TC.v=F.v;TC.ox=F.ox;TC.oy=F.oy}
 </script>
 </body>
 </html>
