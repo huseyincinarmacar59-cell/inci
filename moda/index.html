@@ -185,6 +185,13 @@ button:disabled{cursor:not-allowed}
 #tut .skip{background:none;border:0;color:#b9a8e6;font-weight:700;font-size:14px;padding:8px}
 #helpBtn{border:0;color:#fff;cursor:pointer}#helpBtn .ic{width:18px;height:18px}
 #oldBtn{color:#fff;text-decoration:none;font-size:14px}
+
+
+#zoomBox{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+#zoomBox button{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;border:1px solid var(--line)}
+#zoomBox button .ic{width:22px;height:22px}#zoomBox button:disabled{opacity:.4}
+#zoomBox .mlk{width:auto;height:auto;padding:8px 6px;gap:2px;font-size:11px;font-weight:800;background:linear-gradient(135deg,#ffb300,#ff8a5c)!important}
+#town .tb{cursor:pointer}
 </style>
 </head>
 <body>
@@ -242,9 +249,6 @@ button:disabled{cursor:not-allowed}
 <div id="tut"><div class="hole"></div><div class="tcard glass"></div></div>
 <div id="toast"></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 "use strict";
 /* =====================  yardımcılar  ===================== */
@@ -695,21 +699,52 @@ $('#createGo').onclick=()=>{if(!editMode){const n=$('#nameIn').value.trim();if(!
    ŞEHİRLER VE GÜNLÜK ETKİNLİKLER
    ===================================================================== */
 const CITIES=[
- {id:'ist',n:'İstanbul',x:173,y:208,c:'#ff5fa8',ic:'kule',lv:1,home:true,pv:'istanbul'},{id:'izm',n:'İzmir',x:94,y:386,c:'#4fb7ff',ic:'saat',lv:1,pv:'izmir'},
- {id:'bur',n:'Bursa',x:205,y:296,c:'#7be0b4',ic:'cami',lv:2,pv:'bursa'},{id:'ank',n:'Ankara',x:377,y:315,c:'#8b5cff',ic:'anit',lv:2,pv:'ankara'},
- {id:'ant',n:'Antalya',x:236,y:519,c:'#ff8a5c',ic:'palmiye',lv:3,pv:'antalya'},{id:'bod',n:'Bodrum',x:149,y:490,c:'#2fbf9f',ic:'kale',lv:4,pv:'mugla'},
- {id:'kap',n:'Kapadokya',x:486,y:387,c:'#ffd166',ic:'balon',lv:5,pv:'nevsehir'},{id:'trb',n:'Trabzon',x:751,y:247,c:'#c9b8ff',ic:'dag',lv:6,pv:'trabzon'},
- {id:'gaz',n:'Gaziantep',x:629,y:502,c:'#e7b84a',ic:'kale',lv:7,pv:'gaziantep'}];
+ {id:'ist',n:'İstanbul',x:173,y:208,c:'#ff5fa8',ic:'kule',lv:1,home:true,pv:'istanbul',t:0},
+ {id:'mlk',n:'Malkara',x:100,y:226,c:'#ffb300',ic:'aycicek',lv:1,pv:'tekirdag',t:1,mk:true},
+ {id:'izm',n:'İzmir',x:94,y:386,c:'#4fb7ff',ic:'saat',lv:1,pv:'izmir',t:0},
+ {id:'bur',n:'Bursa',x:205,y:296,c:'#7be0b4',ic:'cami',lv:3,pv:'bursa',t:1},
+ {id:'edi',n:'Edirne',x:62,y:178,c:'#e8406a',ic:'cami',lv:4,pv:'edirne',t:1},
+ {id:'can',n:'Çanakkale',x:60,y:282,c:'#4fc3f7',ic:'kale',lv:6,pv:'canakkale',t:2},
+ {id:'ank',n:'Ankara',x:377,y:315,c:'#8b5cff',ic:'anit',lv:8,pv:'ankara',t:2},
+ {id:'esk',n:'Eskişehir',x:299,y:325,c:'#ff8fc8',ic:'saat',lv:9,pv:'eskisehir',t:2},
+ {id:'bol',n:'Bolu',x:329,y:261,c:'#2fbf9f',ic:'dag',lv:10,pv:'bolu',t:2},
+ {id:'ant',n:'Antalya',x:236,y:519,c:'#ff8a5c',ic:'palmiye',lv:11,pv:'antalya',t:3},
+ {id:'bod',n:'Bodrum',x:149,y:490,c:'#2fbf9f',ic:'kale',lv:13,pv:'mugla',t:3},
+ {id:'den',n:'Pamukkale',x:193,y:445,c:'#a5f3fc',ic:'dag',lv:15,pv:'denizli',t:3},
+ {id:'kap',n:'Kapadokya',x:486,y:387,c:'#ffd166',ic:'balon',lv:17,pv:'nevsehir',t:4},
+ {id:'kon',n:'Konya',x:374,y:437,c:'#7ec8ff',ic:'cami',lv:19,pv:'konya',t:4},
+ {id:'sam',n:'Samsun',x:554,y:223,c:'#4fb7ff',ic:'anit',lv:21,pv:'samsun',t:4},
+ {id:'trb',n:'Trabzon',x:751,y:247,c:'#c9b8ff',ic:'dag',lv:23,pv:'trabzon',t:5},
+ {id:'riz',n:'Rize',x:804,y:236,c:'#7be0b4',ic:'dag',lv:25,pv:'rize',t:5},
+ {id:'ada',n:'Adana',x:533,y:481,c:'#ff8a5c',ic:'anit',lv:27,pv:'adana',t:5},
+ {id:'hat',n:'Hatay',x:569,y:546,c:'#e7b84a',ic:'cami',lv:29,pv:'hatay',t:6},
+ {id:'gaz',n:'Gaziantep',x:629,y:502,c:'#e7b84a',ic:'kale',lv:31,pv:'gaziantep',t:6},
+ {id:'urf',n:'Şanlıurfa',x:723,y:489,c:'#ffb36b',ic:'kale',lv:33,pv:'sanliurfa',t:6},
+ {id:'mar',n:'Mardin',x:814,y:478,c:'#d6a46b',ic:'kale',lv:35,pv:'mardin',t:7},
+ {id:'erz',n:'Erzurum',x:843,y:294,c:'#c9b8ff',ic:'dag',lv:37,pv:'erzurum',t:7},
+ {id:'kar',n:'Kars',x:919,y:261,c:'#a5f3fc',ic:'kale',lv:39,pv:'kars',t:7},
+ {id:'van',n:'Van',x:960,y:393,c:'#4fc3f7',ic:'kale',lv:42,pv:'van',t:8}];
 const CI=id=>CITIES.find(c=>c.id===id);
 const SINGERS=['Luna Ray','Nova Kaya','Ela Storm','Mira Vale','Defne Sky','Zara Moon','Ada Blaze','Lara Echo'];
 const SHOWS=['Bahar','Gece','Sokak Stili','Kış Masalı','Işıltı','Yaz Esintisi','Retro','Pastel'];
 const MAGS=['Stil','Parıltı','Moda Bülteni','Trend','Vogue Kız'];
+const MKJOBS=[
+ {k:'butik',n:'Çarşı Butiği Vitrini',t:'defile',who:'Vitrin mankeni',p:[-9,-6],b:'#ff5fa8',desc:'Çarşıdaki butiğin vitrin mankenini giydir'},
+ {k:'dugun',n:'Malkara Düğünü',t:'defile',who:'Gelinin kuzeni Ece',p:[9,-7],b:'#ffffff',desc:'Düğüne gidecek misafiri hazırla'},
+ {k:'tarla',n:'Ayçiçeği Tarlası Çekimi',t:'cekim',who:'Model Duru',p:[13,10],b:'#ffc61a',desc:'Ayçiçeklerinin ortasında kapak çekimi'},
+ {k:'pazar',n:'Pazar Günü Stili',t:'cekim',who:'Pazarcı Nazlı Abla',p:[-12,8],b:'#7be0b4',desc:'Pazar yerinde moda köşesi'},
+ {k:'lise',n:'Lise Mezuniyet Balosu',t:'defile',who:'Mezun Selin',p:[5,-16],b:'#8b5cff',desc:'Balonun yıldızını hazırla'},
+ {k:'macar',n:'Macar Tarım Reklamı',t:'cekim',who:'Reklam yüzü Lara',p:[-4,14],b:'#3f8f3a',desc:'Macar Tarım için reklam çekimi'},
+ {k:'kafe',n:'Meydan Kafe Açılışı',t:'konser',who:'Şarkıcı Ada Blaze',p:[6,3],b:'#c8a27c',desc:'Açılışta sahneye çıkacak şarkıcıyı hazırla'}];
+function malkaraJobs(ci){const d=dayNum(),r=seeded(d*313+71),pick=rshuf(r,MKJOBS.map((_,i)=>i)).slice(0,4).sort();
+ return pick.map((j,k)=>{const J=MKJOBS[j];return {id:`${d}-mlk-${J.k}`,t:J.t,n:J.n,who:J.who,mk:J.k,bonus:1.6,desc:J.desc,seed:d*7919+j*977+5}})}
 const EVT={konser:{n:'Konser',ic:'mic',pay:260,fame:16,desc:'Sahne arkasında sanatçıyı hazırla'},defile:{n:'Defile',ic:'dress',pay:320,fame:20,desc:'Mankeni podyuma hazırla'},cekim:{n:'Dergi Çekimi',ic:'camera',pay:210,fame:12,desc:'Kapak modelinin stilini yap'}};
-function cityEvents(ci){const d=dayNum(),r=seeded(d*131+ci*977+13),ev=[];
+function cityEvents(ci){if(CITIES[ci].mk)return malkaraJobs(ci);const d=dayNum(),r=seeded(d*131+ci*977+13),ev=[];
  const add=(t,n)=>ev.push({id:`${d}-${CITIES[ci].id}-${ev.length}`,t,n,seed:d*7919+ci*104729+ev.length*31});
  if(r()<.6)add('konser',`${rpick(r,SINGERS)} Konseri`);if(r()<.55)add('defile',`${rpick(r,SHOWS)} Defilesi`);if(r()<.45)add('cekim',`${rpick(r,MAGS)} Dergisi Çekimi`);
  if(!ev.length)add(r()<.5?'cekim':'konser',r()<.5?`${rpick(r,MAGS)} Dergisi Çekimi`:`${rpick(r,SINGERS)} Konseri`);return ev}
 function landmark(ic,c){switch(ic){
+ case 'aycicek':return `<path d="M0 0 V-22" stroke="#3f8f3a" stroke-width="3"/><path d="M0 -10 q8 -6 12 0 q-6 4 -12 0" fill="#3f8f3a"/>${Array.from({length:10},(_,k)=>`<ellipse cx="0" cy="-40" rx="4" ry="8" fill="#ffc61a" transform="rotate(${k*36} 0 -30)"/>`).join('')}<circle cy="-30" r="6.5" fill="#7a4a12"/>`;
  case 'kule':return `<path d="M-7 0 L-7 -24 L-10 -24 L0 -40 L10 -24 L7 -24 L7 0Z" fill="${c}"/><rect x="-3" y="-20" width="6" height="6" fill="#fff" opacity=".7"/>`;
  case 'saat':return `<rect x="-6" y="-30" width="12" height="30" fill="${c}"/><path d="M-8 -30 L0 -40 L8 -30Z" fill="${c}"/><circle cx="0" cy="-22" r="3.5" fill="#fff"/>`;
  case 'cami':return `<path d="M-14 0 V-12 Q0 -32 14 -12 V0Z" fill="${c}"/><rect x="16" y="-34" width="4" height="34" fill="${c}"/><path d="M15 -34 L18 -42 L21 -34Z" fill="${c}"/>`;
@@ -728,29 +763,65 @@ function travelPos(){const t=S.travel;if(!t)return null;const a=CI(t.from),b=CI(
 function drawWorld(){const lv=lvlOf(S.fame);let o=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fe8"/><stop offset="1" stop-color="#7a6ee0"/></linearGradient>
  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3fa3"/><stop offset="1" stop-color="#3b2575"/></linearGradient>
  <radialGradient id="glow"><stop offset="0" stop-color="#ff5fa8" stop-opacity=".5"/><stop offset="1" stop-color="#ff5fa8" stop-opacity="0"/></radialGradient>
- <clipPath id="avc"><circle r="17"/></clipPath></defs><rect x="-300" y="-300" width="1600" height="1220" fill="url(#sea)"/>`;
+ <clipPath id="avc"><circle r="15"/></clipPath></defs><rect x="-300" y="-300" width="1600" height="1220" fill="url(#sea)"/>`;
  for(let i=0;i<40;i++)o+=`<path d="M${-220+(i%16)*90} ${-260+Math.floor(i/4)*120+(i%3)*30} q30 -10 60 0 t60 0" stroke="#fff" stroke-width="2" fill="none" opacity=".07"/>`;
  const lit=new Set(CITIES.filter(c=>c.lv<=lv).map(c=>c.pv));
- o+=`<g stroke-linejoin="round">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#c58cf0':lit.has(k)?'#c9b8fa':'#9c88e2'}" stroke="#fff" stroke-width="1" stroke-opacity=".45"/>`).join('')}</g>
+ o+=`<g stroke-linejoin="round">${Object.entries(TRP).map(([k,d])=>`<path d="${d}" fill="${k==='istanbul'?'#c58cf0':lit.has(k)?'#c9b8fa':'#9c88e2'}" stroke="#fff" stroke-width="1" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>`).join('')}</g>
  <g font-weight="800" font-size="22" fill="#fff" opacity=".22" font-style="italic" text-anchor="middle"><text x="470" y="150">Karadeniz</text><text x="420" y="590">Akdeniz</text><text x="30" y="330" transform="rotate(-70 30 330)">Ege Denizi</text></g>`;
+ o+='<g id="town"></g>';
  const cur=CI(S.city);
- CITIES.forEach(c=>{if(c.id===S.city)return;const mx=(cur.x+c.x)/2,my=Math.min(cur.y,c.y)-70;o+=`<path d="M${cur.x} ${cur.y} Q${mx} ${my} ${c.x} ${c.y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 7" fill="none" opacity="${c.lv<=lv?.22:.08}"/>`});
- CITIES.forEach((c,i)=>{const open=c.lv<=lv,ev=open?cityEvents(i):[],here=c.id===S.city&&!S.travel;
-  o+=`<g class="pin" data-i="${i}" transform="translate(${c.x} ${c.y})" opacity="${open?1:.55}">${c.home?'<circle r="46" fill="url(#glow)"/>':''}<circle class="halo" r="10" fill="${open?c.c:'#64748b'}" opacity=".45"/>
-   <g transform="translate(0 -4)">${landmark(c.ic,open?c.c:'#94a3b8')}</g><circle r="7" fill="${open?c.c:'#64748b'}" stroke="#fff" stroke-width="2.5"/>
-   <text y="23" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="#4a2f8f" stroke-width="4">${c.n}</text>
-   ${!open?`<g transform="translate(-12 -62)"><rect width="24" height="24" rx="12" fill="#5a3fa8" stroke="#94a3b8"/>${ICS('lock',5,5,14,'#cbd5e1')}</g>`:''}
-   ${open&&ev.length?`<g class="bob" transform="translate(14 -50)"><rect x="-2" y="-16" rx="12" width="${ev.length*24+8}" height="26" fill="#fff"/>${ev.map((e,k)=>{const dn=S.done[e.id]!==undefined;return dn?ICS('check',3+k*24,-13,20,'#22c55e'):ICS(EVT[e.t].ic,3+k*24,-13,20,'#8b5cff')}).join('')}</g>`:''}
-   ${here?`<g transform="translate(-30 -16)"><circle r="19" fill="#fff"/><g clip-path="url(#avc)"><rect x="-17" y="-17" width="34" height="34" fill="#ffd1e8"/><svg x="-17" y="-17" width="34" height="34" viewBox="86 40 128 140">${doll(CH)}</svg></g><circle r="17" fill="none" stroke="#ff5fa8" stroke-width="3"/></g>`:''}</g>`});
+ CITIES.forEach(c=>{if(c.id===S.city||c.lv>lv)return;const mx=(cur.x+c.x)/2,my=Math.min(cur.y,c.y)-70;o+=`<path d="M${cur.x} ${cur.y} Q${mx} ${my} ${c.x} ${c.y}" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 7" fill="none" opacity=".25" vector-effect="non-scaling-stroke"/>`});
+ CITIES.forEach((c,i)=>{const open=c.lv<=lv,here=c.id===S.city&&!S.travel;
+  if(!open){o+=`<g class="pin pz" data-i="${i}" data-x="${c.x}" data-y="${c.y}" transform="translate(${c.x} ${c.y})" opacity=".8"><circle r="5" fill="#8a7cc0" stroke="#fff" stroke-width="1.5"/>
+   <text y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#f1ecff" style="paint-order:stroke" stroke="#5a3fa8" stroke-width="3">${c.n}</text>
+   <g transform="translate(-15 -21)"><rect width="30" height="14" rx="7" fill="#5a3fa8"/>${ICS('lock',3,2,10,'#e2dcff')}<text x="21" y="10.5" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">${c.lv}</text></g></g>`;return}
+  const ev=cityEvents(i),left=ev.filter(e=>S.done[e.id]===undefined).length;
+  o+=`<g class="pin pz" data-i="${i}" data-x="${c.x}" data-y="${c.y}" transform="translate(${c.x} ${c.y})">${c.home?'<circle r="40" fill="url(#glow)"/>':''}<circle class="halo" r="10" fill="${c.c}" opacity=".45"/>
+   <g transform="translate(0 -4) scale(.85)">${landmark(c.ic,c.c)}</g><circle r="6.5" fill="${c.c}" stroke="#fff" stroke-width="2.5"/>
+   <text y="21" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="#4a2f8f" stroke-width="4">${c.n}</text>
+   ${ev.length?`<g class="bob" transform="translate(10 -44)"><rect x="0" y="-12" rx="10" width="36" height="20" fill="${left?'#fff':'#dcfce7'}"/>${left?ICS('sparkle',3,-10,16,'#8b5cff')+`<text x="27" y="3" text-anchor="middle" font-size="12" font-weight="900" fill="#5b21b6">${left}</text>`:ICS('check',10,-10,16,'#16a34a')}</g>`:''}
+   ${here?`<g transform="translate(-28 -14)"><circle r="17" fill="#fff"/><g clip-path="url(#avc)"><rect x="-17" y="-17" width="34" height="34" fill="#ffd1e8"/><svg x="-17" y="-17" width="34" height="34" viewBox="86 40 128 140">${doll(CH)}</svg></g><circle r="15.5" fill="none" stroke="#ff5fa8" stroke-width="3"/></g>`:''}</g>`});
  const tp=travelPos();
- if(tp){o+=`<path d="M${tp.a.x} ${tp.a.y} Q${tp.mx} ${tp.my} ${tp.b.x} ${tp.b.y}" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
-  <g transform="translate(${tp.x} ${tp.y})"><circle r="16" fill="#ffd166"/>${ICS('plane',-10,-10,20,'#2a1300')}</g>`}
+ if(tp){o+=`<path d="M${tp.a.x} ${tp.a.y} Q${tp.mx} ${tp.my} ${tp.b.x} ${tp.b.y}" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" fill="none" vector-effect="non-scaling-stroke"/>
+  <g class="pz" data-x="${tp.x}" data-y="${tp.y}" transform="translate(${tp.x} ${tp.y})"><circle r="16" fill="#ffd166"/>${ICS('plane',-10,-10,20,'#2a1300')}</g>`}
  $('#world').innerHTML=o;fitWorld()}
-function fitWorld(){const w=$('#world'),r=w.getBoundingClientRect();if(!r.width)return;const asp=r.width/r.height;let vw=Math.max(asp<1?760:1060,500*asp),vh=vw/asp;const cx=asp<1?440:525;w.setAttribute('viewBox',`${(cx-vw/2).toFixed(0)} ${(370-vh/2).toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`);w.setAttribute('preserveAspectRatio','xMidYMid meet')}
+let MZ={k:1,cx:null,cy:null,base:null};
+function fitWorld(){const w=$('#world'),r=w.getBoundingClientRect();if(!r.width)return;const asp=r.width/r.height;let vw=Math.max(asp<1?760:1060,500*asp),vh=vw/asp;const cx=asp<1?440:525;
+ MZ.base={cx,cy:370,w:vw,h:vh,px:r.width};if(MZ.cx===null){MZ.cx=cx;MZ.cy=370}w.setAttribute('preserveAspectRatio','xMidYMid meet');applyZoom()}
+function applyZoom(){const w=$('#world'),B=MZ.base;if(!B)return;const k=MZ.k,vw=B.w/k,vh=B.h/k;
+ MZ.cx=Math.max(20,Math.min(1030,MZ.cx));MZ.cy=Math.max(150,Math.min(590,MZ.cy));if(k<=1.01){MZ.cx=B.cx;MZ.cy=B.cy}
+ w.setAttribute('viewBox',`${(MZ.cx-vw/2).toFixed(2)} ${(MZ.cy-vh/2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+ const ps=1/Math.pow(k,.92);w.querySelectorAll('.pz').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${ps.toFixed(4)})`));
+ const mp=w.querySelector(`.pin[data-i="${CITIES.findIndex(c=>c.mk)}"]`);if(mp){mp.style.opacity=k>8?Math.max(0,1-(k-8)/3):'';mp.style.pointerEvents=k>10?'none':''}
+ renderTown();const zb=$('#zoomBox');if(zb)zb.querySelector('[data-z=out]').disabled=k<=1.01}
+function zoomAt(f,px,py){const w=$('#world'),B=MZ.base;if(!B)return;const nk=Math.max(1,Math.min(40,MZ.k*f));if(nk===MZ.k)return;
+ if(px!==undefined){const pt=w.createSVGPoint();pt.x=px;pt.y=py;const sp=pt.matrixTransform(w.getScreenCTM().inverse());MZ.cx=sp.x+(MZ.cx-sp.x)*MZ.k/nk;MZ.cy=sp.y+(MZ.cy-sp.y)*MZ.k/nk}
+ MZ.k=nk;applyZoom()}
+function flyZoom(tk,tx,ty){const k0=MZ.k,x0=MZ.cx,y0=MZ.cy,t0=performance.now(),D=900;const step=now=>{const t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  MZ.k=Math.exp(Math.log(k0)+(Math.log(tk)-Math.log(k0))*e);MZ.cx=x0+(tx-x0)*e;MZ.cy=y0+(ty-y0)*e;applyZoom();if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* sürükle / iki parmakla yakınlaştır / tekerlek */
+(()=>{const w=$('#world'),pts=new Map();let st=null;
+ w.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});MZ.moved=false;
+  if(pts.size===1)st={x:e.clientX,y:e.clientY,cx:MZ.cx,cy:MZ.cy};else if(pts.size===2){const [a,b]=[...pts.values()];st={pinch:Math.hypot(a.x-b.x,a.y-b.y),k:MZ.k,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}}});
+ w.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&st.pinch){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);MZ.moved=true;zoomAt(st.k*d/st.pinch/MZ.k,(a.x+b.x)/2,(a.y+b.y)/2);return}
+  if(pts.size===1&&st.x!==undefined){const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!MZ.moved&&Math.hypot(dx,dy)<7)return;if(MZ.k<=1.01)return;MZ.moved=true;
+   const r=w.getBoundingClientRect(),upp=(MZ.base.w/MZ.k)/r.width;MZ.cx=st.cx-dx*upp;MZ.cy=st.cy-dy*upp;applyZoom()}});
+ const end=e=>{pts.delete(e.pointerId);if(pts.size===1){const [a]=[...pts.values()];st={x:a.x,y:a.y,cx:MZ.cx,cy:MZ.cy}}else if(!pts.size)st=null};
+ w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+ w.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0018),e.clientX,e.clientY)},{passive:false});
+ w.addEventListener('dblclick',e=>{if(!e.target.closest('.pin'))zoomAt(2.2,e.clientX,e.clientY)});
+ w.style.touchAction='none';
+ const zb=document.createElement('div');zb.id='zoomBox';zb.innerHTML=`<button class="glass" data-z="in">${I('plus')}</button><button class="glass" data-z="out"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="glass mlk" data-z="mlk">${I('pin')}<span>Malkara</span></button>`;
+ $('#v-map').appendChild(zb);
+ zb.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;SND.tap();const z=b.dataset.z,r=w.getBoundingClientRect();
+  if(z==='in')zoomAt(1.8,r.left+r.width/2,r.top+r.height/2);else if(z==='out'){if(MZ.k/1.8<1.3)flyZoom(1,MZ.base.cx,MZ.base.cy);else zoomAt(1/1.8,r.left+r.width/2,r.top+r.height/2)}
+  else{const m=CI('mlk');flyZoom(30,m.x,m.y+1)}})})();
+
 addEventListener('resize',fitWorld);
 function renderMapUi(){const c=CI(S.city);$('#locPill').innerHTML=S.travel?`${I('plane')} ${CI(S.travel.from).n} → ${CI(S.travel.to).n}`:`${I('pin')} ${c.n}`;
  const tp=$('#travelPill');if(S.travel){tp.classList.add('on');tp.innerHTML=`${I('clock')} <span id="tLeft">${fmtT(S.travel.end-Date.now())}</span><button class="btn gold" data-a="rush" style="padding:8px 14px;font-size:14px">${I('bolt')} Hemen var · 1 ${I('gem')}</button>`}else tp.classList.remove('on')}
-$('#world').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)openCity(+g.dataset.i)});
+$('#world').addEventListener('click',e=>{if(MZ.moved){MZ.moved=false;return}const g=e.target.closest('.pin');if(g){openCity(+g.dataset.i);return}if(e.target.closest('#town .tb'))openCity(CITIES.findIndex(c=>c.mk))});
 
 function openCity(i){const c=CITIES[i],lv=lvlOf(S.fame);SND.tap();
  if(c.lv>lv){sheet(`<div class="in"><h2 class="title">${c.n}</h2><p class="mut">Bu şehir <b>Seviye ${c.lv}</b>'de açılıyor. Etkinliklerde stil yaparak ün kazan!</p><button class="btn ghost" data-close style="width:100%">Tamam</button></div>`);return}
@@ -760,7 +831,7 @@ function openCity(i){const c=CITIES[i],lv=lvlOf(S.fame);SND.tap();
   <g transform="translate(330 132) scale(2.2)">${landmark(c.ic,'#fff')}</g></svg><button class="xbtn" data-close>${I('x')}</button></div><div class="in">
   <div class="row"><h2 class="title" style="margin:0">${c.n}</h2>${c.home?`<span class="chip gold">${I('home')} Evin</span>`:''}${here?`<span class="chip ok">${I('pin')} Buradasın</span>`:''}</div>
   <p class="sm" style="margin:4px 0 0">Bugünün işleri · yarın hepsi değişecek</p>`;
- ev.forEach(e=>{const E=EVT[e.t],st=S.done[e.id];h+=`<div class="evc"><div class="ico">${I(E.ic)}</div><div><b>${e.n}</b><span class="sm">${E.desc} · ${fmt(E.pay)}+ altın</span></div>
+ ev.forEach(e=>{const E=EVT[e.t],st=S.done[e.id];h+=`<div class="evc"><div class="ico">${I(E.ic)}</div><div><b>${e.n}</b><span class="sm">${e.desc||E.desc} · ${fmt(Math.round(E.pay*(1+.25*(c.t||0))*(e.bonus||1)))}+ altın</span></div>
   ${st!==undefined?`<span class="chip ok go">${I('check')} ${'★'.repeat(st)}</span>`:here?`<button class="btn go" data-a="event" data-v="${i}:${ev.indexOf(e)}" style="padding:10px 16px">Başla</button>`:`<span class="chip go">${I('lock')} Orada değilsin</span>`}</div>`});
  if(c.home)h+=`<button class="btn ghost" data-a="nav" data-v="region" style="width:100%;margin-top:14px">${I('store')} Bölgeme git</button>`;
  if(!here&&!S.travel){const ms=flightMs(from,c),cost=flightCost(from,c);h+=`<button class="btn" data-a="fly" data-v="${c.id}" style="width:100%;margin-top:14px">${I('plane')} Yolculuk · ${fmtT(ms)} · ${cost} altın</button>`}
@@ -791,8 +862,8 @@ function makeReqs(r,n,type){const c=()=>EV.c,reqs=[],cols=Object.keys(CLN),add=(
  for(const q of pool){if(reqs.length>=n)break;reqs.push(q)}return reqs}
 const ECATS=[['dress','Elbise'],['top','Üst'],['bottom','Alt'],['shoes','Ayakkabı'],['acc','Takı'],['sac','Saç'],['mk','Makyaj']];
 function startEvent(ci,ei){const e=cityEvents(ci)[ei],r=seeded(e.seed),lv=lvlOf(S.fame);closeSheet();
- EV={e,ci,c:npcDoll(r),start:Date.now()};const n=Math.min(9,3+Math.floor(lv/1.5)+(e.t==='defile'?1:0));EV.reqs=makeReqs(r,n,e.t);
- EV.who=e.t==='konser'?e.n.replace(' Konseri',''):e.t==='defile'?rpick(r,['Manken Selin','Manken Nil','Manken Ece','Manken Duru']):rpick(r,['Kapak yüzü Mina','Kapak yüzü Lara','Kapak yüzü Ada']);
+ EV={e,ci,c:npcDoll(r),start:Date.now()};const tier=CITIES[ci].t||0;const n=Math.min(12,3+Math.floor(Math.min(lv,12)/2)+tier+(e.t==='defile'?1:0));EV.reqs=makeReqs(r,n,e.t);
+ EV.who=e.who||(e.t==='konser'?e.n.replace(' Konseri',''):e.t==='defile'?rpick(r,['Manken Selin','Manken Nil','Manken Ece','Manken Duru']):rpick(r,['Kapak yüzü Mina','Kapak yüzü Lara','Kapak yüzü Ada']));
  ecat='dress';show('event');renderEvent();SND.ok()}
 function renderEvent(){const E=EVT[EV.e.t];
  $('#brief').innerHTML=`<div class="row"><span class="chip">${I(E.ic)} ${E.n}</span><span class="sm">${CITIES[EV.ci].n}</span></div><b style="display:block;margin-top:6px">${EV.e.n.includes(EV.who)?esc(EV.e.n)+' · Sahne arkası':esc(EV.who)+' · '+esc(EV.e.n)}</b>
@@ -806,7 +877,7 @@ $('#ecats').onclick=e=>{const b=e.target.closest('[data-ecat]');if(!b)return;eca
 $('#eopts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;applyChar(EV.c,b.dataset.a.slice(2),b.dataset.v);SND.tap();renderEvent()};
 $('#evQuit').onclick=()=>{EV=null;openMain()};
 $('#evDone').onclick=()=>{const done=EV.reqs.filter(q=>q.ok()).length,n=EV.reqs.length,fr=done/n,st=fr>=.99?3:fr>=.7?2:fr>=.35?1:0,E=EVT[EV.e.t],lv=lvlOf(S.fame);
- const pay=Math.round(E.pay*(1+.15*(lv-1))*Math.max(.15,st/3)),fame=Math.round(E.fame*Math.max(.3,st)),gem=st===3?1:0;
+ const tm=(1+.25*(CITIES[EV.ci].t||0))*(EV.e.bonus||1);const pay=Math.round(E.pay*Math.min(4,1+.08*(lv-1))*tm*Math.max(.15,st/3)),fame=Math.round(E.fame*tm*Math.max(.3,st)),gem=st===3?1:0;
  let drop=null;if(st===3&&Math.random()<.3){const pool=ALLPREM().filter(x=>!S.owned.includes(x));if(pool.length){drop=pool[Math.floor(Math.random()*pool.length)];S.owned.push(drop)}}
  S.done[EV.e.id]=st;S.album.unshift({d:dayNum(),c:CITIES[EV.ci].id,n:EV.e.n,t:EV.e.t,st,who:EV.who,char:EV.c});S.album=S.album.slice(0,60);S.gems+=gem;S.coins+=pay;
  const e=EV;EV=null;save();openMain();SND.win();addFame(fame);
@@ -900,7 +971,10 @@ function renderAlbum(){const all=ALLPREM(),own=all.filter(x=>S.owned.includes(x)
    İNTERNET: ARKADAŞLAR, HEDİYE, BULUT YEDEK
    ===================================================================== */
 let DB=null,UID=null,ONLINE=false,fCache={};
-function fbInit(){try{if(!window.firebase)return;firebase.initializeApp(FBCFG);DB=firebase.database();
+function loadJs(src){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function fbInit(){try{const F='https://www.gstatic.com/firebasejs/10.12.2/';await loadJs(F+'firebase-app-compat.js');await Promise.all([loadJs(F+'firebase-auth-compat.js'),loadJs(F+'firebase-database-compat.js')])}catch(e){console.warn('firebase yok');return}
+ fbInit2()}
+function fbInit2(){try{if(!window.firebase)return;firebase.initializeApp(FBCFG);DB=firebase.database();
   firebase.auth().onAuthStateChanged(u=>{if(u){UID=u.uid;goOnline()}});
   firebase.auth().signInAnonymously().catch(()=>{UID=S.pid;goOnline()});
   DB.ref('.info/connected').on('value',s=>{ONLINE=!!s.val();renderOnline()})}catch(e){console.warn(e)}}
@@ -1007,7 +1081,7 @@ fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck()}else openCreate(false);
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='7';
+const APPV='10';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -1036,7 +1110,7 @@ const TSTEPS=[
  {el:'#pCoin',ic:'coin',t:'Altın',p:'Oyunun parası. İşlerden ve dükkânlarından kazanırsın; yolculuk bileti, dükkân, stok ve vitrin kıyafetleri için harcarsın.'},
  {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
  {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
- {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır: İzmir, Bursa, Ankara, Antalya, Bodrum, Kapadokya, Trabzon, Gaziantep...'},
+ {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır; en uzaktaki Van için çok çalışman lazım! İki parmakla ya da sağdaki düğmelerle yakınlaştırabilirsin. <b>Malkara\'ya yaklaşınca binalar 3D yükselir!</b>'},
  {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. İşler <b>her gün değişir</b>; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
  {el:'#locPill',view:'map',ic:'plane',t:'Neredesin?',p:'Bir işi yapmak için o şehirde olman lazım. Başka bir şehre dokunup <b>Yolculuk</b> dersen bilet alırsın; yolculuk gerçek zamanlı sürer (1-4 dakika). Oyunu kapatsan da devam eder, açınca oraya varmış olursun.'},
  {ic:'dress',t:'Stil işi nasıl yapılır?',p:'İşe girince solda sanatçıyı, yukarıda da <b>isteklerini</b> görürsün (ör. "Yazlık elbise", "Pembe ruj"). Alttaki kıyafet ve makyajlarla onu giydir; yapılan istek yeşile döner. "Hazır, gönder!" deyince yıldız alırsın: 3 yıldız = en çok altın, ün, 1 elmas ve <b>özel kıyafet hediye şansı</b>.'},
@@ -1080,10 +1154,96 @@ if(S.name&&!S.tutDone)setTimeout(startTut,600);
 /* ---------- gizli kod: her şey açık ---------- */
 async function cheatCheck(k){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
  if(h!=='bd696527a178d82ef01a39381241a1f9565a17fe79cc378cccb80c73cbd9a2ec')return false}catch(e){return false}
- S.coins=999999;S.gems=9999;S.fame=Math.max(S.fame,6000);S.owned=ALLPREM();S.visited=CITIES.map(c=>c.id);
+ S.coins=999999;S.gems=9999;S.fame=Math.max(S.fame,lvlMin(Math.max(...CITIES.map(c=>c.lv))+1));S.owned=ALLPREM();S.visited=CITIES.map(c=>c.id);
  const types=Object.keys(SHOPT);S.shops=S.shops.map((x,i)=>{const s={type:x?x.type:types[i%types.length],lvl:MAXL,pend:0,last:Date.now()};s.stock=stockMax(s);return s});
  saveNow();renderAll();SND.win();modal(`<div class="big-ic">${I('key')}</div><h2>Her şey açıldı!</h2><p>999.999 altın, 9.999 elmas, Seviye ${lvlOf(S.fame)}, tüm şehirler, tüm özel kıyafetler ve 6 dükkânın hepsi en üst seviyede.</p><button class="btn" data-close style="width:100%">Süper</button>`);
  const r=$('#rcode');if(r)r.value='';return true}
+
+
+/* =====================================================================
+   MALKARA: yaklaşınca 3D binalar (gerçeğe yakın tahmini plan)
+   ===================================================================== */
+const TOWN=(()=>{const O={x:100,y:226},S=1,rot=-.14,cs=Math.cos(rot),sn=Math.sin(rot);
+ const P=(x,y)=>[O.x+(x*cs-y*sn)*S,O.y+(x*sn+y*cs)*S];
+ /* caddeler: [noktalar], genişlik, ad */
+ const roads=[
+  {p:[[-15,1.2],[-9,.6],[-4,.2],[0,0],[4,-.4],[9,-1.2],[15,-2.4]],w:.9,n:'Cumhuriyet Cd.',main:1},
+  {p:[[.3,-11],[.2,-6],[0,0],[-.6,5],[-1.4,11]],w:.75},
+  {p:[[-9,-7],[-8.2,-2],[-8,.6],[-8.6,6],[-9.5,10]],w:.55},{p:[[8,-8],[7.6,-3],[8,-1],[8.8,5],[9.6,9]],w:.55},
+  {p:[[-12,-4.5],[-6,-4],[-1,-4.4],[5,-4.6],[12,-5.6]],w:.5},{p:[[-13,5.2],[-6,5],[-.5,4.8],[5,4.6],[12,4]],w:.5},
+  {p:[[-4.5,-10],[-4.2,-4],[-4,0],[-4.4,4.8],[-5,9]],w:.42},{p:[[4.4,-10],[4.2,-4.6],[4,-.4],[4.6,4.6],[5,9]],w:.42},
+  {p:[[15,-2.4],[20,-4],[26,-6.5]],w:.9,n:'Tekirdağ yolu'},{p:[[-15,1.2],[-21,2.4],[-27,4]],w:.9,n:'Keşan yolu'},
+  {p:[[-10,-8.5],[-3,-8],[3,-8.2],[10,-9]],w:.42},{p:[[-11,8.6],[-3,8.2],[3,8],[11,7.6]],w:.42}];
+ const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)};
+ const nearRoad=(x,y,pad)=>roads.some(r=>r.p.some((q,i)=>i&&segD(x,y,r.p[i-1],q)<r.w/2+pad));
+ /* özel yerler (tahmini konum) */
+ const spots=[
+  {k:'cami',n:'Gazi Ömer Bey Camii',x:-2.2,y:-1.9},{k:'bel',n:'Malkara Belediyesi',x:2.1,y:1.8},{k:'meydan',n:'Meydan',x:1.6,y:-1.6},
+  {k:'stad',n:'Atatürk Stadyumu',x:10.6,y:6.8},{k:'park',n:'Park',x:-6.3,y:2.6},{k:'pazar',n:'Pazar Yeri',x:-6.2,y:-6.3},
+  {k:'macar',n:'Macar Tarım',x:6.3,y:-2.1},{k:'lise',n:'Lise',x:6.2,y:7},{k:'dugun',n:'Düğün Salonu',x:-10.8,y:3.2}];
+ const busy=(x,y)=>spots.some(s=>Math.hypot(s.x-x,s.y-y)<(s.k==='stad'?3.2:s.k==='park'||s.k==='pazar'?2:1.4));
+ const r=seeded(1959),B=[];
+ for(let gx=-14;gx<=14;gx+=1.05)for(let gy=-11;gy<=11;gy+=1.05){const x=gx+(r()-.5)*.25,y=gy+(r()-.5)*.25,d=Math.hypot(x*.85,y);
+  if(d>13.5||nearRoad(x,y,.5)||busy(x,y))continue;if(r()>Math.max(.3,1.25-d/11))continue;
+  const center=d<4.5,mid=d<8.5,w=.7+r()*.3,dd=.7+r()*.3;
+  const h=center?1.6+r()*1.8:mid?.9+r()*1.2:.45+r()*.4;const roof=!center&&(r()<(mid?.45:.85));
+  B.push({x,y,w,d:dd,h,roof,c:rpick(r,center?['#fff6ec','#ffe9f2','#f2eeff','#fff3d6','#e9f6ff']:['#fff6ec','#ffe9f2','#f6efe4','#fff3d6','#eef9ec']),rc:rpick(r,['#d9614c','#c8553d','#e07a5f'])})}
+ /* ayçiçeği tarlaları */
+ const fields=[[-19,-9,6,4],[18,-11,7,4.5],[17,9,6,5],[-19,8,6,4.5],[-1,-17,8,3.5],[2,15.5,8,3.5]];
+ return {O,S,P,roads,spots,B,fields}})();
+function renderTown(){const g=document.getElementById('town');if(!g)return;const k=MZ.k;if(k<2.5){if(g.childElementCount)g.innerHTML='';return}
+ const T=TOWN,P=T.P,S=T.S,a=Math.min(1,(k-2.5)/2.5),hf=Math.min(1,Math.max(0,(k-6)/14)),upp=(MZ.base.w/k)/MZ.base.px;
+ const H=h=>h*S*.85*hf, pt=a=>a[0].toFixed(3)+' '+a[1].toFixed(3);
+ let o=`<g opacity="${a.toFixed(2)}">`;
+ /* zemin ve tarlalar */
+ o+=`<ellipse cx="${T.O.x}" cy="${T.O.y}" rx="${15.5*S}" ry="${12.5*S}" fill="#d9f0c4" opacity=".9"/>`;
+ T.fields.forEach(([x,y,w,h])=>{const c=[P(x-w/2,y-h/2),P(x+w/2,y-h/2),P(x+w/2,y+h/2),P(x-w/2,y+h/2)];o+=`<path d="M${c.map(pt).join('L')}Z" fill="#ffd23f" stroke="#e8a800" stroke-width="${(1*upp).toFixed(3)}"/>`;
+  if(k>10)for(let i=0;i<14;i++){const q=P(x-w/2+.4+(i%7)*(w-.8)/6,y-h/4+Math.floor(i/7)*h/2);o+=`<circle cx="${q[0].toFixed(3)}" cy="${q[1].toFixed(3)}" r="${(.18*S).toFixed(3)}" fill="#7a4a12"/>`}});
+ /* yollar */
+ T.roads.forEach(r=>{const d='M'+r.p.map(q=>pt(P(...q))).join('L');o+=`<path d="${d}" fill="none" stroke="#b8b1c9" stroke-width="${(r.w*S+upp*2).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f4f1fa" stroke-width="${(r.w*S).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(r.main&&k>9)o+=`<path d="${d}" fill="none" stroke="#ffd166" stroke-width="${(.07*S).toFixed(3)}" stroke-dasharray="${(.4*S).toFixed(3)} ${(.4*S).toFixed(3)}"/>`});
+ /* özel yerlerin zemini */
+ const sp=k2=>T.spots.find(s=>s.k===k2);
+ {const s=sp('stad'),c=P(s.x,s.y);o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${2.6*S}" ry="${1.7*S}" fill="#e8806a" transform="rotate(-8 ${c[0]} ${c[1]})"/><ellipse cx="${c[0]}" cy="${c[1]}" rx="${2.1*S}" ry="${1.25*S}" fill="#5fbf5a" transform="rotate(-8 ${c[0]} ${c[1]})"/><path d="M${c[0]} ${c[1]-1.2*S}V${c[1]+1.2*S}" stroke="#fff" stroke-width="${(.05*S).toFixed(3)}" transform="rotate(-8 ${c[0]} ${c[1]})"/>`}
+ {const s=sp('park'),c=P(s.x,s.y);o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${1.6*S}" ry="${1.2*S}" fill="#8fd27a"/>`}
+ {const s=sp('meydan'),c=P(s.x,s.y);o+=`<circle cx="${c[0]}" cy="${c[1]}" r="${1.1*S}" fill="#efe4d3" stroke="#d8c6ae" stroke-width="${upp}"/><circle cx="${c[0]}" cy="${c[1]}" r="${.35*S}" fill="#8fd0ff"/>`}
+ /* binalar: arkadan öne */
+ const items=[];
+ T.B.forEach(b=>items.push({y:b.y+b.d/2,f:()=>box(b.x,b.y,b.w,b.d,b.h,b.c,b.roof?b.rc:null)}));
+ const L=[];  // etiketler
+ T.spots.forEach(s=>{const c=P(s.x,s.y);
+  if(s.k==='cami')items.push({y:s.y+.9,f:()=>box(s.x,s.y,1.6,1.6,.9,'#f3eee6',null,'tb')+dome(s.x,s.y,.62,.9)+box(s.x+1.05,s.y-.6,.24,.24,3.6,'#f3eee6',null,'tb')+cone(s.x+1.05,s.y-.6,.17,3.6,.7)});
+  else if(s.k==='bel')items.push({y:s.y+.9,f:()=>box(s.x,s.y,2,1.3,1.5,'#fff1d6',null,'tb')+flag(s.x,s.y-.3,1.5)});
+  else if(s.k==='macar')items.push({y:s.y+.7,f:()=>box(s.x,s.y,1.7,1.2,1.1,'#e6f5df',null,'tb')+sign(s.x,s.y+.6,1.1,'#3f8f3a')});
+  else if(s.k==='lise')items.push({y:s.y+1,f:()=>box(s.x,s.y,2.6,1.4,1.4,'#ffe7c2',null,'tb')});
+  else if(s.k==='dugun')items.push({y:s.y+.8,f:()=>box(s.x,s.y,2,1.4,1.2,'#ffffff','#c9b8ff','tb')});
+  else if(s.k==='stad')[[-2.5,0,.5,2.6],[2.5,0,.5,2.6]].forEach(([dx,dy,w,d])=>items.push({y:s.y+dy+d/2,f:()=>box(s.x+dx,s.y+dy,w,d,.5,'#d6d0e6',null)}));
+  else if(s.k==='pazar')[[-1,-.6,'#ff5fa8'],[0,-.6,'#7be0b4'],[1,-.6,'#ffd166'],[-1,.6,'#8b5cff'],[0,.6,'#ff8a5c'],[1,.6,'#4fb7ff']].forEach(([dx,dy,c2])=>items.push({y:s.y+dy+.4,f:()=>tent(s.x+dx,s.y+dy,c2)}));
+  else if(s.k==='park')for(let i=0;i<7;i++){const tx=s.x+Math.cos(i*.9)*1.05,ty=s.y+Math.sin(i*.9)*.75;items.push({y:ty,f:()=>tree(tx,ty)})}
+  L.push(s)});
+ items.sort((p,q)=>p.y-q.y).forEach(it=>o+=it.f());
+ /* etiketler */
+ if(k>9){const fs=12*upp,ls=Math.min(1,(k-9)/4);
+  L.forEach(s=>{const c=P(s.x,s.y);const tall=s.k==='cami'?4.6:s.k==='bel'?2.4:1.8;const y=c[1]-H(tall)-fs*.9;
+   o+=`<g opacity="${ls}"><text x="${c[0]}" y="${y}" text-anchor="middle" font-size="${fs.toFixed(3)}" font-weight="800" fill="#4a2f8f" style="paint-order:stroke" stroke="#fff" stroke-width="${(3*upp).toFixed(3)}">${s.n}</text></g>`});
+  T.roads.filter(r=>r.n).forEach(r=>{const m=r.p[Math.floor(r.p.length/2)],m2=r.p[Math.floor(r.p.length/2)+1]||r.p[r.p.length-1],c=P(...m),c2=P(...m2),ang=Math.atan2(c2[1]-c[1],c2[0]-c[0])*180/Math.PI;
+   o+=`<text x="${c[0]}" y="${c[1]}" dy="${(fs*.35).toFixed(3)}" text-anchor="middle" font-size="${(fs*.85).toFixed(3)}" font-weight="700" fill="#7a6aa8" transform="rotate(${ang.toFixed(1)} ${c[0]} ${c[1]})" style="paint-order:stroke" stroke="#f4f1fa" stroke-width="${(2*upp).toFixed(3)}">${r.n}</text>`})}
+ g.innerHTML=o+'</g>';
+ /* --- çizim yardımcıları (kapanış içinde H, P kullanır) --- */
+ function quad(a,b,c,d,f,cls){return `<path${cls?` class="${cls}"`:''} d="M${pt(a)}L${pt(b)}L${pt(c)}L${pt(d)}Z" fill="${f}"/>`}
+ function box(x,y,w,d,h,col,roof,cls){const c=[P(x-w/2,y-d/2),P(x+w/2,y-d/2),P(x+w/2,y+d/2),P(x-w/2,y+d/2)],hh=H(h),up=q=>[q[0],q[1]-hh];let s2='';
+  /* görünen yan yüzler: alt kenarı izleyiciye bakanlar */
+  for(let i=0;i<4;i++){const A=c[i],Bq=c[(i+1)%4],nx=Bq[1]-A[1],ny=-(Bq[0]-A[0]);if(ny>0||(Math.abs(ny)<1e-6&&nx>0)){const sh=nx>0?.82:.9;s2+=quad(A,Bq,up(Bq),up(A),shade(col,sh),cls)}}
+  if(roof){const t=c.map(up),cx2=(t[0][0]+t[2][0])/2,cy2=(t[0][1]+t[2][1])/2-hh*.45-.0001;s2+=quad(t[0],t[1],t[2],t[3],shade(roof,.8),cls)+`<path${cls?` class="${cls}"`:''} d="M${pt(t[3])}L${pt(t[2])}L${cx2} ${cy2}Z" fill="${roof}"/><path d="M${pt(t[2])}L${pt(t[1])}L${cx2} ${cy2}Z" fill="${shade(roof,.85)}"/>`}
+  else s2+=quad(...c.map(up),col,cls)+(hh>0?`<path d="M${c.map(q=>pt(up(q))).join('L')}Z" fill="none" stroke="${shade(col,.75)}" stroke-width="${(.8*upp).toFixed(3)}"/>`:'');
+  return s2}
+ function dome(x,y,rr,h){const c=P(x,y),hh=H(h),R=rr*S;return `<path class="tb" d="M${c[0]-R} ${c[1]-hh}A${R} ${R*(.4+hf*.6)} 0 0 1 ${c[0]+R} ${c[1]-hh}Z" fill="#c9d6e8"/>`}
+ function cone(x,y,rr,h,ch){const c=P(x,y),b=c[1]-H(h),R=rr*S;return `<path class="tb" d="M${c[0]-R} ${b}L${c[0]} ${b-H(ch)-R*.6}L${c[0]+R} ${b}Z" fill="#9fb2cc"/>`}
+ function flag(x,y,h){const c=P(x,y),b=c[1]-H(h);return `<path d="M${c[0]} ${b}V${b-.6*S*Math.max(hf,.3)}" stroke="#8a7cc0" stroke-width="${upp}"/><path d="M${c[0]} ${b-.6*S*Math.max(hf,.3)}h${.35*S}v${.2*S}h${-.35*S}z" fill="#e8406a"/>`}
+ function sign(x,y,h,col){const c=P(x,y),b=c[1]-H(h)*.7;return `<rect x="${c[0]-.45*S}" y="${b-.12*S}" width="${.9*S}" height="${.24*S}" rx="${.05*S}" fill="${col}"/>`}
+ function tent(x,y,col){const c=P(x,y),hh=H(.7),R=.42*S;return `<path d="M${c[0]-R} ${c[1]}L${c[0]-R} ${c[1]-hh*.6}L${c[0]} ${c[1]-hh-.05*S}L${c[0]+R} ${c[1]-hh*.6}L${c[0]+R} ${c[1]}Z" fill="${col}"/><path d="M${c[0]-R} ${c[1]-hh*.6}L${c[0]} ${c[1]-hh-.05*S}L${c[0]+R} ${c[1]-hh*.6}" fill="${shade(col,.85)}"/>`}
+ function tree(x,y){const c=P(x,y),hh=H(.9);return `<path d="M${c[0]} ${c[1]}V${c[1]-hh*.5}" stroke="#7a4a2a" stroke-width="${(.08*S).toFixed(3)}"/><circle cx="${c[0]}" cy="${c[1]-hh*.6-.22*S}" r="${.3*S}" fill="#4fae5a"/>`}
+}
 </script>
 </body>
 </html>
