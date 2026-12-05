@@ -5653,11 +5653,13 @@ const MKJOBS=[
  {k:'lise',n:'Lise Mezuniyet Balosu',t:'defile',who:'Mezun Selin',p:[5,-16],b:'#8b5cff',desc:'Balonun yıldızını hazırla'},
  {k:'macar',n:'Macar Tarım Reklamı',t:'cekim',who:'Reklam yüzü Lara',p:[-4,14],b:'#3f8f3a',desc:'Macar Tarım için reklam çekimi'},
  {k:'kafe',n:'Meydan Kafe Açılışı',t:'konser',who:'Şarkıcı Ada Blaze',p:[6,3],b:'#c8a27c',desc:'Açılışta sahneye çıkacak şarkıcıyı hazırla'}];
-function malkaraJobs(ci){const d=dayNum(),r=seeded(d*313+71),pick=rshuf(r,MKJOBS.map((_,i)=>i)).slice(0,4).sort();
- return pick.map((j,k)=>{const J=MKJOBS[j];return {id:`${d}-mlk-${J.k}`,t:J.t,n:J.n,who:J.who,mk:J.k,bonus:1.6,desc:J.desc,seed:d*7919+j*977+5}})}
+const SLOTH=4;const slotNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/(SLOTH*36e5));
+const slotLeft=()=>{const L=SLOTH*36e5,t=Date.now()-new Date().getTimezoneOffset()*60000;return L-(t%L)};
+function malkaraJobs(ci){const d=slotNum(),r=seeded(d*313+71),pick=rshuf(r,MKJOBS.map((_,i)=>i)).slice(0,3).sort();
+ return pick.map((j,k)=>{const J=MKJOBS[j];return {id:`s${d}-mlk-${J.k}`,t:J.t,n:J.n,who:J.who,mk:J.k,bonus:1.6,desc:J.desc,seed:d*7919+j*977+5}})}
 const EVT={konser:{n:'Konser',ic:'mic',pay:260,fame:16,desc:'Sahne arkasında sanatçıyı hazırla'},defile:{n:'Defile',ic:'dress',pay:320,fame:20,desc:'Mankeni podyuma hazırla'},cekim:{n:'Dergi Çekimi',ic:'camera',pay:210,fame:12,desc:'Kapak modelinin stilini yap'}};
-function cityEvents(ci){if(CITIES[ci].mk)return malkaraJobs(ci);const d=dayNum(),r=seeded(d*131+ci*977+13),ev=[];
- const add=(t,n)=>ev.push({id:`${d}-${CITIES[ci].id}-${ev.length}`,t,n,seed:d*7919+ci*104729+ev.length*31});
+function cityEvents(ci){if(CITIES[ci].mk)return malkaraJobs(ci);const d=slotNum(),r=seeded(d*131+ci*977+13),ev=[];
+ const add=(t,n)=>ev.push({id:`s${d}-${CITIES[ci].id}-${ev.length}`,t,n,seed:d*7919+ci*104729+ev.length*31});
  if(r()<.6)add('konser',`${rpick(r,SINGERS)} Konseri`);if(r()<.55)add('defile',`${rpick(r,SHOWS)} Defilesi`);if(r()<.45)add('cekim',`${rpick(r,MAGS)} Dergisi Çekimi`);
  if(!ev.length)add(r()<.5?'cekim':'konser',r()<.5?`${rpick(r,MAGS)} Dergisi Çekimi`:`${rpick(r,SINGERS)} Konseri`);return ev}
 function landmark(ic,c){switch(ic){
@@ -5754,7 +5756,7 @@ function openCity(i){const c=CITIES[i],lv=lvlOf(S.fame);SND.tap();
   <rect width="400" height="140" fill="url(#bn)"/>${Array.from({length:12},(_,k)=>`<rect x="${k*34}" y="${55+((k*37)%45)}" width="28" height="120" fill="#3b2575" opacity="${.22+(k%3)*.1}"/>`).join('')}
   <g transform="translate(330 132) scale(2.2)">${landmark(c.ic,'#fff')}</g></svg><button class="xbtn" data-close>${I('x')}</button></div><div class="in">
   <div class="row"><h2 class="title" style="margin:0">${c.n}</h2>${c.home?`<span class="chip gold">${I('home')} Evin</span>`:''}${here?`<span class="chip ok">${I('pin')} Buradasın</span>`:''}</div>
-  <p class="sm" style="margin:4px 0 0">Bugünün işleri · yarın hepsi değişecek</p>`;
+  <p class="sm" style="margin:4px 0 0">${I('clock')} Yeni işler ${fmtT(slotLeft())} sonra geliyor</p>`;
  ev.forEach(e=>{const E=EVT[e.t],st=S.done[e.id];h+=`<div class="evc"><div class="ico">${I(E.ic)}</div><div><b>${e.n}</b><span class="sm">${e.desc||E.desc} · ${fmt(Math.round(E.pay*(1+.25*(c.t||0))*(e.bonus||1)))}+ altın</span></div>
   ${st!==undefined?`<span class="chip ok go">${I('check')} ${'★'.repeat(st)}</span>`:here?`<button class="btn go" data-a="event" data-v="${i}:${ev.indexOf(e)}" style="padding:10px 16px">Başla</button>`:`<span class="chip go">${I('lock')} Orada değilsin</span>`}</div>`});
  if(c.home)h+=`<button class="btn ghost" data-a="nav" data-v="region" style="width:100%;margin-top:14px">${I('store')} Bölgeme git</button>`;
@@ -5785,12 +5787,12 @@ function makeReqs(r,n,type){const c=()=>EV.c,reqs=[],cols=Object.keys(CLN),add=(
   {t:type==='konser'?'Sahne için simli yanak':'Simli yanak',ok:()=>c().mk.sim},{t:`${HAIR[hk].n} saç`,ok:()=>c().hair.k===hk},{t:`${capF(HCN[hc])} saç`,ok:()=>c().hair.c===hc}]);
  for(const q of pool){if(reqs.length>=n)break;reqs.push(q)}return reqs}
 const ECATS=[['dress','Elbise'],['top','Üst'],['bottom','Alt'],['shoes','Ayakkabı'],['acc','Takı'],['sac','Saç'],['mk','Makyaj']];
-function startEvent(ci,ei){const e=cityEvents(ci)[ei],r=seeded(e.seed),lv=lvlOf(S.fame);closeSheet();
- EV={e,ci,c:npcDoll(r),start:Date.now()};const tier=CITIES[ci].t||0;const n=Math.min(12,3+Math.floor(Math.min(lv,12)/2)+tier+(e.t==='defile'?1:0));EV.reqs=makeReqs(r,n,e.t);
+function startEvent(ci,ei,obj){const e=obj||cityEvents(ci)[ei],r=seeded(e.seed),lv=lvlOf(S.fame);closeSheet();
+ EV={e,ci,c:npcDoll(r),start:Date.now()};const tier=e.shop?Math.min(3,Math.floor(lv/6)):(CITIES[ci].t||0);const n=Math.min(12,3+Math.floor(Math.min(lv,12)/2)+tier+(e.t==='defile'?1:0));EV.reqs=makeReqs(r,n,e.t);
  EV.who=e.who||(e.t==='konser'?e.n.replace(' Konseri',''):e.t==='defile'?rpick(r,['Manken Selin','Manken Nil','Manken Ece','Manken Duru']):rpick(r,['Kapak yüzü Mina','Kapak yüzü Lara','Kapak yüzü Ada']));
  ecat='dress';show('event');renderEvent();SND.ok()}
 function renderEvent(){const E=EVT[EV.e.t];
- $('#brief').innerHTML=`<div class="row"><span class="chip">${I(E.ic)} ${E.n}</span><span class="sm">${CITIES[EV.ci].n}</span></div><b style="display:block;margin-top:6px">${EV.e.n.includes(EV.who)?esc(EV.e.n)+' · Sahne arkası':esc(EV.who)+' · '+esc(EV.e.n)}</b>
+ $('#brief').innerHTML=`<div class="row"><span class="chip">${EV.e.shop?I('store')+' Dükkân':I(E.ic)+' '+E.n}</span><span class="sm">${CITIES[EV.ci].n}</span></div><b style="display:block;margin-top:6px">${EV.e.n.includes(EV.who)?esc(EV.e.n)+' · Sahne arkası':esc(EV.who)+' · '+esc(EV.e.n)}</b>
   <div class="reqs">${EV.reqs.map(q=>{const k=q.ok();return `<span class="${k?'ok':''}">${k?I('check'):I('sparkle')} ${q.t}</span>`}).join('')}</div>`;
  $('#npc').innerHTML=hairDefs(EV.c)+doll(EV.c);
  $('#ecats').innerHTML=ECATS.map(([k,n])=>`<button class="cat ${ecat===k?'on':''}" data-ecat="${k}">${n}</button>`).join('');
@@ -5801,16 +5803,16 @@ $('#ecats').onclick=e=>{const b=e.target.closest('[data-ecat]');if(!b)return;eca
 $('#eopts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;applyChar(EV.c,b.dataset.a.slice(2),b.dataset.v);SND.tap();renderEvent()};
 $('#evQuit').onclick=()=>{EV=null;openMain()};
 $('#evDone').onclick=()=>{if(!EV)return;const done=EV.reqs.filter(q=>q.ok()).length,n=EV.reqs.length,fr=done/n,st=fr>=.99?3:fr>=.7?2:fr>=.35?1:0,E=EVT[EV.e.t],lv=lvlOf(S.fame);
- const tm=(1+.25*(CITIES[EV.ci].t||0))*(EV.e.bonus||1);const pay=Math.round(E.pay*Math.min(4,1+.08*(lv-1))*tm*Math.max(.15,st/3)),fame=Math.round(E.fame*tm*Math.max(.3,st)),gem=st===3?1:0;
+ const tm=EV.e.shop?EV.e.bonus:(1+.25*(CITIES[EV.ci].t||0))*(EV.e.bonus||1);const pay=Math.round(E.pay*Math.min(4,1+.08*(lv-1))*tm*Math.max(.15,st/3)),fame=Math.round(E.fame*tm*Math.max(.3,st)),gem=st===3?1:0;
  let drop=null;if(st===3&&Math.random()<.3){const pool=ALLPREM().filter(x=>!S.owned.includes(x));if(pool.length){drop=pool[Math.floor(Math.random()*pool.length)];S.owned.push(drop)}}
- S.done[EV.e.id]=st;S.album.unshift({d:dayNum(),c:CITIES[EV.ci].id,n:EV.e.n,t:EV.e.t,st,who:EV.who,char:EV.c});S.album=S.album.slice(0,60);S.gems+=gem;S.coins+=pay;
- const e=EV;EV=null;save();openMain();SND.win();addFame(fame);
+ if(EV.e.shop){const sh=S.shops[EV.e.shop-1];if(sh){sh.served=(sh.served||0)+1}}else S.done[EV.e.id]=st;S.album.unshift({d:dayNum(),c:CITIES[EV.ci].id,n:EV.e.n,t:EV.e.t,st,who:EV.who,char:EV.c});S.album=S.album.slice(0,60);S.gems+=gem;S.coins+=pay;
+ const e=EV;EV=null;save();openMain();if(e.e.shop)setView('region');SND.win();addFame(fame);
  const [dc,dk]=drop?drop.split(':'):[];
  modal(`<svg viewBox="40 20 220 330" style="width:150px;height:200px">${hairDefs(e.c)+doll(e.c)}</svg><h2>${['Olmadı...','Fena değil','Çok iyi!','Mükemmel!'][st]}</h2>
   <div class="stars">${[1,2,3].map(i=>I('star',i<=st?'':'off')).join('')}</div><p>${done}/${n} istek tamam</p>
   <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px"><span class="chip gold">${I('coin')} +${fmt(pay)}</span><span class="chip">${I('star')} +${fame} ün</span>${gem?`<span class="chip" style="color:#7dd3fc">${I('gem')} +1</span>`:''}</div>
   ${drop?`<div class="card" style="margin-top:14px;text-align:center"><b>Hediye kazandın!</b><svg viewBox="${dc==='acc'?accVB(dk):dc==='hair'?'50 12 200 320':dc==='shoes'?'104 452 94 120':'40 160 220 410'}" style="width:120px;height:120px;display:block;margin:8px auto">${doll((()=>{const s=clone(CH);if(dc==='acc')s.acc=[dk];else if(dc==='hair')s.hair.k=dk;else if(dc==='dress')s.dress=dk;else if(dc==='top'){s.dress='yok';s.top=dk}else if(dc==='bottom'){s.dress='yok';s.bottom=dk}else s.shoes=dk;return s})())}</svg><span class="sm">${CATOBJ[dc][dk].n} gardırobuna eklendi</span></div>`:''}
-  <button class="btn" data-close style="width:100%;margin-top:14px">Devam</button>`)};
+  ${e.e.shop&&S.shops[e.e.shop-1]?`<button class="btn gold" data-a="serve" data-v="${e.e.shop-1}" style="width:100%;margin-top:14px">${I('users')} Sıradaki müşteri</button><button class="btn ghost" data-close style="width:100%;margin-top:8px">Dükkâna dön</button>`:`<button class="btn" data-close style="width:100%;margin-top:14px">Devam</button>`}`)};
 
 /* =====================================================================
    BÖLGE VE DÜKKÂNLAR (gerçek zamanlı)
@@ -5839,7 +5841,7 @@ function renderRegion(){const el=$('#regionBody');
  if(S.city!=='ist'||S.travel){el.innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><div class="big-ic">${I('home')}</div><h2>Bölgen İstanbul'da</h2><p class="mut">Dükkânlarını yönetmek için İstanbul'da olman lazım. Dükkânlar sen yokken de satış yapmaya devam ediyor.</p>
   ${S.travel?'':`<button class="btn" data-a="flyhome">${I('plane')} İstanbul'a uç</button>`}</div>`+shopSummary();return}
  const lv=lvlOf(S.fame);let h=`<div class="row"><div><h2 class="title">Moda Sokağı</h2><span class="sm">İstanbul · senin bölgen</span></div><div class="sp"></div><button class="btn gold" data-a="collectAll">${I('coin')} Hepsini topla</button></div>
-  <p class="sm">Dükkânlar stokları bittikçe durur. Kasaları en fazla ${CAPH} saatlik kazanç biriktirir, ara ara gel topla!</p><div class="cards">`;
+  <p class="sm"><b>Müşteriye bak</b> ile dükkânına girip gelen müşteriyi kendin hazırlarsın; müşterinin sonu yok, her biri 3 stok harcar. Dükkânlar stokları bittikçe durur. Kasaları en fazla ${CAPH} saatlik kazanç biriktirir, ara ara gel topla!</p><div class="cards">`;
  S.shops.forEach((s,i)=>{if(!s){const need=PLOTLV[i];h+=need>lv?`<div class="plot empty">${I('lock')}<b>Arsa ${i+1}</b><span class="sm">Seviye ${need}'de açılır</span></div>`
    :`<button class="plot empty" data-a="buildMenu" data-v="${i}">${I('plus')}<b>Boş arsa</b><span class="sm">Dükkân aç</span></button>`;return}
   accrue(s);const T=SHOPT[s.type],sp=s.stock/stockMax(s);
@@ -5847,7 +5849,7 @@ function renderRegion(){const el=$('#regionBody');
    <div class="row"><b>${T.n}</b><span class="chip">Sv ${s.lvl}</span><div class="sp"></div><span class="sm">${fmt(incomeH(s))}/sa</span></div>
    <div class="sm">Stok ${Math.floor(s.stock)}/${stockMax(s)} ${s.stock<1?'· <b style="color:#ff8a5c">Bitti!</b>':''}</div><div class="bar ${sp<.25?'low':''}"><i style="width:${(sp*100).toFixed(0)}%"></i></div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn gold" data-a="collect" data-v="${i}" style="padding:9px 12px;font-size:14px" ${s.pend<1?'disabled':''}>${I('coin')} ${fmt(s.pend)}</button>
-    <button class="btn ghost" data-a="restock" data-v="${i}" style="padding:9px 12px;font-size:14px">${I('box')} Stok al</button>${s.lvl<MAXL?`<button class="btn ghost" data-a="upgrade" data-v="${i}" style="padding:9px 12px;font-size:14px">${I('up')} ${fmt(upCost(s))}</button>`:''}</div></div>`});
+    <button class="btn" data-a="serve" data-v="${i}" style="padding:9px 12px;font-size:14px">${I('users')} Müşteriye bak</button><button class="btn ghost" data-a="restock" data-v="${i}" style="padding:9px 12px;font-size:14px">${I('box')} Stok al</button>${s.lvl<MAXL?`<button class="btn ghost" data-a="upgrade" data-v="${i}" style="padding:9px 12px;font-size:14px">${I('up')} ${fmt(upCost(s))}</button>`:''}</div></div>`});
  el.innerHTML=h+'</div>';save()}
 function shopSummary(){const own=S.shops.filter(Boolean);if(!own.length)return '';own.forEach(accrue);const pend=own.reduce((a,s)=>a+s.pend,0),empty=own.filter(s=>s.stock<1).length;
  return `<div class="card"><b>Dükkânlarının durumu</b><p class="sm">${own.length} dükkân · kasada ${fmt(pend)} altın birikti${empty?` · ${empty} dükkânın stoğu bitti`:''}</p></div>`}
@@ -5983,6 +5985,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){close
   case 'event':{const [ci,ei]=v.split(':').map(Number);startEvent(ci,ei);break}
   case 'nav':closeSheet();setView(v);break;
   case 'buildMenu':buildMenu(+v);break;
+  case 'serve':if($('#modal').classList.contains('on')){MQ.length=0;$('#modal').classList.remove('on')}serve(+v);break;
   case 'build':case 'collect':case 'collectAll':case 'restock':case 'upgrade':shopAct(a,v);break;
   case 'buy':buy(v);break;
   case 'gem2coin':if(S.gems>0){S.gems--;addCoins(300);renderShop()}break;
@@ -5995,7 +5998,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){close
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
 /* ---------- zaman döngüsü ---------- */
-function tick(){if(S.travel&&Date.now()>=S.travel.end)arrive();
+let lastSlot=null;function tick(){if(S.travel&&Date.now()>=S.travel.end)arrive();
+ const sl=slotNum();if(lastSlot!==null&&sl!==lastSlot&&S.name){if(view==='map'&&$('#main').classList.contains('on'))drawWorld();toast(`${I('sparkle')} Şehirlere yeni işler geldi!`,3000)}lastSlot=sl;
  if(view==='map'&&$('#main').classList.contains('on')){if(S.travel){const tp=travelPos(),pg=$('#planeG');if(pg&&tp){pg.dataset.x=tp.x;pg.dataset.y=tp.y;pg.setAttribute('transform',`translate(${tp.x} ${tp.y}) scale(${(1/Math.pow(MZ.k,.92)).toFixed(5)})`)}else drawWorld();const t=$('#tLeft');if(t)t.textContent=fmtT(S.travel.end-Date.now())}}
  const d=dayNum();if(S.name&&S.lastDay<d&&!TUT&&S.tutDone){dailyCheck();if(view==='map')drawWorld()}}
 setInterval(tick,1000);
@@ -6003,7 +6007,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='18';
+const APPV='19';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6033,10 +6037,10 @@ const TSTEPS=[
  {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
  {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
  {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır; en uzaktaki Van için çok çalışman lazım! İki parmakla ya da sağdaki düğmelerle yakınlaştırabilirsin. <b>Malkara\'ya yaklaşınca binalar 3D yükselir!</b>'},
- {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. İşler <b>her gün değişir</b>; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
+ {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. Her <b>4 saatte bir</b> yeni işler gelir; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
  {el:'#locPill',view:'map',ic:'plane',t:'Neredesin?',p:'Bir işi yapmak için o şehirde olman lazım. Başka bir şehre dokunup <b>Yolculuk</b> dersen bilet alırsın; yolculuk gerçek zamanlı sürer (1-4 dakika). Oyunu kapatsan da devam eder, açınca oraya varmış olursun.'},
  {ic:'dress',t:'Stil işi nasıl yapılır?',p:'İşe girince solda sanatçıyı, yukarıda da <b>isteklerini</b> görürsün (ör. "Yazlık elbise", "Pembe ruj"). Alttaki kıyafet ve makyajlarla onu giydir; yapılan istek yeşile döner. "Hazır, gönder!" deyince yıldız alırsın: 3 yıldız = en çok altın, ün, 1 elmas ve <b>özel kıyafet hediye şansı</b>.'},
- {el:'#nav [data-nav="region"]',ic:'store',t:'Bölgem: dükkânların',p:'İstanbul\'daki Moda Sokağı senin. Boş arsaya butik, kafe, kuaför, pastane, çiçekçi ya da takıcı açarsın. Dükkânlar <b>sen yokken de satış yapar</b> ama stok bittikçe durur. Ara ara gelip kasayı topla, stok al, dükkânı geliştir. Kasa en fazla 8 saatlik para biriktirir.'},
+ {el:'#nav [data-nav="region"]',ic:'store',t:'Bölgem: dükkânların',p:'İstanbul\'daki Moda Sokağı senin. Boş arsaya butik, kafe, kuaför, pastane, çiçekçi ya da takıcı açarsın. Dükkânlar <b>sen yokken de satış yapar</b> ama stok bittikçe durur. Ara ara gelip kasayı topla, stok al, dükkânı geliştir. <b>Müşteriye bak</b> düğmesiyle dükkânına girip müşterileri kendin hazırlayabilirsin; harita işleri bitince bile oynayacak bir şey hep var.'},
  {el:'#nav [data-nav="ward"]',ic:'hanger',t:'Gardırop',p:'Kendi karakterini istediğin zaman değiştirirsin. Vitrinden aldığın ya da işlerden kazandığın özel kıyafetler de burada çıkar.'},
  {el:'#nav [data-nav="shop"]',ic:'bag',t:'Günün Vitrini',p:'Her gece yenilenen özel kıyafetler. Beğendiğini kaçırma, aynı eşya uzun süre tekrar gelmeyebilir. Fazla elmasını burada altına bozdurabilirsin.'},
  {el:'#nav [data-nav="album"]',ic:'photo',t:'Albüm',p:'Yaptığın her stil işinin fotoğrafı burada saklanır. Gezdiğin şehirleri ve topladığın özel eşyaları da görürsün. Hepsini toplamaya çalış!'},
@@ -6191,13 +6195,22 @@ function fixSave(){const N=(v,d,min=0)=>{v=+v;return isFinite(v)&&v>=min?v:d};
  S.album=Array.isArray(S.album)?S.album.filter(a=>a&&typeof a==='object').map(a=>Object.assign({},a,{char:fixChar(a.char),st:Math.max(0,Math.min(3,Math.round(N(a.st,0)))),who:String(a.who||'')})).slice(0,60):[];
  if(!S.done||typeof S.done!=='object'||Array.isArray(S.done))S.done={};
  /* eski günlerin kayıtlarını temizle (kayıt şişmesin) */
- const d0=dayNum()-3;for(const k of Object.keys(S.done)){const dd=parseInt(k);if(!(dd>=d0))delete S.done[k]}
+ const d0=dayNum()-3,s0=slotNum()-18;for(const k of Object.keys(S.done)){if(k[0]==='s'){if(!(parseInt(k.slice(1))>=s0))delete S.done[k]}else{const dd=parseInt(k);if(!(dd>=d0))delete S.done[k]}}
  S.friends=Array.isArray(S.friends)?S.friends.filter(f=>f&&typeof f.u==='string'):[];if(!S.sentGift||typeof S.sentGift!=='object')S.sentGift={};
  S.visited=Array.isArray(S.visited)?S.visited.filter(id=>CI(id)):['ist'];if(!S.visited.includes('ist'))S.visited.push('ist');
  if(typeof S.recKey!=='string'||S.recKey.length!==12)S.recKey=rid(12);if(typeof S.code!=='string')S.code='';CH=S.char}
 try{fixSave()}catch(e){console.warn('kayıt onarılamadı',e);S=Object.assign(newSave(),{name:S.name||''});CH=S.char}
 fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck();else setTimeout(startTut,600)}else openCreate(false);
+
+/* ---------- dükkânda müşteri (sınırsız) ---------- */
+const CUST=['Elif Hanım','Zeynep','Melis','Buse','Aylin Teyze','Derin','Naz','Sude','İrem','Gizem','Hira','Esma','Beren','Pelin','Damla','Yağmur'];
+function serve(i){const s=S.shops[i];if(!s)return;if(S.city!=='ist'||S.travel){toast("Dükkânların İstanbul'da");return}
+ accrue(s);if(s.stock<3){SND.no();toast('Stok bitti, önce stok al');setView('region');return}
+ s.stock-=3;const T=SHOPT[s.type],r=Math.random;const t={butik:'defile',taki:'cekim',kuafor:'cekim',pastane:'konser',kafe:'konser',cicek:'cekim'}[s.type]||'cekim';
+ const who=CUST[Math.floor(r()*CUST.length)];
+ const e={id:'shop',shop:i+1,t,n:`${T.n} müşterisi`,who,bonus:.35+.13*s.lvl,seed:Math.floor(r()*1e9),desc:'Dükkânına gelen müşteri'};
+ save();startEvent(0,0,e)}
 </script>
 </body>
 </html>
