@@ -201,6 +201,21 @@ button:disabled{cursor:not-allowed}
   #zoomBox button{width:40px;height:40px}
  #shopBody .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+#pTro{border:0;color:#fff;cursor:pointer;position:relative}#pTro .ic{color:#ffd166}
+.tdot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:9px;background:#ff3b6b;box-shadow:0 0 0 2px #7b5cd6}
+.tabs{display:flex;gap:6px;margin:10px 0 12px}.tabs button{flex:1;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-weight:800;font-size:15px}.tabs button.on{background:linear-gradient(135deg,#ff5fa8,#8b5cff);border-color:transparent}
+.lg{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.lgb{width:58px;height:58px;flex:none}
+.road{display:flex;flex-direction:column;gap:8px}
+.rd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.rd.got{opacity:.55}.rd.can{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35)}.rd.lock .rdt{opacity:.7}
+.rdt{width:64px;flex:none;font-weight:900;display:flex;align-items:center;gap:4px}.rdt .ic{width:16px;height:16px;color:#ffd166}
+.lb{display:flex;flex-direction:column;gap:6px}
+.lr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.lr.me{background:linear-gradient(135deg,rgba(255,95,168,.45),rgba(139,92,255,.45));border-color:#fff}
+.lr .rk{width:34px;text-align:center;font-weight:900}.lr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.lr .tr{display:flex;align-items:center;gap:4px;font-weight:900}.lr .tr .ic{width:16px;height:16px;color:#ffd166}
+.lr .mini{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -224,6 +239,7 @@ button:disabled{cursor:not-allowed}
   <div class="sp"></div>
   <a class="pill glass" id="oldBtn" href="eski.html" title="Eski Moda Dünyası">Eski oyun</a>
   <button class="pill glass" id="helpBtn" title="Nasıl oynanır?"></button>
+  <button class="pill glass tro" id="pTro" title="Kupalar ve sıralama"></button>
   <div class="pill glass fire" id="pStreak"></div>
   <div class="pill glass gem" id="pGem"></div>
   <div class="pill glass coin" id="pCoin"></div>
@@ -5499,6 +5515,7 @@ const ICONS={
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/>',
  send:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',
+ trophy:'<path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 007.5 11M17 6h3v1.5a3.5 3.5 0 01-3.5 3.5"/><path d="M12 14v3M8.5 20h7l-1-3h-5z"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.8-2.5 2-2.5 4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'};
 const I=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
@@ -5806,11 +5823,12 @@ $('#evDone').onclick=()=>{if(!EV)return;const done=EV.reqs.filter(q=>q.ok()).len
  const tm=EV.e.shop?EV.e.bonus:(1+.25*(CITIES[EV.ci].t||0))*(EV.e.bonus||1);const pay=Math.round(E.pay*Math.min(4,1+.08*(lv-1))*tm*Math.max(.15,st/3)),fame=Math.round(E.fame*tm*Math.max(.3,st)),gem=st===3?1:0;
  let drop=null;if(st===3&&Math.random()<.3){const pool=ALLPREM().filter(x=>!S.owned.includes(x));if(pool.length){drop=pool[Math.floor(Math.random()*pool.length)];S.owned.push(drop)}}
  if(EV.e.shop){const sh=shopsOf(EV.e.scity||'ist')[EV.e.shop-1];if(sh){sh.served=(sh.served||0)+1}}else S.done[EV.e.id]=st;S.album.unshift({d:dayNum(),c:CITIES[EV.ci].id,n:EV.e.n,t:EV.e.t,st,who:EV.who,char:EV.c});S.album=S.album.slice(0,60);S.gems+=gem;S.coins+=pay;
+ const tro=troChange(st,EV.e.shop?0:(CITIES[EV.ci].t||0),!!EV.e.shop);
  const e=EV;EV=null;save();openMain();if(e.e.shop)setView('region');SND.win();addFame(fame);
  const [dc,dk]=drop?drop.split(':'):[];
  modal(`<svg viewBox="40 20 220 330" style="width:150px;height:200px">${hairDefs(e.c)+doll(e.c)}</svg><h2>${['Olmadı...','Fena değil','Çok iyi!','Mükemmel!'][st]}</h2>
   <div class="stars">${[1,2,3].map(i=>I('star',i<=st?'':'off')).join('')}</div><p>${done}/${n} istek tamam</p>
-  <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px"><span class="chip gold">${I('coin')} +${fmt(pay)}</span><span class="chip">${I('star')} +${fame} ün</span>${gem?`<span class="chip" style="color:#7dd3fc">${I('gem')} +1</span>`:''}</div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px"><span class="chip gold">${I('coin')} +${fmt(pay)}</span><span class="chip">${I('star')} +${fame} ün</span>${tro?`<span class="chip ${tro>0?'gold':''}" style="${tro<0?'color:#ffb4b4':''}">${I('trophy')} ${tro>0?'+':''}${tro}</span>`:''}${gem?`<span class="chip" style="color:#7dd3fc">${I('gem')} +1</span>`:''}</div>
   ${drop?`<div class="card" style="margin-top:14px;text-align:center"><b>Hediye kazandın!</b><svg viewBox="${dc==='acc'?accVB(dk):dc==='hair'?'50 12 200 320':dc==='shoes'?'104 452 94 120':'40 160 220 410'}" style="width:120px;height:120px;display:block;margin:8px auto">${doll((()=>{const s=clone(CH);if(dc==='acc')s.acc=[dk];else if(dc==='hair')s.hair.k=dk;else if(dc==='dress')s.dress=dk;else if(dc==='top'){s.dress='yok';s.top=dk}else if(dc==='bottom'){s.dress='yok';s.bottom=dk}else s.shoes=dk;return s})())}</svg><span class="sm">${CATOBJ[dc][dk].n} gardırobuna eklendi</span></div>`:''}
   ${e.e.shop&&shopsOf(e.e.scity||'ist')[e.e.shop-1]&&S.city===(e.e.scity||'ist')?`<button class="btn gold" data-a="serve" data-v="${e.e.shop-1}" style="width:100%;margin-top:14px">${I('users')} Sıradaki müşteri</button><button class="btn ghost" data-close style="width:100%;margin-top:8px">Dükkâna dön</button>`:`<button class="btn" data-close style="width:100%;margin-top:14px">Devam</button>`}`)};
 
@@ -5972,7 +5990,7 @@ const NAV=[['map','map','Harita'],['region','store','Dükkânlar'],['ward','hang
 let view='map';
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function renderHud(){const lv=lvlOf(S.fame),a=lvlMin(lv),b=lvlMin(lv+1);$('#hudName').textContent=S.name;$('#hudLvl').textContent=`Seviye ${lv} · Stilist`;$('#hudBar').style.width=((S.fame-a)/(b-a)*100).toFixed(0)+'%';
- $('#pStreak').innerHTML=I('fire')+(S.streak||1);$('#pGem').innerHTML=I('gem')+S.gems;$('#pCoin').innerHTML=I('coin')+fmt(S.coins);
+ $('#pStreak').innerHTML=I('fire')+(S.streak||1);$('#pTro').innerHTML=I('trophy')+fmt(S.trophy||0)+(troClaimable()?'<i class="tdot"></i>':'');$('#pGem').innerHTML=I('gem')+S.gems;$('#pCoin').innerHTML=I('coin')+fmt(S.coins);
  $('#miniAv').innerHTML=`<svg viewBox="86 40 128 140">${hairDefs(CH)+doll(CH)}</svg>`}
 function renderNav(){const own=allShops();own.forEach(accrue);const alert=own.some(s=>s.pend>=incomeH(s)*2||s.stock<1);
  $('#nav').innerHTML=NAV.map(([k,ic,n])=>`<button class="${view===k?'on':''}" data-nav="${k}">${I(ic)}${n}<i class="dot ${k==='region'&&alert?'on':''}"></i></button>`).join('')}
@@ -5994,6 +6012,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){close
   case 'event':{const [ci,ei]=v.split(':').map(Number);startEvent(ci,ei);break}
   case 'nav':closeSheet();setView(v);break;
   case 'buildMenu':buildMenu(+v);break;
+  case 'trophy':if($('#modal').classList.contains('on'))closeModal();openTrophy(v||'road');break;
+  case 'claimRoad':claimRoad(+v);break;
   case 'serve':if($('#modal').classList.contains('on')){MQ.length=0;$('#modal').classList.remove('on')}serve(+v);break;
   case 'build':case 'collect':case 'collectAll':case 'restock':case 'upgrade':shopAct(a,v);break;
   case 'buy':buy(v);break;
@@ -6016,7 +6036,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='20';
+const APPV='22';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6045,6 +6065,7 @@ const TSTEPS=[
  {el:'#pCoin',ic:'coin',t:'Altın',p:'Oyunun parası. İşlerden ve dükkânlarından kazanırsın; yolculuk bileti, dükkân, stok ve vitrin kıyafetleri için harcarsın.'},
  {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
  {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
+ {el:'#pTro',ic:'trophy',t:'Kupalar ve sıralama',p:'İşleri iyi yaptıkça kupa kazanırsın, kötü biterse kupa gider. Kupalarla Bronzdan Efsane ligine kadar çıkarsın; Kupa Yolu\'nda her 50 kupada bir ödül var. Sıralamada Türkiye\'nin en iyi stilistleriyle yarışırsın!'},
  {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır; en uzaktaki Van için çok çalışman lazım! İki parmakla ya da sağdaki düğmelerle yakınlaştırabilirsin. <b>Malkara\'ya yaklaşınca binalar 3D yükselir!</b>'},
  {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. Her <b>4 saatte bir</b> yeni işler gelir; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
  {el:'#locPill',view:'map',ic:'plane',t:'Neredesin?',p:'Bir işi yapmak için o şehirde olman lazım. Başka bir şehre dokunup <b>Yolculuk</b> dersen bilet alırsın; yolculuk gerçek zamanlı sürer (1-4 dakika). Oyunu kapatsan da devam eder, açınca oraya varmış olursun.'},
@@ -6077,7 +6098,7 @@ function tutShow(){const st=TSTEPS[TUT.i],hole=tutEl.querySelector('.hole'),card
   let cx=Math.min(vw-cw-10,Math.max(10,x+w/2-cw/2));card.style.left=cx+'px';card.style.top=cy+'px'})}
 /* getBoundingClientRect ile CSS konumu arasındaki oranı ölç (tarayıcılar zoom'u farklı işliyor) */
 function probeScale(){const d=document.createElement('div');d.style.cssText='position:fixed;left:100px;top:0;width:1px;height:1px';document.body.appendChild(d);const k=d.getBoundingClientRect().left/100;d.remove();return k||1}
-tutEl.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;SND.tap();const t=b.dataset.t;
+tutEl.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!TUT)return;SND.tap();const t=b.dataset.t;
  if(t==='skip'){endTut();return}if(t==='prev'){TUT.i=Math.max(0,TUT.i-1);tutShow();return}
  if(TUT.i>=TSTEPS.length-1){endTut();return}TUT.i++;tutShow()});
 document.addEventListener('keydown',e=>{if(!TUT)return;e.stopImmediatePropagation();if(e.key==='ArrowRight'||e.key==='Enter'){tutEl.querySelector('[data-t=next]').click()}else if(e.key==='ArrowLeft'){const p=tutEl.querySelector('[data-t=prev]');p&&p.click()}else if(e.key==='Escape')endTut()},true);
@@ -6208,7 +6229,51 @@ function fixSave(){const N=(v,d,min=0)=>{v=+v;return isFinite(v)&&v>=min?v:d};
  const d0=dayNum()-3,s0=slotNum()-18;for(const k of Object.keys(S.done)){if(k[0]==='s'){if(!(parseInt(k.slice(1))>=s0))delete S.done[k]}else{const dd=parseInt(k);if(!(dd>=d0))delete S.done[k]}}
  S.friends=Array.isArray(S.friends)?S.friends.filter(f=>f&&typeof f.u==='string'):[];if(!S.sentGift||typeof S.sentGift!=='object')S.sentGift={};
  S.visited=Array.isArray(S.visited)?S.visited.filter(id=>CI(id)):['ist'];if(!S.visited.includes('ist'))S.visited.push('ist');
+ S.trophy=N(S.trophy,0);S.trophyMax=Math.max(N(S.trophyMax,0),S.trophy);S.troClaim=Array.isArray(S.troClaim)?S.troClaim.filter(x=>ROAD.includes(x)):[];
  if(typeof S.recKey!=='string'||S.recKey.length!==12)S.recKey=rid(12);if(typeof S.code!=='string')S.code='';CH=S.char}
+/* =====================================================================
+   KUPA SİSTEMİ + SIRALAMA
+   ===================================================================== */
+const LEAGUES=[{n:'Bronz',t:0,c:'#d08a4f'},{n:'Gümüş',t:200,c:'#c9d2e3'},{n:'Altın',t:500,c:'#ffd166'},{n:'Platin',t:1000,c:'#7be0d4'},{n:'Elmas',t:2000,c:'#7dd3fc'},{n:'Usta',t:3500,c:'#ff5fa8'},{n:'Efsane',t:6000,c:'#b388ff'}];
+const leagueOf=t=>{let l=LEAGUES[0];for(const x of LEAGUES)if(t>=x.t)l=x;return l};
+function leagueBadge(l,sz=58){const i=LEAGUES.indexOf(l),c=l.c,d=shade(c,.7);return `<svg class="lgb" viewBox="0 0 60 60" style="width:${sz}px;height:${sz}px"><path d="M30 3l22 9v17c0 14-10 23-22 28C18 52 8 43 8 29V12z" fill="${c}" stroke="${d}" stroke-width="3"/><path d="M30 10l15 6v13c0 10-7 16-15 20-8-4-15-10-15-20V16z" fill="${shade(c,1.15)}"/>${Array.from({length:Math.min(i+1,6)},(_,k)=>`<path d="M${30+(k-Math.min(i,5)/2)*7} ${20}l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="${d}"/>`).join('')}<path d="M22 36h16l-2 6H24z" fill="${d}"/></svg>`}
+/* kupa yolu: her 50 kupada bir ödül */
+function roadReward(t){const k=t/50;if(LEAGUES.some(l=>l.t===t&&t>0))return {item:1};if(k%10===0)return {g:5};if(k%5===0)return {g:2};return {c:Math.round((300+t*4)/50)*50}}
+const ROAD=Array.from({length:120},(_,i)=>(i+1)*50);
+function troClaimable(){const mx=S.trophyMax||0;return ROAD.some(t=>t<=mx&&!(S.troClaim||[]).includes(t))}
+function troChange(st,tier,shop){let d=shop?[-2,0,1,2][st]:[-6,1,5,10][st]+(st===3?tier*2:0);const b=S.trophy||0;S.trophy=Math.max(0,b+d);d=S.trophy-b;S.trophyMax=Math.max(S.trophyMax||0,S.trophy);
+ const lb=leagueOf(b),la=leagueOf(S.trophy);if(la!==lb&&S.trophy>b)setTimeout(()=>modal(`${leagueBadge(la,96)}<h2>${la.n} Ligi!</h2><p>Yeni lige çıktın. Kupa Yolu'nda seni ödül bekliyor.</p><button class="btn" data-a="trophy" style="width:100%">${I('trophy')} Kupa Yolu</button>`),1300);
+ return d}
+function claimRoad(t){if(!ROAD.includes(t)||t>(S.trophyMax||0))return;S.troClaim=S.troClaim||[];if(S.troClaim.includes(t))return;S.troClaim.push(t);const r=roadReward(t);let msg='';
+ if(r.c){S.coins+=r.c;msg=`${fmt(r.c)} altın`}else if(r.g){S.gems+=r.g;msg=`${r.g} elmas`}else if(r.item){const pool=ALLPREM().filter(x=>!S.owned.includes(x));if(pool.length){const x=pool[Math.floor(Math.random()*pool.length)];S.owned.push(x);const [c,k]=x.split(':');msg=CATOBJ[c][k].n}else{S.gems+=10;msg='10 elmas'}}
+ save();SND.win();toast(`Ödül: ${msg}`);renderHud();openTrophy('road')}
+/* sahte oyuncular */
+const BOTN=['KraliçeStil','IşıltılıNaz','ModaPrensesi','PembeRüzgar','StilKuşu','ElifTrend','ŞıkMelis','ZeynoModa','DefileYıldızı','RujUstası','KombinKızı','SimliSude','İpekAdım','NoaGlow','ButikAşkı','YağmurŞık','BerenStyle','MaviKurdele','LunaFan','PudraPembe','AyşeTasarım','GizemTarz','HiraModa','DuruParıltı','EceRunway','TopukluSelin','KaşmirNil','SaçÜstadı','PırlantaEsma','KuşakDamla','MinikMankenAda','GümüşTaç','ŞekerPelin','NeonDerin','PastelBuse','RetroLara','İncecikIrmak','ÇiçekliCeren','KadifeAsya','VitrinKraliçesi','StilAvcısı','ParlakSu','MorBulut','KıvırcıkNehir','ŞapkalıEylül','PayetliMira','GeceDefilesi','SoftZara','CesurDefne','TrendTakipçisi'];
+function leaderboard(){const my=S.trophy||0,d=dayNum(),age=Math.max(0,d-Math.floor((S.created||Date.now())/864e5)),r=seeded(4049),rows=[];
+ for(let i=0;i<BOTN.length;i++){const base=Math.round(Math.pow(1-i/BOTN.length,2.2)*5200+r()*120);const grow=1+age*(.004+r()*.006);const wob=Math.round(Math.sin(d*.9+i)*12);rows.push({n:BOTN[i],t:Math.max(0,Math.round(base*grow)+wob),s:i})}
+ rows.sort((a,b)=>b.t-a.t);
+ /* 1. olan hep senden önde kalır */
+ const gap=25+Math.round(seeded(d*17+3)()*140)+Math.round(my*.04);if(rows[0].t<=my+gap-1)rows[0].t=my+gap;
+ if(rows[1]&&rows[1].t>=rows[0].t)rows[1].t=rows[0].t-7;
+ rows.push({n:S.name||'Sen',t:my,me:1});rows.sort((a,b)=>b.t-a.t||(a.me?1:-1));
+ if(rows[0].me){const x=rows.shift();rows.splice(1,0,x)}
+ return rows}
+function openTrophy(tab='road'){const t=S.trophy||0,mx=S.trophyMax||0,l=leagueOf(t),nx=LEAGUES.find(x=>x.t>t);
+ let h=`<div class="in"><button class="xbtn" data-close>${I('x')}</button><h2 class="title">Kupalar</h2>
+  <div class="lg">${leagueBadge(l)}<div style="flex:1"><b style="font-size:19px">${l.n} Ligi</b><div class="sm">${I('trophy')} ${fmt(t)} kupa · rekor ${fmt(mx)}</div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${((t-l.t)/(nx.t-l.t)*100).toFixed(0)}%"></i></div><div class="sm">${nx.n} ligine ${fmt(nx.t-t)} kupa kaldı</div>`:'<div class="sm">En üst lig!</div>'}</div></div>
+  <p class="sm" style="margin:10px 0 0">Haritadaki işlerde 3 yıldız +10 kupa (uzak şehirlerde daha fazla), 2 yıldız +5, 1 yıldız +1 verir. Yıldızsız biterse 6 kupa gider. Dükkân müşterileri de az da olsa kupa kazandırır.</p>
+  <div class="tabs"><button class="${tab==='road'?'on':''}" data-a="trophy" data-v="road">Kupa Yolu</button><button class="${tab==='lb'?'on':''}" data-a="trophy" data-v="lb">Sıralama</button></div>`;
+ if(tab==='road'){h+='<div class="road">';const start=Math.max(0,ROAD.findIndex(x=>x>mx)-3);
+  for(const rt of ROAD.slice(start,start+14)){const r=roadReward(rt),got=(S.troClaim||[]).includes(rt),can=!got&&rt<=mx;
+   const rw=r.c?`${I('coin')} ${fmt(r.c)} altın`:r.g?`${I('gem')} ${r.g} elmas`:`${I('dress')} Özel kıyafet`;
+   h+=`<div class="rd ${got?'got':can?'can':'lock'}"><div class="rdt">${I('trophy')}${fmt(rt)}</div><div style="flex:1">${rw}${LEAGUES.find(x=>x.t===rt)?` <span class="chip">${LEAGUES.find(x=>x.t===rt).n} ligi</span>`:''}</div>${got?`<span class="chip ok">${I('check')} Alındı</span>`:can?`<button class="btn gold" data-a="claimRoad" data-v="${rt}" style="padding:8px 14px">Al</button>`:`<span class="sm">${I('lock')}</span>`}</div>`}
+  h+='</div>'}
+ else{const rows=leaderboard(),me=rows.findIndex(x=>x.me);h+=`<div class="sm" style="margin-bottom:8px">Türkiye sıralaması · her gün değişir</div><div class="lb">`;
+  rows.forEach((x,i)=>{if(i>=15&&Math.abs(i-me)>2)return;if(i===15&&me>17)h+=`<div class="sm" style="text-align:center">···</div>`;
+   h+=`<div class="lr ${x.me?'me':''}"><span class="rk">${i+1}</span>${x.me?`<svg class="mini" viewBox="86 40 128 140">${doll(CH)}</svg>`:leagueBadge(leagueOf(x.t),22).replace('class="lgb"','class="mini"')}<span class="nm">${esc(x.n)}${x.me?' (sen)':''}</span><span class="tr">${I('trophy')}${fmt(x.t)}</span></div>`});
+  h+='</div>'}
+ sheet(h+'</div>')}
+$('#pTro').onclick=()=>{SND.tap();openTrophy('road')};
 try{fixSave()}catch(e){console.warn('kayıt onarılamadı',e);S=Object.assign(newSave(),{name:S.name||''});CH=S.char}
 fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck();else setTimeout(startTut,600)}else openCreate(false);
