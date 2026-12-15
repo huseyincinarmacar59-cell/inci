@@ -6095,13 +6095,13 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='24';
+const APPV='25';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
 /* ---------- bilgisayar uyarlaması ---------- */
 const PC=matchMedia('(hover:hover) and (pointer:fine)').matches;
-function fitScale(){const z=PC?Math.max(1,Math.min(1.8,innerWidth/1200,innerHeight/800)):1;document.documentElement.style.zoom=z===1?'':z.toFixed(3);document.documentElement.style.setProperty('--z',z);setTimeout(fitWorld,30)}
+function fitScale(){const mn=Math.min(innerWidth,innerHeight);let z=Math.max(1,Math.min(2.2,mn/430));document.documentElement.style.zoom=z===1?'':z.toFixed(3);document.documentElement.style.setProperty('--z',z);setTimeout(fitWorld,30)}
 fitScale();addEventListener('resize',fitScale);
 /* tekerlekle yatay kaydırma (kategori şeritleri) */
 document.addEventListener('wheel',e=>{const el=e.target.closest('.cats');if(el&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&el.scrollWidth>el.clientWidth){el.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
