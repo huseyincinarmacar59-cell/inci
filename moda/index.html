@@ -194,8 +194,8 @@ button:disabled{cursor:not-allowed}
 #townCv,#worldTop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#worldTop .pin{pointer-events:auto}
 
 @media (max-width:600px){
- .hud{flex-wrap:wrap;gap:5px}.hud .sp{flex:1 1 0;min-width:0}
- .me{padding:4px 10px 4px 4px;gap:7px;max-width:46vw;overflow:hidden}.me .av{width:34px;height:34px}.me b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me small{font-size:10.5px;white-space:nowrap}
+ .hud{flex-wrap:wrap;gap:7px 6px;align-items:center} .hud .sp{flex:0 0 100%;height:0;margin:0;order:4} .me{order:1;margin-right:auto;max-width:58vw} #pGem{order:2}#pCoin{order:3} #oldBtn{order:5}#helpBtn{order:6}#pTro{order:7}#pBox{order:8}#pStreak{order:9}
+ .me{padding:4px 10px 4px 4px;gap:7px;overflow:hidden}.me .av{width:34px;height:34px}.me b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me small{font-size:10.5px;white-space:nowrap}
  .pill{padding:6px 8px;font-size:12.5px;gap:4px}.pill .ic{width:15px;height:15px}#oldBtn{font-size:11px;padding:6px 8px}#helpBtn{padding:6px 7px}
  .nav{padding:4px}.nav button{padding:6px 2px;font-size:10px;flex:1;min-width:0}.nav button .ic{width:20px;height:20px}.nav .kbd{display:none}
   #zoomBox button{width:40px;height:40px}
@@ -6095,7 +6095,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='24';
+const APPV='25';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
