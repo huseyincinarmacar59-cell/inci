@@ -6123,7 +6123,7 @@ const TSTEPS=[
  {el:'#pCoin',ic:'coin',t:'Altın',p:'Oyunun parası. İşlerden ve dükkânlarından kazanırsın; yolculuk bileti, dükkân, stok ve vitrin kıyafetleri için harcarsın.'},
  {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
  {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
- {el:'#pBox',ic:'gift',t:'Stil Kutuları',p:'Her gün 4 moda görevi ve 1 günün kutusu var. Biten her görev bir şapka kutusu verir. Kutuya dokundukça kurdele çözülür; şansın yaver giderse kutu Pamuktan Ketene, İpeğe, Kadifeye, hatta Pırlantaya yükselir. İçinden altın, elmas, ün ve özel kıyafetler çıkar.'},
+ {el:'#pBox',ic:'gift',t:'Stil Kutuları',p:'Her gün 4 moda görevi ve 1 günün kutusu var. Biten her görev bir şapka kutusu verir. Kutuya dokundukça kurdele çözülür; şansın yaver giderse kutu Pamuktan Ketene, İpeğe, Kadifeye, hatta Pırlantaya yükselir. Çoğu kutudan biraz altın ve ün çıkar; elmas ve özel kıyafet nadirdir, Pırlanta Kutu bir kıyafet garanti eder.'},
  {el:'#pTro',ic:'trophy',t:'Kupalar ve sıralama',p:'İşleri iyi yaptıkça kupa kazanırsın, kötü biterse kupa gider. Kupalarla Bronzdan Efsane ligine kadar çıkarsın; Kupa Yolu\'nda her 50 kupada bir ödül var. Sıralamada Türkiye\'nin en iyi stilistleriyle yarışırsın!'},
  {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır; en uzaktaki Van için çok çalışman lazım! İki parmakla ya da sağdaki düğmelerle yakınlaştırabilirsin. <b>Malkara\'ya yaklaşınca binalar 3D yükselir!</b>'},
  {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. Her <b>4 saatte bir</b> yeni işler gelir; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
@@ -6311,11 +6311,11 @@ function claimRoad(t){if(!ROAD.includes(t)||t>(S.trophyMax||0))return;S.troClaim
    ===================================================================== */
 const SKT=[
  {id:'pamuk',ad:'Pamuk Kutu',c:'#fff4e6',d:'#d9b99b',r:'#ff8fc8',n:2,m:1},
- {id:'keten',ad:'Keten Kutu',c:'#e9d3b0',d:'#a9875a',r:'#7c5cff',n:3,m:1.6},
- {id:'ipek',ad:'İpek Kutu',c:'#ffb3d6',d:'#d0578f',r:'#ffffff',n:5,m:2.5},
- {id:'kadife',ad:'Kadife Kutu',c:'#7a3fd0',d:'#45207f',r:'#ffd166',n:7,m:4},
- {id:'pirlanta',ad:'Pırlanta Kutu',c:'#bfefff',d:'#4aa8d8',r:'#ff5fa8',n:10,m:6}];
-const SKUP=[.55,.35,.2,.1];
+ {id:'keten',ad:'Keten Kutu',c:'#e9d3b0',d:'#a9875a',r:'#7c5cff',n:2,m:1.6},
+ {id:'ipek',ad:'İpek Kutu',c:'#ffb3d6',d:'#d0578f',r:'#ffffff',n:3,m:2.5},
+ {id:'kadife',ad:'Kadife Kutu',c:'#7a3fd0',d:'#45207f',r:'#ffd166',n:4,m:4},
+ {id:'pirlanta',ad:'Pırlanta Kutu',c:'#bfefff',d:'#4aa8d8',r:'#ff5fa8',n:5,m:6}];
+const SKUP=[.3,.18,.08,.12];
 const SKPOOL=[
  {id:'is',ic:'dress',t:g=>`${g} stil işi yap`,g:l=>2+(l>6?1:0)+(l>14?1:0)},
  {id:'yildiz',ic:'star',t:()=>'Bir işi 3 yıldızla bitir',g:()=>1},
@@ -6370,12 +6370,12 @@ function skBoxSVG(T,stage){const id='skf'+(SKB?SKB.k:0),nm=esc((S.name||'').slic
    <circle r="11" fill="${shade(T.r,.85)}" stroke="${shade(T.r,.65)}" stroke-width="2.5"/></g></g></svg>`}
 function skSwatches(T){let o='';for(let i=0;i<22;i++){const x=(i*41)%100,dl=(i*.37)%4,sz=10+(i*7)%14,cs=[T.c,T.r,T.d,'#fff'][i%4];o+=`<i style="left:${x}%;width:${sz}px;height:${sz*1.3}px;background:${cs};animation-delay:-${dl}s;animation-duration:${3.5+(i%5)*.6}s"></i>`}return o}
 function skBox(tier){const lv=lvlOf(S.fame);SKB={k:Date.now(),tier,taps:0,max:4,phase:'tap',items:null,ri:0};let el=$('#skx');if(!el){el=document.createElement('div');el.id='skx';document.body.appendChild(el);el.onclick=skTap}el.classList.add('on');skRender('in')}
-function skRoll(tier){const T=SKT[tier],lv=lvlOf(S.fame),out=[],pool=ALLPREM().filter(x=>!S.owned.includes(x));let it=tier>=4?2:tier>=3?1:0;
+function skRoll(tier){const T=SKT[tier],lv=lvlOf(S.fame),out=[],pool=ALLPREM().filter(x=>!S.owned.includes(x));let it=tier>=4?1:0;
  for(let i=0;i<T.n;i++){const r=Math.random();if(it>0&&pool.length){it--;out.push({k:'item',x:pool.splice(Math.floor(Math.random()*pool.length),1)[0]});continue}
-  const ip=Math.min(.3,.06*T.m);if(r<ip&&pool.length)out.push({k:'item',x:pool.splice(Math.floor(Math.random()*pool.length),1)[0]});
-  else if(r<ip+.16)out.push({k:'gem',v:1+Math.floor(Math.random()*(1+tier))});
-  else if(r<ip+.42)out.push({k:'un',v:Math.round((18+lv*5)*(0.7+Math.random()*.6)*(1+tier*.4))});
-  else out.push({k:'coin',v:Math.round((70+lv*22)*(0.6+Math.random()*.8)*(1+tier*.45)/5)*5})}
+  const ip=Math.min(.12,.015*T.m);if(r<ip&&pool.length)out.push({k:'item',x:pool.splice(Math.floor(Math.random()*pool.length),1)[0]});
+  else if(r<ip+.1)out.push({k:'gem',v:tier>=3?2:1});
+  else if(r<ip+.38)out.push({k:'un',v:Math.round((6+lv*2)*(0.7+Math.random()*.6)*(1+tier*.4))});
+  else out.push({k:'coin',v:Math.max(5,Math.round((25+lv*8)*(0.6+Math.random()*.8)*(1+tier*.5)/5)*5)})}
  const ord={coin:0,un:1,gem:2,item:3};return out.sort((a,b)=>ord[a.k]-ord[b.k])}
 function skApply(items){let f=0;for(const x of items){if(x.k==='coin')S.coins+=x.v;else if(x.k==='gem')S.gems+=x.v;else if(x.k==='un')f+=x.v;else if(x.k==='item'&&!S.owned.includes(x.x))S.owned.push(x.x)}save();renderHud();if(f)addFame(f,true)}
 function skVis(x){if(x.k==='item'){const [c,k]=x.x.split(':');return `<div class="skth">${thumbOf(c,k,CH)}</div>`}const ic={coin:'coin',gem:'gem',un:'sparkle'}[x.k],col={coin:'#f5b400',gem:'#5ee7ff',un:'#ff5fa8'}[x.k];return `<div class="skth"><svg viewBox="0 0 24 24" class="skbig" style="color:${col}">${ICONS[ic]}</svg></div>`}
@@ -6388,7 +6388,7 @@ function skRender(fx){const B=SKB;if(!B)return;const T=SKT[B.tier],el=$('#skx');
  else{h+=`<div class="skrail"><i></i></div><h2 class="sksumh">${T.ad}: ${B.items.length} parça</h2><div class="sksum">${B.items.map((x,i)=>skTag(x,i,B.items.length,T,false)).join('')}</div><button class="btn gold skok" data-skok="1">${I('hanger')} Gardıroba Koy</button>`}
  el.innerHTML=h}
 function skTap(e){const B=SKB;if(!B)return;if(B.phase==='sum'){if(e.target.closest('[data-skok]')){SND.ok();skClose()}return}
- if(B.phase==='tap'){B.taps++;let up=false;if(B.tier<4&&Math.random()<SKUP[B.tier]*(B.taps===B.max?1.3:1)){B.tier++;up=true}
+ if(B.phase==='tap'){B.taps++;let up=false;if(B.tier<4&&Math.random()<SKUP[B.tier]*(B.taps===B.max?1.2:1)){B.tier++;up=true}
   if(up)[784,988,1318].forEach((f,i)=>tone(f,.14,'triangle',.09,i*.07));else{tone(520+B.taps*90,.07,'triangle',.08);tone(260,.05,'sine',.06,.03)}
   if(B.taps>=B.max){const b=B;b.phase='wait';b.items=skRoll(b.tier);skApply(b.items);setTimeout(()=>{if(SKB!==b)return;b.phase='reveal';b.ri=0;SND.win();skRender()},900)}
   skRender(up?'up':'tap');return}
