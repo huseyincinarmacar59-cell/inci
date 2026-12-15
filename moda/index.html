@@ -271,6 +271,7 @@ button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.skconf i{animation:none}}
 @media (max-width:760px){#pBox .skl{display:none}}
 @media (max-height:360px){.sksumh{margin:9vh 0 0;font-size:15px}.sksum{gap:18px 6px;padding-top:16px}.sksum .sktag{padding:14px 4px 5px}.sksum .skth{height:24px;margin-bottom:2px}.sksum .skbig{width:22px;height:22px}.sksum .sktag b{font-size:10.5px}.sksum .sktag .skhook{top:-20px;height:16px;width:16px;margin-left:-8px}.sksum .sktag .skhole{top:5px;width:7px;height:7px}.skok{padding:10px 20px;font-size:15px;margin-top:4px}}
+.skdf{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-bottom:3px}.skdf.d0{background:rgba(74,222,128,.25);color:#bbf7d0}.skdf.d1{background:rgba(255,209,102,.25);color:#ffe6a3}.skdf.d2{background:rgba(255,95,168,.3);color:#ffd0e6}
 </style>
 </head>
 <body>
@@ -5880,7 +5881,7 @@ $('#evDone').onclick=()=>{if(!EV)return;const done=EV.reqs.filter(q=>q.ok()).len
  let drop=null;if(st===3&&Math.random()<.3){const pool=ALLPREM().filter(x=>!S.owned.includes(x));if(pool.length){drop=pool[Math.floor(Math.random()*pool.length)];S.owned.push(drop)}}
  if(EV.e.shop){const sh=shopsOf(EV.e.scity||'ist')[EV.e.shop-1];if(sh){sh.served=(sh.served||0)+1}}else S.done[EV.e.id]=st;S.album.unshift({d:dayNum(),c:CITIES[EV.ci].id,n:EV.e.n,t:EV.e.t,st,who:EV.who,char:EV.c});S.album=S.album.slice(0,60);S.gems+=gem;S.coins+=pay;
  const tro=troChange(st,EV.e.shop?0:(CITIES[EV.ci].t||0),!!EV.e.shop);
- skTask('is');if(st===3)skTask('yildiz');skTask('altin',pay);if(EV.e.shop)skTask('musteri');if(tro>0)skTask('kupa',tro);
+ skJob({st,pay,tro,shop:!!EV.e.shop,type:EV.e.t,city:CITIES[EV.ci].id,secs:(Date.now()-EV.start)/1000,n:EV.reqs.length,c:EV.c});
  const e=EV;EV=null;save();openMain();if(e.e.shop)setView('region');SND.win();addFame(fame);
  const [dc,dk]=drop?drop.split(':'):[];
  modal(`<svg viewBox="40 20 220 330" style="width:150px;height:200px">${hairDefs(e.c)+doll(e.c)}</svg><h2>${['Olmadı...','Fena değil','Çok iyi!','Mükemmel!'][st]}</h2>
@@ -5943,8 +5944,8 @@ function buildMenu(i){const m=cityMul(S.city);let h=`<div class="in"><button cla
 function shopAct(a,v){if(S.travel)return;const i=+String(v).split(':')[0],arr=CS(),s=arr[i];if(a!=='build'&&a!=='collectAll'&&!s)return;
  switch(a){
   case 'build':{const pl=plotsOf(S.city);if(i>=pl.length||arr[i]||pl[i]>lvlOf(S.fame))return;const k=v.split(':')[1],T=SHOPT[k],m=cityMul(S.city),cost=Math.round(T.cost*m);if(!T||S.coins<cost){SND.no();return}S.coins-=cost;arr[i]={type:k,lvl:1,stock:16,pend:0,last:Date.now(),m};closeSheet();SND.win();toast(`${T.n} açıldı! Stoğu bitmeden gel`);addFame(10);break}
-  case 'collect':accrue(s);if(s.pend>=1){const n=Math.floor(s.pend);s.pend-=n;addCoins(n);toast(`+${fmt(n)} altın`);skTask('kasa')}break;
-  case 'collectAll':{let n=0;arr.forEach(x=>{if(x){accrue(x);const k=Math.floor(x.pend);x.pend-=k;n+=k}});if(n){addCoins(n);toast(`Kasalardan +${fmt(n)} altın`);skTask('kasa')}else toast('Kasalar boş, biraz bekle');break}
+  case 'collect':accrue(s);if(s.pend>=1){const n=Math.floor(s.pend);s.pend-=n;addCoins(n);toast(`+${fmt(n)} altın`);skTask('kasa',n)}break;
+  case 'collectAll':{let n=0;arr.forEach(x=>{if(x){accrue(x);const k=Math.floor(x.pend);x.pend-=k;n+=k}});if(n){addCoins(n);toast(`Kasalardan +${fmt(n)} altın`);skTask('kasa',n)}else toast('Kasalar boş, biraz bekle');break}
   case 'restock':{accrue(s);const need=Math.ceil(stockMax(s)-s.stock),cost=need*unitCost(s);if(need<=0){toast('Stok zaten dolu');return}
    if(S.coins<cost){const can=Math.floor(S.coins/unitCost(s));if(can<1){SND.no();toast('Stok için altın yetmiyor');return}S.coins-=can*unitCost(s);s.stock+=can;toast(`${can} stok alındı`);skTask('stok')}
    else{S.coins-=cost;s.stock=stockMax(s);toast(`Stok doldu (−${fmt(cost)})`);skTask('stok')}SND.ok();break}
@@ -6123,7 +6124,7 @@ const TSTEPS=[
  {el:'#pCoin',ic:'coin',t:'Altın',p:'Oyunun parası. İşlerden ve dükkânlarından kazanırsın; yolculuk bileti, dükkân, stok ve vitrin kıyafetleri için harcarsın.'},
  {el:'#pGem',ic:'gem',t:'Elmas',p:'Nadir taş. 3 yıldızlı işlerden ve günlük seriden gelir. Bir yolculuğu anında bitirmek ya da altına bozdurmak için kullanılır.'},
  {el:'#pStreak',ic:'fire',t:'Günlük seri',p:'Her gün oyuna girdiğinde serin büyür ve hediye alırsın. Bir günü kaçırırsan seri baştan başlar. 7. günün ödülü en büyüğü!'},
- {el:'#pBox',ic:'gift',t:'Stil Kutuları',p:'Her gün 4 moda görevi ve 1 günün kutusu var. Biten her görev bir şapka kutusu verir. Kutuya dokundukça kurdele çözülür; şansın yaver giderse kutu Pamuktan Ketene, İpeğe, Kadifeye, hatta Pırlantaya yükselir. Çoğu kutudan biraz altın ve ün çıkar; elmas ve özel kıyafet nadirdir, Pırlanta Kutu bir kıyafet garanti eder.'},
+ {el:'#pBox',ic:'gift',t:'Stil Kutuları',p:'Her gün 4 moda görevi var: 1 kolay, 2 orta, 1 zor. Zor görevler hız, seri, renk ya da başka şehir ister ve Keten kutuyla başlar. Kutuya dokundukça kurdele çözülür; şansın yaver giderse kutu Pamuktan Ketene, İpeğe, Kadifeye, hatta Pırlantaya yükselir. Çoğu kutudan biraz altın ve ün çıkar; elmas ve özel kıyafet nadirdir, Pırlanta Kutu bir kıyafet garanti eder.'},
  {el:'#pTro',ic:'trophy',t:'Kupalar ve sıralama',p:'İşleri iyi yaptıkça kupa kazanırsın, kötü biterse kupa gider. Kupalarla Bronzdan Efsane ligine kadar çıkarsın; Kupa Yolu\'nda her 50 kupada bir ödül var. Sıralamada Türkiye\'nin en iyi stilistleriyle yarışırsın!'},
  {el:'#world',view:'map',ic:'map',t:'Türkiye haritası',p:'Oyunun kalbi burası. Bir şehre dokununca o şehrin bugünkü işlerini görürsün. Kilitli şehirler seviye atladıkça açılır; en uzaktaki Van için çok çalışman lazım! İki parmakla ya da sağdaki düğmelerle yakınlaştırabilirsin. <b>Malkara\'ya yaklaşınca binalar 3D yükselir!</b>'},
  {el:'.pin[data-i="0"]',view:'map',pad:34,ic:'mic',t:'Bugünün işleri',p:'Şehrin üstündeki küçük kartta mikrofon konser, elbise defile, kamera da dergi çekimi demek. Her <b>4 saatte bir</b> yeni işler gelir; kaçırdığın iş geri gelmez. Bitirdiğin işin yerinde yeşil tik çıkar.'},
@@ -6316,34 +6317,53 @@ const SKT=[
  {id:'kadife',ad:'Kadife Kutu',c:'#7a3fd0',d:'#45207f',r:'#ffd166',n:4,m:4},
  {id:'pirlanta',ad:'Pırlanta Kutu',c:'#bfefff',d:'#4aa8d8',r:'#ff5fa8',n:5,m:6}];
 const SKUP=[.3,.18,.08,.12];
+function skRng(seed){let a=(seed>>>0)^0x9e3779b9;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SKD=['Kolay','Orta','Zor'];
+const skPay=lv=>280*Math.min(4,1+.08*(lv-1));
+const skOpenCities=lv=>CITIES.filter(c=>c.lv<=lv&&!c.home);
 const SKPOOL=[
- {id:'is',ic:'dress',t:g=>`${g} stil işi yap`,g:l=>2+(l>6?1:0)+(l>14?1:0)},
- {id:'yildiz',ic:'star',t:()=>'Bir işi 3 yıldızla bitir',g:()=>1},
- {id:'altin',ic:'coin',t:g=>`İşlerden ${fmt(g)} altın kazan`,g:l=>Math.round((250+l*70)/50)*50},
- {id:'un',ic:'sparkle',t:g=>`${fmt(g)} ün topla`,g:l=>40+l*12},
- {id:'kupa',ic:'trophy',t:g=>`${g} kupa kazan`,g:l=>10+Math.min(20,l)},
- {id:'yol',ic:'plane',t:()=>'Başka bir şehre uç',g:()=>1},
- {id:'vitrin',ic:'bag',t:()=>'Vitrinden bir parça al',g:()=>1},
- {id:'kasa',ic:'store',t:g=>`Dükkân kasasını ${g} kez topla`,g:()=>2,need:'shop'},
- {id:'stok',ic:'box',t:()=>'Bir dükkâna stok al',g:()=>1,need:'shop'},
- {id:'musteri',ic:'hanger',t:()=>'Dükkânına gelen bir müşteriyi giydir',g:()=>1,need:'shop'}];
-function skRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ {id:'is',d:0,ic:'dress',t:g=>`${g} stil işi yap`,g:l=>4+Math.min(4,Math.floor(l/5))},
+ {id:'altin',d:0,ic:'coin',t:g=>`İşlerden ${fmt(g)} altın kazan`,g:l=>Math.round(skPay(l)*4/50)*50},
+ {id:'yildiz',d:1,ic:'star',t:g=>`${g} işi 3 yıldızla bitir`,g:l=>3+Math.min(3,Math.floor(l/8))},
+ {id:'tur',d:1,ic:'sparkle',t:(g,x)=>`${g} ${EVT[x].n} işini 3 yıldızla bitir`,g:()=>2,x:r=>Object.keys(EVT)[Math.floor(r()*3)]},
+ {id:'kupa',d:1,ic:'trophy',t:g=>`${g} kupa kazan`,g:l=>25+Math.min(40,l*2)},
+ {id:'un',d:1,ic:'sparkle',t:g=>`${fmt(g)} ün topla`,g:l=>200+l*15},
+ {id:'kasa',d:1,ic:'store',t:g=>`Dükkânlardan ${fmt(g)} altın topla`,g:l=>Math.round((500+l*60)/50)*50,need:'shop'},
+ {id:'musteri',d:1,ic:'hanger',t:g=>`Dükkânında ${g} müşteriyi 3 yıldızla giydir`,g:()=>2,need:'shop'},
+ {id:'seri',d:2,ic:'fire',t:g=>`Üst üste ${g} işi 3 yıldızla bitir (bozulursa baştan)`,g:l=>4+(l>12?1:0)},
+ {id:'hizli',d:2,ic:'clock',t:(g,x)=>`Bir işi ${x} saniyenin altında 3 yıldızla bitir`,g:()=>1,x:(r,l)=>Math.max(40,85-l*2)},
+ {id:'zor',d:2,ic:'bolt',t:(g,x)=>`En az ${x} istekli bir işi 3 yıldızla bitir`,g:()=>1,x:(r,l)=>Math.min(12,3+Math.floor(Math.min(l,12)/2)+1+(CITIES.some(c=>c.lv<=l&&c.t>0)?1:0))},
+ {id:'sehir',d:2,ic:'plane',t:(g,x)=>`${(CI(x)||{n:'?'}).n} şehrinde bir işi 3 yıldızla bitir`,g:()=>1,x:(r,l)=>{const o=skOpenCities(l).filter(c=>c.id!==S.city);return o.length?o[Math.floor(r()*o.length)].id:null},need:'city'},
+ {id:'tema',d:2,ic:'heart',t:(g,x)=>`Günün rengi ${CLN[x]}: ana parçası ${CLN[x]} olan bir kombinle 3 yıldız al`,g:()=>1,x:r=>{const k=Object.keys(CLN);return k[Math.floor(r()*k.length)]}}];
 function skEnsure(){if(!S||!S.name)return;const d=dayNum();let k=S.sk;
- if(!k||typeof k!=='object'||k.d!==d||!Array.isArray(k.tasks)||k.tasks.some(t=>!t||!SKPOOL.find(p=>p.id===t.id))){
-  const lv=lvlOf(S.fame),shop=allShops().length>0,r=skRng(d*7919+(S.code||'x').charCodeAt(0)),pool=SKPOOL.filter(p=>!p.need||shop).sort(()=>r()-.5).slice(0,4);
-  S.sk={d,login:false,tasks:pool.map(p=>({id:p.id,g:p.g(lv),p:0,done:false,cl:false}))};save()}}
+ if(!k||typeof k!=='object'||k.d!==d||k.v!==3||!Array.isArray(k.tasks)||k.tasks.some(t=>!t||!SKPOOL.find(p=>p.id===t.id))){
+  const lv=lvlOf(S.fame),shop=allShops().length>0,city=skOpenCities(lv).length>1,r=skRng(Math.imul(d,2654435761)^((S.code||'x').charCodeAt(0)*97)),ok=p=>!p.need||(p.need==='shop'?shop:city),
+   by=x=>{const a=SKPOOL.filter(p=>p.d===x&&ok(p));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},pick=[...by(0).slice(0,1),...by(1).slice(0,2),...by(2).slice(0,1)];
+  const login=!!(k&&k.d===d&&k.login);
+  S.sk={d,v:3,login,chain:0,tasks:pick.map(p=>{const x=p.x?p.x(r,lv):null;return {id:p.id,g:p.g(lv),x,p:0,done:false,cl:false}})};save()}}
+function skDone(t){t.done=true;const P=SKPOOL.find(p=>p.id===t.id);setTimeout(()=>toast(`Görev tamam: ${P.t(t.g,t.x)}. Stil Kutun hazır!`,3000),500)}
 function skTask(id,v=1){if(!S||!S.sk||S.sk.d!==dayNum())return;let ch=false;
- for(const t of S.sk.tasks){if(t.id!==id||t.done)continue;t.p=Math.min(t.g,t.p+v);ch=true;if(t.p>=t.g){t.done=true;const P=SKPOOL.find(p=>p.id===id);setTimeout(()=>toast(`Görev tamam: ${P.t(t.g)}. Stil Kutun hazır!`,2800),500)}}
+ for(const t of S.sk.tasks){if(t.id!==id||t.done)continue;t.p=Math.min(t.g,t.p+v);ch=true;if(t.p>=t.g)skDone(t)}
  if(ch){save();renderHud()}}
+/* bir iş bittiğinde: zor görevlerin kontrolü */
+function skJob(j){if(!S||!S.sk||S.sk.d!==dayNum())return;const three=j.st===3,main=j.c.dress!=='yok'?j.c.col.dress:j.c.col.top;
+ for(const t of S.sk.tasks){if(t.done)continue;let add=0;
+  switch(t.id){case 'is':add=1;break;case 'altin':add=j.pay;break;case 'yildiz':add=three?1:0;break;case 'tur':add=three&&j.type===t.x?1:0;break;
+   case 'kupa':add=Math.max(0,j.tro);break;case 'musteri':add=three&&j.shop?1:0;break;
+   case 'seri':if(three)add=1;else{t.p=0}break;
+   case 'hizli':add=three&&j.secs<t.x?1:0;break;case 'zor':add=three&&j.n>=t.x?1:0;break;
+   case 'sehir':add=three&&!j.shop&&j.city===t.x?1:0;break;case 'tema':add=three&&main===t.x?1:0;break}
+  if(add){t.p=Math.min(t.g,t.p+add);if(t.p>=t.g)skDone(t)}}
+ save();renderHud()}
 function skCount(){if(!S||!S.sk||S.sk.d!==dayNum())return 0;return (S.sk.login?0:1)+S.sk.tasks.filter(t=>t.done&&!t.cl).length}
 function openSk(){skEnsure();SND.tap();const k=S.sk,lv=lvlOf(S.fame),dd=((Math.max(1,S.streak||1)-1)%7)+1,left=k.tasks.filter(t=>!t.done).length,lt=dd===7?2:0;
  modal(`<button class="xbtn" data-close>${I('x')}</button><div class="skhead">${skMini(SKT[lt],56)}<div><h2 style="margin:0">Stil Kutuları</h2><p class="mut" style="margin:2px 0 0">${left?`${left} görev kaldı. Her biten görev bir kutu.`:'Bugünün bütün görevleri bitti. Yarın yenileri gelir.'}</p></div></div>
  <div class="skday ${k.login?'got':''}"><div class="skdv">${skMini(SKT[lt],44)}</div><div style="flex:1;min-width:0"><b>Günün kutusu</b><span class="sm">${dd===7?'7. gün: İpek Kutu ile başlar':`Seri ${dd}/7. 7. günde İpek Kutu.`}</span></div>${k.login?`<span class="chip">${I('check')} Açıldı</span>`:`<button class="btn gold" data-a="skopen" data-v="login" style="padding:10px 16px">${I('gift')} Aç</button>`}</div>
  <h3 style="text-align:left;margin:14px 2px 8px">Günün moda görevleri</h3>
- <div class="sklist">${k.tasks.map((t,i)=>{const P=SKPOOL.find(p=>p.id===t.id);return `<div class="sktask ${t.cl?'got':''}"><div class="skic">${I(P.ic)}</div><div style="flex:1;min-width:0"><b>${P.t(t.g)}</b><div class="skbar"><i style="width:${Math.round(t.p/t.g*100)}%"></i></div><span class="sm">${fmt(t.p)} / ${fmt(t.g)}</span></div>${t.cl?`<span class="chip">${I('check')}</span>`:t.done?`<button class="btn gold" data-a="skopen" data-v="${i}" style="padding:10px 14px">${I('gift')} Aç</button>`:`<span class="chip">${I('lock')}</span>`}</div>`}).join('')}</div>`,true)}
+ <div class="sklist">${k.tasks.map((t,i)=>{const P=SKPOOL.find(p=>p.id===t.id);return `<div class="sktask ${t.cl?'got':''}"><div class="skic">${I(P.ic)}</div><div style="flex:1;min-width:0"><span class="skdf d${P.d}">${SKD[P.d]}${P.d===2?' · Keten kutu':''}</span><b>${P.t(t.g,t.x)}</b><div class="skbar"><i style="width:${Math.round(t.p/t.g*100)}%"></i></div><span class="sm">${fmt(t.p)} / ${fmt(t.g)}</span></div>${t.cl?`<span class="chip">${I('check')}</span>`:t.done?`<button class="btn gold" data-a="skopen" data-v="${i}" style="padding:10px 14px">${I('gift')} Aç</button>`:`<span class="chip">${I('lock')}</span>`}</div>`}).join('')}</div>`,true)}
 function skOpenFrom(v){skEnsure();const k=S.sk;let tier=0;
  if(v==='login'){if(k.login)return;k.login=true;tier=((Math.max(1,S.streak||1)-1)%7)+1===7?2:0}
- else{const t=k.tasks[+v];if(!t||!t.done||t.cl)return;t.cl=true;tier=0}
+ else{const t=k.tasks[+v];if(!t||!t.done||t.cl)return;t.cl=true;const P=SKPOOL.find(p=>p.id===t.id);tier=P&&P.d===2?1:0}
  save();renderHud();closeModal();skBox(tier)}
 /* kutu ekranı */
 let SKB=null;
