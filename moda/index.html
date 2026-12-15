@@ -6095,7 +6095,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='23';
+const APPV='24';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6276,7 +6276,8 @@ function fixChar(c){const d=clone(DEFCHAR);if(!c||typeof c!=='object')return d;c
  if(!SOCKS[o.socks])o.socks='yok';o.acc=Array.isArray(o.acc)?o.acc.filter(x=>ACC[x]):[];o.emb=Array.isArray(o.emb)?o.emb.filter(x=>EMB&&EMB[x]):[];
  if(typeof o.skin!=='string')o.skin=DEFCHAR.skin;return o}
 function fixSave(){const N=(v,d,min=0)=>{v=+v;return isFinite(v)&&v>=min?v:d};
- S.coins=N(S.coins,600);S.gems=N(S.gems,5);S.fame=N(S.fame,0);S.streak=N(S.streak,0);S.lastDay=N(S.lastDay,0);
+ const CAP=(v,d,mx)=>{v=N(v,d);return v>mx?mx:v};
+ S.coins=CAP(S.coins,600,1e12);S.gems=CAP(S.gems,5,1e7);S.fame=CAP(S.fame,0,1e9);S.streak=CAP(S.streak,0,100000);S.lastDay=N(S.lastDay,0);
  if(typeof S.name!=='string')S.name='';S.char=fixChar(S.char);
  if(!CI(S.city))S.city='ist';if(S.travel&&(!CI(S.travel.from)||!CI(S.travel.to)||!isFinite(S.travel.end)||!isFinite(S.travel.start)))S.travel=null;
  const fixShop=(x,cid)=>{if(!x||typeof x!=='object'||!SHOPT[x.type])return null;return {type:x.type,lvl:Math.max(1,Math.min(MAXL,Math.round(N(x.lvl,1,1)))),stock:N(x.stock,0),pend:N(x.pend,0),last:Math.min(Date.now(),N(x.last,Date.now())),m:cid==='ist'?1:cityMul(cid),served:N(x.served,0)}};
@@ -6289,7 +6290,7 @@ function fixSave(){const N=(v,d,min=0)=>{v=+v;return isFinite(v)&&v>=min?v:d};
  const d0=dayNum()-3,s0=slotNum()-18;for(const k of Object.keys(S.done)){if(k[0]==='s'){if(!(parseInt(k.slice(1))>=s0))delete S.done[k]}else{const dd=parseInt(k);if(!(dd>=d0))delete S.done[k]}}
  S.friends=Array.isArray(S.friends)?S.friends.filter(f=>f&&typeof f.u==='string'):[];if(!S.sentGift||typeof S.sentGift!=='object')S.sentGift={};
  S.visited=Array.isArray(S.visited)?S.visited.filter(id=>CI(id)):['ist'];if(!S.visited.includes('ist'))S.visited.push('ist');
- S.trophy=N(S.trophy,0);S.trophyMax=Math.max(N(S.trophyMax,0),S.trophy);S.troClaim=Array.isArray(S.troClaim)?S.troClaim.filter(x=>ROAD.includes(x)):[];
+ S.trophy=CAP(S.trophy,0,1e7);S.trophyMax=Math.max(CAP(S.trophyMax,0,1e7),S.trophy);S.troClaim=Array.isArray(S.troClaim)?S.troClaim.filter(x=>ROAD.includes(x)):[];
  if(typeof S.recKey!=='string'||S.recKey.length!==12)S.recKey=rid(12);if(typeof S.code!=='string')S.code='';CH=S.char}
 /* =====================================================================
    KUPA SİSTEMİ + SIRALAMA
