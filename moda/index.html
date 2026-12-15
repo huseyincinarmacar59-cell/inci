@@ -6095,7 +6095,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='22';
+const APPV='23';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);if(m&&m[1]!==APPV){saveNow();location.reload()}}catch(e){}}
 if(location.protocol.startsWith('http')){setTimeout(checkUpd,4000);setInterval(checkUpd,5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()})}
 
@@ -6444,6 +6444,11 @@ function openTrophy(tab='road'){const t=S.trophy||0,mx=S.trophyMax||0,l=leagueOf
 $('#pTro').onclick=()=>{SND.tap();openTrophy('road')};
 $('#pBox').onclick=()=>openSk();
 try{fixSave();skEnsure()}catch(e){console.warn('kayıt onarılamadı',e);S=Object.assign(newSave(),{name:S.name||''});CH=S.char}
+/* uygulama (Google Play) ve çevrimdışı destek */
+try{if(document.referrer.startsWith('android-app://'))sessionStorage.setItem('gmApp','1')}catch(e){}
+const IN_APP=(()=>{try{return sessionStorage.getItem('gmApp')==='1'}catch(e){return false}})();
+if(IN_APP){const ob=$('#oldBtn');if(ob)ob.style.display='none'}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 fbInit();
 if(S.name){openMain();if(S.tutDone)dailyCheck();else setTimeout(startTut,600)}else openCreate(false);
 
