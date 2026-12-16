@@ -1244,8 +1244,9 @@ function fbInit2(){try{if(!window.firebase)return;firebase.initializeApp(FBCFG);
   DB.ref('.info/connected').on('value',s=>{ONLINE=!!s.val();renderOnline()})}catch(e){console.warn(e)}}
 async function goOnline(){if(!DB||!UID)return;try{
   if(!S.code){for(let i=0;i<6;i++){const c=rid(6);const ex=await DB.ref('codes/'+c).get();if(!ex.exists()){S.code=c;break}}}
-  if(S.code)await DB.ref('codes/'+S.code).set(UID);
-  publish(true);pullGifts();save();renderFriendsIfOpen();listenAdmin()}catch(e){console.warn('online',e)}}
+  if(S.code){const ow=await DB.ref('codes/'+S.code).get().catch(()=>null);if(ow&&ow.exists()&&ow.val()!==UID){S.code='';for(let i=0;i<6;i++){const c=rid(6);const ex=await DB.ref('codes/'+c).get();if(!ex.exists()){S.code=c;break}}}}
+  if(S.code)await DB.ref('codes/'+S.code).set(UID).catch(e=>console.warn('kod',e));
+  publish(true);pullGifts();save();renderFriendsIfOpen()}catch(e){console.warn('online',e)}listenAdmin()}
 /* ---------- yönetici komutları ve duyuru ---------- */
 let admOn=false;function listenAdmin(){if(admOn||!DB||!UID)return;admOn=true;
  DB.ref('cmd/'+UID).on('child_added',sn=>{const c=sn.val()||{};sn.ref.remove().catch(()=>{});const k=x=>Math.max(-1e9,Math.min(1e9,Math.round(+x||0)));
@@ -1369,7 +1370,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='31';
+const APPV='32';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
