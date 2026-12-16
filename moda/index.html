@@ -6236,7 +6236,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='29';
+const APPV='30';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
@@ -6612,7 +6612,7 @@ document.querySelectorAll('#authTabs [data-at]').forEach(b=>b.onclick=()=>{SND.t
 $('#aBack').onclick=()=>openIntro(1);
 const AERR={'auth/email-already-in-use':'Bu e-posta ile zaten bir hesap var. Giriş Yap sekmesini dene.','auth/invalid-email':'E-posta adresi geçersiz görünüyor.','auth/weak-password':'Şifre en az 6 karakter olmalı.',
  'auth/wrong-password':'E-posta ya da şifre yanlış.','auth/invalid-credential':'E-posta ya da şifre yanlış.','auth/invalid-login-credentials':'E-posta ya da şifre yanlış.','auth/user-not-found':'Bu e-postayla kayıtlı hesap yok.',
- 'auth/too-many-requests':'Çok fazla deneme yapıldı, biraz bekleyip tekrar dene.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.','auth/operation-not-allowed':'Hesap sistemi henüz açılmadı. Şimdilik misafir olarak oynayabilirsin.',
+ 'auth/too-many-requests':'Çok fazla deneme yapıldı, biraz bekleyip tekrar dene.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.','auth/operation-not-allowed':'Hesap sistemi henüz açılmadı. Şimdilik misafir olarak oynayabilirsin.','auth/configuration-not-found':'Hesap sistemi henüz açılmadı. Şimdilik misafir olarak oynayabilirsin.','auth/admin-restricted-operation':'Hesap sistemi henüz açılmadı. Şimdilik misafir olarak oynayabilirsin.',
  'auth/requires-recent-login':'Güvenlik için şifreni tekrar girmen gerekiyor.','auth/credential-already-in-use':'Bu e-posta başka bir hesaba bağlı. Giriş Yap ile gir.','auth/unauthorized-domain':'Hesap sistemi bu adres için henüz açılmadı.'};
 const aerr=e=>AERR[e&&e.code]||'Bir sorun oldu, tekrar dene.';
 function needTerms(){if($('#aTerms').checked)return true;$('#aErr').textContent='Devam etmek için Kullanım Koşulları ve Gizlilik Politikası\'nı kabul etmelisin.';SND.no();return false}
