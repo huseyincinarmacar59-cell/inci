@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Gezgin Moda Yönetim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1b1330;color:#f4efff}
+header{position:sticky;top:0;background:#2a1d4a;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:18px;margin:0;flex:1}main{padding:16px;max-width:1000px;margin:auto}
+button,input,textarea,select{font:inherit;border-radius:10px;border:0;padding:9px 12px}button{background:#8b5cff;color:#fff;cursor:pointer;font-weight:600}
+button.g{background:#3a2c63}button.r{background:#c2385b}button.y{background:#e0a92a;color:#231}
+input,textarea,select{background:#2f2350;color:#fff;width:100%}textarea{min-height:80px}
+.tabs{display:flex;gap:6px}.tabs button.on{background:#ff5fa8}.card{background:#271c45;border-radius:14px;padding:14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #3a2c63;text-align:left}tr.p{cursor:pointer}tr.p:hover{background:#33255a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}.sm{font-size:12px;opacity:.7}.err{color:#ffb4b4}.hid{display:none}
+.fb{white-space:pre-wrap}.tag{font-size:11px;background:#3a2c63;padding:2px 8px;border-radius:8px;margin-right:6px}
+</style></head><body>
+<header><h1>Gezgin Moda Yönetim</h1><div class="tabs hid" id="tabs"><button data-t="pl" class="on">Oyuncular</button><button data-t="fb">Geri bildirim</button><button data-t="an">Duyuru</button></div><button class="g hid" id="out">Çıkış</button></header>
+<main>
+<div id="login" class="card" style="max-width:380px;margin:40px auto">
+ <h2 style="margin-top:0">Yönetici girişi</h2><p class="sm">Oyundaki hesabınla aynı e-posta ve şifre.</p>
+ <input id="m" type="email" placeholder="E-posta" autocomplete="username"><div style="height:8px"></div>
+ <input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div style="height:10px"></div>
+ <button id="go" style="width:100%">Giriş</button><p id="le" class="err"></p>
+</div>
+<div id="verify" class="card hid"><h2 style="margin-top:0">E-postanı doğrula</h2><p>Yönetim yetkisi için e-posta adresinin doğrulanmış olması gerekiyor. Gelen kutundaki bağlantıya tıkla, sonra bu sayfayı yenile.</p><button id="sendV">Doğrulama e-postası gönder</button> <button class="g" onclick="location.reload()">Yeniledim</button><p id="ve" class="sm"></p></div>
+<div id="noadm" class="card hid"><h2 style="margin-top:0">Yetki yok</h2><p>Bu hesap yönetici değil.</p></div>
+
+<section id="pl" class="hid">
+ <div class="row"><input id="q" placeholder="İsim, kod ya da şehir ara"><span class="sm" id="cnt"></span></div>
+ <div class="card" id="sel" style="display:none"></div>
+ <div class="card"><table><thead><tr><th>İsim</th><th>Kod</th><th>Seviye</th><th>Şehir</th><th>Son görülme</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="card"><h3 style="margin-top:0">Herkese gönder</h3><p class="sm">Bir sonraki girişlerinde tüm oyunculara uygulanır.</p>
+  <div class="row"><input id="aC" type="number" placeholder="Altın"><input id="aG" type="number" placeholder="Elmas"><input id="aF" type="number" placeholder="Ün"></div><div style="height:8px"></div>
+  <input id="aM" placeholder="Mesaj (isteğe bağlı)"><div style="height:8px"></div><button class="y" id="aGo">Tüm oyunculara gönder</button> <span id="aE" class="sm"></span></div>
+</section>
+<section id="fb" class="hid"><div id="fbl"></div></section>
+<section id="an" class="hid"><div class="card"><h3 style="margin-top:0">Oyun içi duyuru</h3><p class="sm">Herkes oyunu açtığında bir kez görür.</p>
+ <input id="nT" placeholder="Başlık"><div style="height:8px"></div><textarea id="nM" placeholder="Duyuru metni"></textarea><div style="height:8px"></div>
+ <button id="nGo">Yayınla</button> <button class="r" id="nDel">Duyuruyu kaldır</button> <span id="nE" class="sm"></span><div id="nCur" class="sm" style="margin-top:10px"></div></div></section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const ADMIN='huseyincinarmacar59@gmail.com';
+firebase.initializeApp({apiKey:"AIzaSyBf0fOYNzHkexTr_azaCKNDRYegeE0znHY",authDomain:"gezgin-moda.firebaseapp.com",databaseURL:"https://gezgin-moda-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gezgin-moda",storageBucket:"gezgin-moda.firebasestorage.app",messagingSenderId:"942303982789",appId:"1:942303982789:web:222bf9dcd568517799ecac"});
+const A=firebase.auth(),DB=firebase.database();A.languageCode='tr';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago=t=>{if(!t)return '-';const m=Math.round((Date.now()-t)/60000);return m<1?'şimdi':m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'};
+const CN={ist:'İstanbul',mlk:'Malkara',izm:'İzmir',bur:'Bursa',edi:'Edirne',can:'Çanakkale',ank:'Ankara',esk:'Eskişehir',bol:'Bolu',ant:'Antalya',bod:'Bodrum',den:'Pamukkale',kap:'Kapadokya',kon:'Konya',sam:'Samsun',trb:'Trabzon'};
+$('#go').onclick=async()=>{$('#le').textContent='';try{await A.signInWithEmailAndPassword($('#m').value.trim(),$('#p').value)}catch(e){$('#le').textContent=e.code==='auth/invalid-credential'?'E-posta ya da şifre yanlış.':e.message}};
+$('#out').onclick=()=>A.signOut().then(()=>location.reload());
+$('#sendV').onclick=()=>A.currentUser.sendEmailVerification().then(()=>$('#ve').textContent='Gönderildi, e-postanı kontrol et.').catch(e=>$('#ve').textContent=e.message);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['pl','fb','an'].forEach(id=>$('#'+id).classList.toggle('hid',id!==b.dataset.t))});
+let P={};
+A.onAuthStateChanged(async u=>{if(!u||u.isAnonymous)return;$('#login').classList.add('hid');$('#out').classList.remove('hid');
+ if((u.email||'').toLowerCase()!==ADMIN){$('#noadm').classList.remove('hid');return}
+ await u.reload();if(!A.currentUser.emailVerified){$('#verify').classList.remove('hid');return}
+ await u.getIdToken(true);$('#tabs').classList.remove('hid');$('#pl').classList.remove('hid');start()});
+function start(){
+ DB.ref('players').on('value',s=>{P=s.val()||{};drawP()});
+ DB.ref('feedback').orderByChild('t').limitToLast(300).on('value',s=>{const a=[];s.forEach(c=>{a.push([c.key,c.val()])});a.reverse();
+  $('#fbl').innerHTML=a.length?a.map(([k,f])=>`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="tag">${esc({oneri:'Öneri',hata:'Hata',diger:'Diğer'}[f.type]||f.type)}</span><b>${esc(f.name)}</b> <span class="sm">${esc(f.code)} · Sv ${esc(f.lvl)} · v${esc(f.ver)} · ${ago(f.t)}${f.mail?' · '+esc(f.mail):''}</span></div><div style="flex:0"><button class="g" data-u="${esc(f.uid)}">Oyuncu</button> <button class="r" data-del="${k}">Sil</button></div></div><p class="fb">${esc(f.text)}</p><div class="sm">${esc(f.ua)}</div></div>`).join(''):'<p class="sm">Henüz geri bildirim yok.</p>'});
+ DB.ref('ann').on('value',s=>{const a=s.val();$('#nCur').innerHTML=a?`Yayındaki: <b>${esc(a.title)}</b> — ${esc(a.msg)}`:'Yayında duyuru yok.'})}
+$('#fbl').onclick=e=>{const d=e.target.dataset.del,u=e.target.dataset.u;if(d&&confirm('Silinsin mi?'))DB.ref('feedback/'+d).remove();if(u){document.querySelector('#tabs [data-t=pl]').click();pick(u)}};
+$('#q').oninput=drawP;
+function drawP(){const q=$('#q').value.toLowerCase(),L=Object.entries(P).filter(([u,p])=>!q||[p.name,p.code,CN[p.city]||p.city].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ $('#cnt').textContent=L.length+' oyuncu';$('#tb').innerHTML=L.slice(0,500).map(([u,p])=>`<tr class="p" data-u="${esc(u)}"><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${esc(p.lvl)}</td><td>${esc(CN[p.city]||p.city)}</td><td>${ago(p.t)}</td></tr>`).join('')}
+$('#tb').onclick=e=>{const r=e.target.closest('[data-u]');if(r)pick(r.dataset.u)};
+async function pick(u){const p=P[u]||{},el=$('#sel');el.style.display='block';
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0;flex:3">${esc(p.name||'?')} <span class="sm">${esc(p.code||'')} · Sv ${esc(p.lvl||'?')} · ün ${esc(p.fame||0)} · ${esc(CN[p.city]||p.city||'')}</span></h3><button class="g" style="flex:0" onclick="this.closest('.card').style.display='none'">Kapat</button></div>
+ <p class="sm">Kimlik: ${esc(u)}</p><div class="row"><input id="sC" type="number" placeholder="Altın (+/-)"><input id="sG" type="number" placeholder="Elmas (+/-)"><input id="sF" type="number" placeholder="Ün (+/-)"><input id="sT" type="number" placeholder="Kupa (+/-)"></div><div style="height:8px"></div>
+ <input id="sM" placeholder="Oyuncuya mesaj (isteğe bağlı)"><div style="height:8px"></div>
+ <div class="row"><button id="sGo">Gönder</button><button class="r" id="sBan">Hesabı durdur</button><button class="g" id="sUnban">Durdurmayı kaldır</button></div><p id="sE" class="sm"></p><div id="sSave" class="sm"></div>`;
+ const send=o=>DB.ref('cmd/'+u).push(Object.assign({t:Date.now()},o)).then(()=>$('#sE').textContent='Gönderildi; oyuncu oyunu açınca uygulanır.').catch(e=>$('#sE').textContent='Hata: '+e.message);
+ $('#sGo').onclick=()=>{const o={};[['coins','#sC'],['gems','#sG'],['fame','#sF'],['tro','#sT']].forEach(([k,s])=>{const v=Math.round(+$(s).value||0);if(v)o[k]=v});const m=$('#sM').value.trim();if(m)o.msg=m.slice(0,400);if(!Object.keys(o).length){$('#sE').textContent='Bir şey yaz.';return}send(o)};
+ $('#sBan').onclick=()=>{if(confirm('Bu oyuncunun hesabı durdurulsun mu?'))send({ban:1})};$('#sUnban').onclick=()=>send({ban:2,msg:'Hesabın yeniden açıldı. İyi oyunlar!'});
+ try{const s=await DB.ref('saves/'+u).get();if(s.exists()){const v=JSON.parse(s.val().s||'{}');$('#sSave').innerHTML=`Bulut kaydı: ${Math.round(v.coins||0)} altın · ${v.gems||0} elmas · ${v.trophy||0} kupa · ${(v.visited||[]).length} şehir · ${v.fin?'Finali bitirdi':'Final yok'} · kayıtlı hesap`}else $('#sSave').textContent='Misafir oyuncu (bulut kaydı yok).'}catch(e){}}
+$('#aGo').onclick=async()=>{const o={};[['coins','#aC'],['gems','#aG'],['fame','#aF']].forEach(([k,s])=>{const v=Math.round(+$(s).value||0);if(v)o[k]=v});const m=$('#aM').value.trim();if(m)o.msg=m.slice(0,400);
+ if(!Object.keys(o).length){$('#aE').textContent='Bir şey yaz.';return}const U=Object.keys(P);if(!confirm(U.length+' oyuncuya gönderilsin mi?'))return;o.t=Date.now();
+ const up={};U.forEach(u=>{up['cmd/'+u+'/'+DB.ref().push().key]=o});try{await DB.ref().update(up);$('#aE').textContent=U.length+' oyuncuya gönderildi.'}catch(e){$('#aE').textContent='Hata: '+e.message}};
+$('#nGo').onclick=()=>{const t=$('#nT').value.trim(),m=$('#nM').value.trim();if(!m){$('#nE').textContent='Metin yaz.';return}DB.ref('ann').set({id:Date.now(),title:t||'Duyuru',msg:m}).then(()=>$('#nE').textContent='Yayınlandı.').catch(e=>$('#nE').textContent=e.message)};
+$('#nDel').onclick=()=>DB.ref('ann').remove().then(()=>$('#nE').textContent='Kaldırıldı.');
+</script></body></html>
