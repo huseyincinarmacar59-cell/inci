@@ -136,6 +136,7 @@ h3{margin:16px 2px 10px;font-size:13px;letter-spacing:.5px;text-transform:upperc
 #npc{flex:1;min-height:0;width:100%;position:relative}
 .brief{position:relative;margin:12px;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
 .brief b{font-size:16px}
+.cbox{margin-top:8px;padding:8px 10px;border-radius:14px;background:rgba(255,209,102,.18);border:1.5px solid rgba(255,209,102,.6);font-size:13px;line-height:1.35}.cbox b{margin-left:2px}.cbox span{display:block;opacity:.9;margin-top:2px}.cbox.free{background:rgba(255,95,168,.18);border-color:rgba(255,95,168,.6)}.cbox svg{width:15px;height:15px;vertical-align:-2px}
 .reqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .reqs span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
 .reqs span.ok{background:rgba(74,222,128,.2);color:#86efac}
@@ -1130,13 +1131,46 @@ function makeReqs(r,n,type,g='k'){const c=()=>EV.c,reqs=[],cols=Object.keys(CLN)
   {t:ACC[a1].n,ok:()=>c().acc.includes(a1)},{t:ACC[a2].n,ok:()=>c().acc.includes(a2)},{t:`${capF(LIPN[lp])} ruj`,ok:()=>c().mk.lip===lp},{t:`${capF(SHN[sd])} far`,ok:()=>c().mk.shadow===sd},
   {t:type==='konser'?'Sahne için simli yanak':'Simli yanak',ok:()=>c().mk.sim},{t:`${HAIR[hk].n} saç`,ok:()=>c().hair.k===hk},{t:`${capF(HCN[hc])} saç`,ok:()=>c().hair.c===hc}].filter(q=>!M||!/ruj|far|yanak/.test(q.t)));
  for(const q of pool){if(reqs.length>=n)break;reqs.push(q)}return reqs}
+
+/* ---------- konsept ve serbest işler ---------- */
+const CPAL={beyaz:'#ffffff',mavi:'#7ec8ff',lacivert:'#3b3b58',sari:'#ffe066',turuncu:'#ff8a5c',yesil:'#7be0b4',mor:'#c78bff',kirmizi:'#e8406a',pembe:'#ff5fa2',apembe:'#ff9ccf'};
+const CONCEPTS=[
+ {n:'Kış Masalı',d:'Karlı bir şehirde çekim. Sıcak tutsun, soğuk renkler olsun.',c:['beyaz','mavi','lacivert'],dress:['kaban'],top:['kazak','ceket','kapusonlu','m_kazak','m_kapson','m_kolej','m_deri'],bottom:['pantolon','kot','m_kot','m_kargo','m_esofman'],shoes:['bot'],acc:['atki','bere']},
+ {n:'Yaz Plajı',d:'Güneş, kum, deniz. Ferah ve renkli olsun.',c:['sari','turuncu','mavi','yesil','beyaz'],dress:['yazlik','denizkizi'],top:['askili','crop','tisort','m_tisort','m_polo','m_forma'],bottom:['sort','etek','m_sort'],shoes:['sandalet','yok'],acc:['sapka','gozluk','m_gozluk','m_kep']},
+ {n:'Gece Daveti',d:'Şık bir akşam yemeği. Göz alıcı ama zarif.',c:['lacivert','mor','kirmizi','beyaz'],dress:['gece','abiye','simli','gelinlik','m_takim','m_smokin'],top:['gomlek','bluz','m_gomlek'],bottom:['maxi','pantolon'],shoes:['topuklu','kristal','m_klasik'],acc:['kolye','kupe','elmastac','m_papyon','m_saat','m_altin']},
+ {n:'Sokak Stili',d:'Şehirde rahat ama havalı bir gün.',c:['lacivert','turuncu','kirmizi','sari','beyaz'],dress:['tulum','salopet','m_esofmant'],top:['kapusonlu','crop','tisort','ceket','m_kapson','m_tisort','m_deri','m_kolej','m_forma'],bottom:['kot','pantolon','m_kot','m_kargo','m_esofman'],shoes:['spor','paten','m_basket','m_altinspor'],acc:['kep','kulaklik','gozluk','m_kep','m_zincir','m_kulakm','m_gozluk']},
+ {n:'Masal Diyarı',d:'Masaldan çıkmış gibi. Pastel ve büyülü.',c:['pembe','apembe','mor','beyaz'],dress:['prenses','gelinlik','bale','gokkusagi','m_takim','m_smokin'],top:['bluz','m_gomlek'],bottom:['tul','tutu','pantolon'],shoes:['kristal','babet','m_klasik'],acc:['tac','elmastac','asa','perikanat','pelerin','m_papyon']},
+ {n:'Bahar Pikniği',d:'Çimenlerde bir gün. Çiçekli ve neşeli.',c:['yesil','sari','apembe','beyaz'],dress:['yazlik','salopet'],top:['bluz','gomlek','tisort','m_polo','m_gomlek','m_tisort'],bottom:['etek','maxi','sort','m_sort','m_kot'],shoes:['sandalet','babet','spor'],acc:['cicektaci','sapka','canta','m_fotr','m_kep']},
+ {n:'Rock Gecesi',d:'Sahne ışıkları, gitar sesi. Cesur ve sert.',c:['lacivert','kirmizi','mor'],dress:['parti','simli'],top:['ceket','crop','m_deri','m_tisort'],bottom:['kot','pantolon','m_kot'],shoes:['bot','m_basket'],acc:['yildizgozluk','kulaklik','mikrofon','m_zincir','m_gozluk','m_kulakm']},
+ {n:'Spor Günü',d:'Maç günü! Rahat, sportif, enerjik.',c:['kirmizi','mavi','beyaz','yesil'],dress:['m_esofmant','tulum'],top:['tisort','kapusonlu','m_forma','m_tisort','m_kapson'],bottom:['sort','pantolon','m_esofman','m_sort'],shoes:['spor','m_basket','m_altinspor'],acc:['kep','m_kep','m_saat']}];
+const CPN={beyaz:'beyaz',mavi:'mavi',lacivert:'lacivert',sari:'sarı',turuncu:'turuncu',yesil:'yeşil',mor:'mor',kirmizi:'kırmızı',pembe:'pembe',apembe:'açık pembe'};
+function jobKind(e){if(e.fin)return 'normal';const x=seeded((e.seed||1)*7+3)();return x<.3?'konsept':x<.5?'serbest':'normal'}
+function conceptReqs(r,g){const c=()=>EV.c,M=g==='e',B=k=>baseKeys(k,g),has=(k,L)=>L.filter(x=>B(k).includes(x));
+ let cn,ok=false;for(let i=0;i<20&&!ok;i++){cn=rpick(r,CONCEPTS);ok=(has('dress',cn.dress).length||(has('top',cn.top).length&&has('bottom',cn.bottom).length))&&has('shoes',cn.shoes).length&&has('acc',cn.acc).length}
+ const pal=cn.c.map(k=>CPAL[k]),D=cn.dress,T=cn.top,Bo=cn.bottom,eg=L=>{const n=L.map(([k,x])=>x).filter(Boolean);return n.length?' ('+n.slice(0,3).join(', ')+'...)':''};
+ const ex=[...has('dress',D).map(k=>['d',DRESS[k].n]),...has('top',T).map(k=>['t',TOPS[k].n])];
+ const reqs=[{t:'Konsepte uygun kıyafet'+eg(ex),ok:()=>D.includes(c().dress)||(c().dress==='yok'&&T.includes(c().top)&&Bo.includes(c().bottom))},
+  {t:'Ana renk: '+cn.c.map(k=>CPN[k]).join(', '),ok:()=>pal.includes(c().dress!=='yok'?c().col.dress:c().col.top)},
+  {t:'Uygun ayakkabı'+eg(has('shoes',cn.shoes).map(k=>[0,SHOES[k].n])),ok:()=>cn.shoes.includes(c().shoes)},
+  {t:'Uygun aksesuar'+eg(has('acc',cn.acc).map(k=>[0,ACC[k].n])),ok:()=>c().acc.some(a=>cn.acc.includes(a))},
+  {t:'Ayakkabı da konsept renklerinde',ok:()=>c().shoes!=='yok'&&pal.includes(c().col.shoes)||c().shoes==='yok'&&cn.shoes.includes('yok')}];
+ if(!M)reqs.push({t:'Makyaj konsepte eşlik etsin (ruj ya da far)',ok:()=>!!(c().mk.lip||c().mk.shadow)});
+ return {cn,reqs}}
+function freeReqs(g,start){const c=()=>EV.c,M=g==='e',sig=x=>[x.dress,x.top,x.bottom,x.shoes,x.hair.k,x.hair.c,(x.acc||[]).join(),x.col.dress,x.col.top,x.col.shoes].join('|'),s0=start;
+ const parts=x=>{const L=[x.dress,x.dress==='yok'?x.top:'',x.dress==='yok'?x.bottom:'',x.shoes,x.hair.k,x.hair.c,x.col.dress,x.col.top,x.col.bottom,x.col.shoes,...(x.acc||[])];return L},
+  changed=()=>{const a=parts(s0),b=parts(c());let n=0;for(let i=0;i<10;i++)if(a[i]!==b[i])n++;const sa=new Set(s0.acc||[]);(c().acc||[]).forEach(k=>{if(!sa.has(k))n++});return n};
+ const cols=()=>{const x=c(),L=x.dress!=='yok'?[x.col.dress]:[x.col.top,x.col.bottom];if(x.shoes!=='yok')L.push(x.col.shoes);return new Set(L).size};
+ const reqs=[{t:'Kendi tarzını kat: en az 4 parçayı değiştir',ok:()=>changed()>=4},{t:'Kombini tamamla: ayakkabı ve saç',ok:()=>c().shoes!=='yok'&&c().hair.k!=='yok'},
+  {t:'En az 2 aksesuar',ok:()=>(c().acc||[]).length>=2},{t:'Renk uyumu: en fazla 3 renk kullan',ok:()=>cols()<=3},{t:'Abartma: en fazla 4 aksesuar',ok:()=>(c().acc||[]).length<=4}];
+ if(!M)reqs.push({t:'Makyajı unutma',ok:()=>!!(c().mk.lip||c().mk.shadow||c().mk.sim)});return reqs}
 const ECATS=[['dress','Elbise'],['top','Üst'],['bottom','Alt'],['shoes','Ayakkabı'],['acc','Takı'],['sac','Saç'],['mk','Makyaj']];
 function startEvent(ci,ei,obj){const e=obj||cityEvents(ci)[ei],r=seeded(e.seed),lv=lvlOf(S.fame);closeSheet();
- const g=e.g||(S.mode==='e'&&e.shop?(r()<.5?'e':'k'):'k');EV={e,ci,c:npcDoll(r,g),start:Date.now()};const tier=e.shop?Math.min(3,Math.floor(lv/6)):(CITIES[ci].t||0);const n=e.fin?10:Math.min(12,3+Math.floor(Math.min(lv,12)/2)+tier+(e.t==='defile'?1:0));EV.reqs=makeReqs(r,n,e.t,g);
+ const g=e.g||(S.mode==='e'&&e.shop?(r()<.5?'e':'k'):'k');EV={e,ci,c:npcDoll(r,g),start:Date.now()};const tier=e.shop?Math.min(3,Math.floor(lv/6)):(CITIES[ci].t||0);const n=e.fin?10:Math.min(12,3+Math.floor(Math.min(lv,12)/2)+tier+(e.t==='defile'?1:0));EV.kind=jobKind(e);if(EV.kind==='konsept'){const k=conceptReqs(r,g);EV.cn=k.cn;EV.reqs=k.reqs}else if(EV.kind==='serbest')EV.reqs=freeReqs(g,clone(EV.c));else EV.reqs=makeReqs(r,n,e.t,g);
  EV.who=e.who||(e.t==='konser'?e.n.replace(' Konseri',''):e.t==='defile'?rpick(r,g==='e'?['Manken Kerem','Manken Barış','Manken Alp','Manken Yiğit']:['Manken Selin','Manken Nil','Manken Ece','Manken Duru']):rpick(r,g==='e'?['Kapak yüzü Emre','Kapak yüzü Onur','Kapak yüzü Berk']:['Kapak yüzü Mina','Kapak yüzü Lara','Kapak yüzü Ada']));
  ecat='dress';show('event');renderEvent();SND.ok()}
 function renderEvent(){const E=EVT[EV.e.t];
  $('#brief').innerHTML=`<div class="row"><span class="chip">${EV.e.shop?I('store')+' Dükkân':I(E.ic)+' '+E.n}</span><span class="sm">${CITIES[EV.ci].n}</span></div><b style="display:block;margin-top:6px">${EV.e.n.includes(EV.who)?esc(EV.e.n)+' · Sahne arkası':esc(EV.who)+' · '+esc(EV.e.n)}</b>
+  ${EV.kind==='konsept'?`<div class="cbox">${I('sparkle')} <b>Konsept: ${EV.cn.n}</b><span>${EV.cn.d}</span></div>`:EV.kind==='serbest'?`<div class="cbox free">${I('heart')} <b>Sana bıraktı!</b><span>"Nasıl istersen öyle giydir, sana güveniyorum." Tarzını konuştur.</span></div>`:''}
   <div class="reqs">${EV.reqs.map(q=>{const k=q.ok();return `<span class="${k?'ok':''}">${k?I('check'):I('sparkle')} ${q.t}</span>`}).join('')}</div>`;
  $('#npc').innerHTML=hairDefs(EV.c)+doll(EV.c);
  if(EV.c.g==='e'&&ecat==='mk')ecat='dress';$('#ecats').innerHTML=catsFor(ECATS,EV.c.g).map(([k,n])=>`<button class="cat ${ecat===k?'on':''}" data-ecat="${k}">${n}</button>`).join('');
@@ -1397,7 +1431,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='36';
+const APPV='37';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
