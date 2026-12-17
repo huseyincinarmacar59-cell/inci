@@ -1,50 +1,81 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Gezgin Moda Yönetim</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1330"><title>Gezgin Moda Yönetim</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1b1330;color:#f4efff}
-header{position:sticky;top:0;background:#2a1d4a;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
-h1{font-size:18px;margin:0;flex:1}main{padding:16px;max-width:1000px;margin:auto}
-button,input,textarea,select{font:inherit;border-radius:10px;border:0;padding:9px 12px}button{background:#8b5cff;color:#fff;cursor:pointer;font-weight:600}
-button.g{background:#3a2c63}button.r{background:#c2385b}button.y{background:#e0a92a;color:#231}
-input,textarea,select{background:#2f2350;color:#fff;width:100%}textarea{min-height:80px}
-.tabs{display:flex;gap:6px}.tabs button.on{background:#ff5fa8}.card{background:#271c45;border-radius:14px;padding:14px;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #3a2c63;text-align:left}tr.p{cursor:pointer}tr.p:hover{background:#33255a}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}.sm{font-size:12px;opacity:.7}.err{color:#ffb4b4}.hid{display:none}
-.fb{white-space:pre-wrap}.tag{font-size:11px;background:#3a2c63;padding:2px 8px;border-radius:8px;margin-right:6px}
+*{box-sizing:border-box}html,body{margin:0;background:#17112b;color:#f4efff;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit;border:0;border-radius:12px}
+button{background:#8b5cff;color:#fff;font-weight:700;padding:11px 14px;cursor:pointer}button:active{transform:scale(.97)}
+button.g{background:#2f2550}button.r{background:#c2385b}button.y{background:#f0b429;color:#2a1a00}button.ok{background:#2e9e63}
+input,textarea,select{background:#251c42;padding:11px 12px;width:100%;outline:none;border:1px solid #3a2e66}input:focus,textarea:focus{border-color:#8b5cff}textarea{min-height:90px;resize:vertical}
+.hid{display:none!important}.sm{font-size:12.5px;opacity:.7}
+header{position:sticky;top:0;z-index:5;background:#1f1738;border-bottom:1px solid #2d2350;padding:max(10px,env(safe-area-inset-top)) 14px 0}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:10px}.top h1{font-size:17px;margin:0;flex:1}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{background:none;padding:10px 12px;border-radius:0;border-bottom:3px solid transparent;opacity:.65;white-space:nowrap}nav button.on{opacity:1;border-color:#ff5fa8}
+main{max-width:860px;margin:auto;padding:14px 14px 90px}
+.card{background:#211940;border:1px solid #2d2350;border-radius:16px;padding:14px;margin:0 0 12px}.card h3{margin:0 0 6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#211940;border:1px solid #2d2350;border-radius:16px;padding:14px}.stat b{display:block;font-size:26px}.stat span{font-size:12.5px;opacity:.7}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+.filters{display:flex;gap:6px;margin:10px 0;overflow-x:auto}.filters button{background:#251c42;padding:8px 12px;font-size:13px;white-space:nowrap}.filters button.on{background:#ff5fa8}
+.pl{display:flex;align-items:center;gap:12px;padding:12px;background:#211940;border:1px solid #2d2350;border-radius:14px;margin-bottom:8px;cursor:pointer}
+.pl:active{background:#2a2050}.pl .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#ff5fa8,#8b5cff);flex:none}
+.pl .tx{flex:1;min-width:0}.pl .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl .rt{text-align:right;font-size:12px;opacity:.75}
+.bd{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;margin-left:5px;vertical-align:1px}.bd.ban{background:#c2385b}.bd.on{background:#2e9e63}.bd.ac{background:#3a2e66}.bd.fin{background:#f0b429;color:#2a1a00}
+.dr{position:fixed;inset:0;z-index:20;background:rgba(8,4,20,.6);display:flex;justify-content:flex-end}
+.dr .pn{width:min(520px,100%);height:100%;overflow-y:auto;background:#1b1433;padding:max(14px,env(safe-area-inset-top)) 16px 40px;box-shadow:-10px 0 30px rgba(0,0,0,.4)}
+.dr h2{margin:0;font-size:22px}.sec{margin-top:16px}.sec h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;opacity:.7}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kv div{background:#251c42;border-radius:12px;padding:10px;text-align:center}.kv b{display:block;font-size:17px}.kv span{font-size:11.5px;opacity:.7}
+.fb{white-space:pre-wrap;line-height:1.45;margin:8px 0 0}.tag{font-size:11px;font-weight:800;background:#3a2e66;padding:3px 8px;border-radius:8px}.tag.hata{background:#c2385b}.tag.oneri{background:#2e9e63}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,200%);background:#2e9e63;color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;transition:.25s;z-index:50;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}#toast.err{background:#c2385b}
+.empty{text-align:center;opacity:.6;padding:30px 0}
+@media (max-width:520px){#who{display:none}}
 </style></head><body>
-<header><h1>Gezgin Moda Yönetim</h1><div class="tabs hid" id="tabs"><button data-t="pl" class="on">Oyuncular</button><button data-t="fb">Geri bildirim</button><button data-t="an">Duyuru</button><button data-t="ay">Oyun ayarları</button></div><button class="g hid" id="out">Çıkış</button></header>
+<header><div class="top"><h1>Gezgin Moda Yönetim</h1><span class="sm" id="who"></span><button class="g hid" id="out" style="padding:8px 12px">Çıkış</button></div>
+<nav id="tabs" class="hid"><button data-t="ds" class="on">Genel</button><button data-t="pl">Oyuncular</button><button data-t="fb">Geri bildirim <span id="fbN"></span></button><button data-t="an">Duyuru</button><button data-t="ay">Oyun ayarları</button></nav></header>
 <main>
-<div id="login" class="card" style="max-width:380px;margin:40px auto">
- <h2 style="margin-top:0">Yönetici girişi</h2><p class="sm">Oyundaki hesabınla aynı e-posta ve şifre.</p>
+<form id="login" class="card" style="max-width:380px;margin:40px auto" onsubmit="return false">
+ <h3>Yönetici girişi</h3><p class="sm">Oyundaki hesabınla aynı e-posta ve şifre.</p>
  <input id="m" type="email" placeholder="E-posta" autocomplete="username"><div style="height:8px"></div>
  <input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div style="height:10px"></div>
- <button id="go" style="width:100%">Giriş</button><p id="le" class="err"></p>
-</div>
-<div id="verify" class="card hid"><h2 style="margin-top:0">E-postanı doğrula</h2><p>Yönetim yetkisi için e-posta adresinin doğrulanmış olması gerekiyor. Gelen kutundaki bağlantıya tıkla, sonra bu sayfayı yenile.</p><button id="sendV">Doğrulama e-postası gönder</button> <button class="g" onclick="location.reload()">Yeniledim</button><p id="ve" class="sm"></p></div>
-<div id="noadm" class="card hid"><h2 style="margin-top:0">Yetki yok</h2><p>Bu hesap yönetici değil.</p></div>
+ <button id="go" style="width:100%">Giriş yap</button><p id="le" class="sm" style="color:#ffb4b4"></p>
+</form>
+<div id="verify" class="card hid"><h3>E-postanı doğrula</h3><p>Yönetim yetkisi için e-posta adresinin doğrulanmış olması gerekiyor. Butona bas, gelen kutundaki (gelmezse spam) bağlantıya tıkla, sonra "Doğruladım"a bas.</p><div class="row"><button id="sendV">Doğrulama e-postası gönder</button><button class="g" id="didV">Doğruladım</button></div></div>
+<div id="noadm" class="card hid"><h3>Yetki yok</h3><p>Bu hesap yönetici değil.</p></div>
+
+<section id="ds" class="hid">
+ <div class="grid" id="stats"></div>
+ <div class="card" style="margin-top:12px"><h3>Şu an</h3><div id="dsCfg" class="sm"></div></div>
+ <div class="card"><h3>Son geri bildirimler</h3><div id="dsFb"></div></div>
+</section>
 
 <section id="pl" class="hid">
- <div class="row"><input id="q" placeholder="İsim, kod ya da şehir ara"><span class="sm" id="cnt"></span></div>
- <div class="card" id="sel" style="display:none"></div>
- <div class="card"><table><thead><tr><th>İsim</th><th>Kod</th><th>Seviye</th><th>Şehir</th><th>Son görülme</th></tr></thead><tbody id="tb"></tbody></table></div>
- <div class="card"><h3 style="margin-top:0">Herkese gönder</h3><p class="sm">Bir sonraki girişlerinde tüm oyunculara uygulanır.</p>
-  <div class="row"><input id="aC" type="number" placeholder="Altın"><input id="aG" type="number" placeholder="Elmas"><input id="aF" type="number" placeholder="Ün"></div><div style="height:8px"></div>
-  <input id="aM" placeholder="Mesaj (isteğe bağlı)"><div style="height:8px"></div><button class="y" id="aGo">Tüm oyunculara gönder</button> <span id="aE" class="sm"></span></div>
+ <input id="q" placeholder="İsim ya da arkadaş kodu ara" autocomplete="off">
+ <div class="filters" id="flt"><button data-f="all" class="on">Hepsi</button><button data-f="on">Son 24 saat</button><button data-f="acct">Hesaplı</button><button data-f="ban">Durdurulan</button><button data-f="fin">Finali bitiren</button></div>
+ <div class="row" style="margin-bottom:8px"><select id="srt"><option value="t">Son görülen</option><option value="lvl">Seviye</option><option value="coins">Altın</option><option value="trophy">Kupa</option></select><span class="sm" id="cnt" style="align-self:center;text-align:right"></span></div>
+ <div id="list"></div>
+ <div class="card"><h3>Herkese hediye gönder</h3><p class="sm">Durdurulanlar hariç bütün oyunculara; oyunu açtıklarında hesaplarına eklenir.</p>
+  <div class="row"><input id="aC" type="number" inputmode="numeric" placeholder="Altın"><input id="aG" type="number" inputmode="numeric" placeholder="Elmas"><input id="aF" type="number" inputmode="numeric" placeholder="Ün"></div><div style="height:8px"></div>
+  <input id="aM" placeholder="Mesaj (isteğe bağlı)"><div style="height:8px"></div><button class="y" id="aGo" style="width:100%">Herkese gönder</button></div>
 </section>
-<section id="fb" class="hid"><div id="fbl"></div></section>
+
+<section id="fb" class="hid"><div class="filters" id="fbf"><button data-f="all" class="on">Hepsi</button><button data-f="hata">Hata</button><button data-f="oneri">Öneri</button><button data-f="diger">Diğer</button></div><div id="fbl"></div></section>
+
+<section id="an" class="hid"><div class="card"><h3>Oyun içi duyuru</h3><p class="sm">Her oyuncu oyunu açtığında bir kez görür.</p>
+ <input id="nT" placeholder="Başlık" maxlength="60"><div style="height:8px"></div><textarea id="nM" placeholder="Duyuru metni" maxlength="600"></textarea><div style="height:8px"></div>
+ <div class="row"><button id="nGo">Yayınla</button><button class="r" id="nDel">Kaldır</button></div><p id="nCur" class="sm" style="margin-top:12px"></p></div></section>
+
 <section id="ay" class="hid">
- <div class="card"><h3 style="margin-top:0">2x ödül etkinliği</h3><p class="sm">Süre boyunca bütün işlerden iki kat altın ve ün gelir.</p>
-  <div class="row"><select id="x2h"><option value="1">1 saat</option><option value="3">3 saat</option><option value="24" selected>1 gün</option><option value="48">2 gün</option><option value="168">1 hafta</option></select><button id="x2Go">Başlat</button><button class="r" id="x2Stop">Bitir</button></div><p id="x2E" class="sm"></p></div>
- <div class="card"><h3 style="margin-top:0">Bakım modu</h3><p class="sm">Açıkken herkes oyunda bu mesajı görür ve oynayamaz.</p>
-  <input id="mtM" placeholder="Örn: Kısa bir bakım yapıyoruz, 15 dakika sonra görüşürüz."><div style="height:8px"></div><div class="row"><button class="y" id="mtGo">Bakımı aç</button><button class="g" id="mtStop">Bakımı kapat</button></div><p id="mtE" class="sm"></p></div>
- <div class="card"><h3 style="margin-top:0">Zorunlu güncelleme</h3><p class="sm">Eski sürümle oynayanların oyunu yeni sürüme yenilenir.</p><div class="row"><input id="mvV" type="number" placeholder="En düşük sürüm"><button id="mvGo">Kaydet</button></div><p id="mvE" class="sm"></p></div>
- <div class="card" id="cfgNow"></div>
+ <div class="card"><h3>2x ödül etkinliği</h3><p class="sm">Süre boyunca bütün işlerden iki kat altın ve ün gelir.</p>
+  <div class="row"><select id="x2h"><option value="1">1 saat</option><option value="3">3 saat</option><option value="24" selected>1 gün</option><option value="48">2 gün</option><option value="168">1 hafta</option></select><button id="x2Go">Başlat</button><button class="g" id="x2Stop">Bitir</button></div></div>
+ <div class="card"><h3>Bakım modu</h3><p class="sm">Açıkken herkes bu mesajı görür ve oynayamaz.</p>
+  <input id="mtM" placeholder="Kısa bir bakım yapıyoruz, birazdan döneceğiz."><div style="height:8px"></div><div class="row"><button class="y" id="mtGo">Bakımı aç</button><button class="g" id="mtStop">Bakımı kapat</button></div></div>
+ <div class="card"><h3>Zorunlu güncelleme</h3><p class="sm">Bu sürümden eski oyunla girenlerin oyunu yenilenir. Şu anki oyun sürümü: <b id="curV">-</b></p><div class="row"><input id="mvV" type="number" inputmode="numeric" placeholder="En düşük sürüm"><button id="mvGo">Kaydet</button><button class="g" id="mvDel">Kapat</button></div></div>
 </section>
-<section id="an" class="hid"><div class="card"><h3 style="margin-top:0">Oyun içi duyuru</h3><p class="sm">Herkes oyunu açtığında bir kez görür.</p>
- <input id="nT" placeholder="Başlık"><div style="height:8px"></div><textarea id="nM" placeholder="Duyuru metni"></textarea><div style="height:8px"></div>
- <button id="nGo">Yayınla</button> <button class="r" id="nDel">Duyuruyu kaldır</button> <span id="nE" class="sm"></span><div id="nCur" class="sm" style="margin-top:10px"></div></div></section>
 </main>
+<div id="dr" class="dr hid"><div class="pn" id="pn"></div></div>
+<div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -53,55 +84,110 @@ const ADMIN='huseyincinarmacar59@gmail.com';
 firebase.initializeApp({apiKey:"AIzaSyBf0fOYNzHkexTr_azaCKNDRYegeE0znHY",authDomain:"gezgin-moda.firebaseapp.com",databaseURL:"https://gezgin-moda-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gezgin-moda",storageBucket:"gezgin-moda.firebasestorage.app",messagingSenderId:"942303982789",appId:"1:942303982789:web:222bf9dcd568517799ecac"});
 const A=firebase.auth(),DB=firebase.database();A.languageCode='tr';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(+n||0).toLocaleString('tr-TR');
 const ago=t=>{if(!t)return '-';const m=Math.round((Date.now()-t)/60000);return m<1?'şimdi':m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'};
-const CN={ist:'İstanbul',mlk:'Malkara',izm:'İzmir',bur:'Bursa',edi:'Edirne',can:'Çanakkale',ank:'Ankara',esk:'Eskişehir',bol:'Bolu',ant:'Antalya',bod:'Bodrum',den:'Pamukkale',kap:'Kapadokya',kon:'Konya',sam:'Samsun',trb:'Trabzon'};
-$('#go').onclick=async()=>{$('#le').textContent='';try{await A.signInWithEmailAndPassword($('#m').value.trim(),$('#p').value)}catch(e){$('#le').textContent=e.code==='auth/invalid-credential'?'E-posta ya da şifre yanlış.':e.message}};
+const CN={ist:'İstanbul',mlk:'Malkara',izm:'İzmir',bur:'Bursa',edi:'Edirne',can:'Çanakkale',ank:'Ankara',esk:'Eskişehir',bol:'Bolu',ant:'Antalya',bod:'Bodrum',den:'Pamukkale',kap:'Kapadokya',kon:'Konya',sam:'Samsun',trb:'Trabzon',riz:'Rize',ada:'Adana',hat:'Hatay',gaz:'Gaziantep',urf:'Şanlıurfa',mar:'Mardin',erz:'Erzurum',kar:'Kars',van:'Van'};
+let tT;function toast(m,err){const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+const run=(p,ok)=>p.then(()=>toast(ok)).catch(e=>toast('Olmadı: '+(String(e.code||'').includes('PERMISSION')?'yetki yok':e.message),1));
+
+/* giriş */
+const login=async()=>{$('#le').textContent='';try{await A.signInWithEmailAndPassword($('#m').value.trim(),$('#p').value)}catch(e){$('#le').textContent=e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'E-posta ya da şifre yanlış.':e.code==='auth/too-many-requests'?'Çok deneme yapıldı, biraz bekle.':e.message}};
+$('#go').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#out').onclick=()=>A.signOut().then(()=>location.reload());
-$('#sendV').onclick=()=>A.currentUser.sendEmailVerification().then(()=>$('#ve').textContent='Gönderildi, e-postanı kontrol et.').catch(e=>$('#ve').textContent=e.message);
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['pl','fb','an','ay'].forEach(id=>$('#'+id).classList.toggle('hid',id!==b.dataset.t))});
-let P={};
-A.onAuthStateChanged(async u=>{if(!u||u.isAnonymous)return;$('#login').classList.add('hid');$('#out').classList.remove('hid');
+$('#sendV').onclick=()=>run(A.currentUser.sendEmailVerification(),'Gönderildi, e-postanı kontrol et.');
+$('#didV').onclick=async()=>{await A.currentUser.reload();if(A.currentUser.emailVerified){await A.currentUser.getIdToken(true);location.reload()}else toast('Henüz doğrulanmamış görünüyor.',1)};
+let started=false;
+A.onAuthStateChanged(async u=>{if(!u||u.isAnonymous){if(u)A.signOut();return}
+ $('#login').classList.add('hid');$('#out').classList.remove('hid');$('#who').textContent=u.email||'';
  if((u.email||'').toLowerCase()!==ADMIN){$('#noadm').classList.remove('hid');return}
  await u.reload();if(!A.currentUser.emailVerified){$('#verify').classList.remove('hid');return}
- await u.getIdToken(true);$('#tabs').classList.remove('hid');$('#pl').classList.remove('hid');start()});
+ await u.getIdToken(true);$('#verify').classList.add('hid');$('#tabs').classList.remove('hid');show('ds');if(!started){started=true;start()}});
+
+/* sekmeler */
+function show(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['ds','pl','fb','an','ay'].forEach(id=>$('#'+id).classList.toggle('hid',id!==t));scrollTo(0,0)}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
+
+let P={},FB=[],CFG={},flt='all',fbF='all',cur=null;
 function start(){
- DB.ref('players').on('value',s=>{P=s.val()||{};drawP()});
- DB.ref('feedback').orderByChild('t').limitToLast(300).on('value',s=>{const a=[];s.forEach(c=>{a.push([c.key,c.val()])});a.reverse();
-  $('#fbl').innerHTML=a.length?a.map(([k,f])=>`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="tag">${esc({oneri:'Öneri',hata:'Hata',diger:'Diğer'}[f.type]||f.type)}</span><b>${esc(f.name)}</b> <span class="sm">${esc(f.code)} · Sv ${esc(f.lvl)} · v${esc(f.ver)} · ${ago(f.t)}${f.mail?' · '+esc(f.mail):''}</span></div><div style="flex:0"><button class="g" data-u="${esc(f.uid)}">Oyuncu</button> <button class="r" data-del="${k}">Sil</button></div></div><p class="fb">${esc(f.text)}</p><div class="sm">${esc(f.ua)}</div></div>`).join(''):'<p class="sm">Henüz geri bildirim yok.</p>'});
- DB.ref('ann').on('value',s=>{const a=s.val();$('#nCur').innerHTML=a?`Yayındaki: <b>${esc(a.title)}</b> — ${esc(a.msg)}`:'Yayında duyuru yok.'})}
-$('#fbl').onclick=e=>{const d=e.target.dataset.del,u=e.target.dataset.u;if(d&&confirm('Silinsin mi?'))DB.ref('feedback/'+d).remove();if(u){document.querySelector('#tabs [data-t=pl]').click();pick(u)}};
-$('#q').oninput=drawP;
-function drawP(){const q=$('#q').value.toLowerCase(),L=Object.entries(P).filter(([u,p])=>!q||[p.name,p.code,CN[p.city]||p.city].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
- $('#cnt').textContent=L.length+' oyuncu';$('#tb').innerHTML=L.slice(0,500).map(([u,p])=>`<tr class="p" data-u="${esc(u)}"><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${esc(p.lvl)}</td><td>${esc(CN[p.city]||p.city)}</td><td>${ago(p.t)}</td></tr>`).join('')}
-$('#tb').onclick=e=>{const r=e.target.closest('[data-u]');if(r)pick(r.dataset.u)};
-async function pick(u){const p=P[u]||{},el=$('#sel');el.style.display='block';
- el.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0;flex:3">${esc(p.name||'?')} <span class="sm">${esc(p.code||'')} · Sv ${esc(p.lvl||'?')} · ün ${esc(p.fame||0)} · ${esc(CN[p.city]||p.city||'')}</span></h3><button class="g" style="flex:0" onclick="this.closest('.card').style.display='none'">Kapat</button></div>
- <p class="sm">Kimlik: ${esc(u)}</p><div class="row"><input id="sC" type="number" placeholder="Altın (+/-)"><input id="sG" type="number" placeholder="Elmas (+/-)"><input id="sF" type="number" placeholder="Ün (+/-)"><input id="sT" type="number" placeholder="Kupa (+/-)"></div><div style="height:8px"></div>
- <input id="sM" placeholder="Oyuncuya mesaj (isteğe bağlı)"><div style="height:8px"></div>
- <div class="row"><button id="sGo">Ekle / gönder</button><button class="r" id="sBan">Hesabı durdur</button><button class="g" id="sUnban">Durdurmayı kaldır</button></div>
- <h4>Değeri doğrudan ayarla</h4><div class="row"><input id="xC" type="number" placeholder="Altın ="><input id="xG" type="number" placeholder="Elmas ="><input id="xF" type="number" placeholder="Ün ="><input id="xT" type="number" placeholder="Kupa ="></div><div style="height:8px"></div><button id="xGo">Ayarla</button>
- <h4>Diğer</h4><div class="row"><input id="xN" placeholder="Yeni isim"><button class="g" id="xNGo">İsmi değiştir</button></div><div style="height:8px"></div>
- <div class="row"><button class="g" id="xI5">5 rastgele kıyafet ver</button><button class="g" id="xIA">Tüm kıyafetleri ver</button><button class="g" id="xV">Tüm şehirleri açık say</button><button class="g" id="xFin">Finali sıfırla</button></div><div style="height:8px"></div>
- <div class="row"><button class="r" id="xLb">Sıralamadan çıkar</button><button class="r" id="xRs">Oyununu sıfırla</button></div>
- <p id="sE" class="sm"></p><div id="sSave" class="sm"></div>`;
- const send=o=>DB.ref('cmd/'+u).push(Object.assign({t:Date.now()},o)).then(()=>$('#sE').textContent='Gönderildi; oyuncu oyunu açınca uygulanır.').catch(e=>$('#sE').textContent='Hata: '+e.message);
- $('#sGo').onclick=()=>{const o={};[['coins','#sC'],['gems','#sG'],['fame','#sF'],['tro','#sT']].forEach(([k,s])=>{const v=Math.round(+$(s).value||0);if(v)o[k]=v});const m=$('#sM').value.trim();if(m)o.msg=m.slice(0,400);if(!Object.keys(o).length){$('#sE').textContent='Bir şey yaz.';return}send(o)};
- $('#xGo').onclick=()=>{const o={};[['coins','#xC'],['gems','#xG'],['fame','#xF'],['trophy','#xT']].forEach(([k,s])=>{if($(s).value!=='')o[k]=Math.round(+$(s).value)});if(!Object.keys(o).length){$('#sE').textContent='Bir değer yaz.';return}send({set:o})};
- $('#xNGo').onclick=()=>{const n=$('#xN').value.trim();if(n)send({name:n.slice(0,16),msg:'İsmin oyun ekibi tarafından değiştirildi.'})};
- $('#xI5').onclick=()=>send({items:5});$('#xIA').onclick=()=>{if(confirm('Bütün kıyafetler verilsin mi?'))send({items:'all'})};$('#xV').onclick=()=>send({visitAll:1});$('#xFin').onclick=()=>send({finReset:1});
- $('#xLb').onclick=()=>{if(confirm('Sıralamadan çıkarılsın mı? (Oyunu açınca geri gelir; kalıcı için hesabı durdur)'))DB.ref('players/'+u).remove().then(()=>$('#sE').textContent='Çıkarıldı.').catch(e=>$('#sE').textContent='Hata: '+e.message)};
- $('#xRs').onclick=()=>{if(confirm('Bu oyuncunun cihazındaki oyun tamamen sıfırlansın mı? Geri alınamaz.'))send({reset:1})};
- $('#sBan').onclick=()=>{if(confirm('Bu oyuncunun hesabı durdurulsun mu?'))send({ban:1})};$('#sUnban').onclick=()=>send({ban:2,msg:'Hesabın yeniden açıldı. İyi oyunlar!'});
- try{const s=await DB.ref('saves/'+u).get();if(s.exists()){const v=JSON.parse(s.val().s||'{}');$('#sSave').innerHTML=`Bulut kaydı: ${Math.round(v.coins||0)} altın · ${v.gems||0} elmas · ${v.trophy||0} kupa · ${(v.visited||[]).length} şehir · ${v.fin?'Finali bitirdi':'Final yok'} · kayıtlı hesap`}else $('#sSave').textContent='Misafir oyuncu (bulut kaydı yok).'}catch(e){}}
+ DB.ref('players').on('value',s=>{P=s.val()||{};drawP();drawStats();if(cur&&P[cur])openP(cur,true)},e=>toast('Oyuncular okunamadı: '+e.message,1));
+ DB.ref('feedback').orderByChild('t').limitToLast(300).on('value',s=>{FB=[];s.forEach(c=>{FB.push(Object.assign({k:c.key},c.val()))});FB.reverse();drawFb();drawStats()});
+ DB.ref('cfg').on('value',s=>{CFG=s.val()||{};drawCfg()});
+ DB.ref('ann').on('value',s=>{const a=s.val();$('#nCur').innerHTML=a?`<b>Yayında:</b> ${esc(a.title)} — ${esc(a.msg)}`:'Yayında duyuru yok.'});
+ fetch('index.html?x='+Date.now()).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='(\d+)'/);if(m){$('#curV').textContent=m[1];$('#mvV').placeholder='Örn: '+m[1]}}).catch(()=>{})}
+
+/* genel */
+function drawStats(){const L=Object.values(P),d=Date.now()-864e5;
+ const st=[[L.length,'Toplam oyuncu'],[L.filter(p=>p.t>d).length,'Son 24 saat'],[L.filter(p=>p.t>Date.now()-6e5).length,'Şu an oyunda'],[L.filter(p=>p.acct).length,'Hesap açmış'],[L.filter(p=>p.fin).length,'Finali bitiren'],[FB.length,'Geri bildirim']];
+ $('#stats').innerHTML=st.map(([v,n])=>`<div class="stat"><b>${fmt(v)}</b><span>${n}</span></div>`).join('');
+ $('#fbN').textContent=FB.length?'('+FB.length+')':'';
+ $('#dsFb').innerHTML=FB.length?FB.slice(0,3).map(fbHtml).join(''):'<p class="sm">Henüz yok.</p>'}
+function drawCfg(){const on=CFG.x2&&CFG.x2>Date.now();
+ $('#dsCfg').innerHTML=`2x ödül: <b>${on?'açık ('+new Date(CFG.x2).toLocaleString('tr-TR')+' bitiyor)':'kapalı'}</b><br>Bakım: <b>${CFG.maint?'AÇIK — '+esc(CFG.maint):'kapalı'}</b><br>Zorunlu sürüm: <b>${CFG.minV||'yok'}</b>`}
+
+/* oyuncular */
+$('#q').oninput=drawP;$('#srt').onchange=drawP;
+$('#flt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));drawP()};
+function drawP(){const q=$('#q').value.trim().toLowerCase(),sk=$('#srt').value,d=Date.now()-864e5;
+ let L=Object.entries(P).filter(([u,p])=>(!q||[p.name,p.code].join(' ').toLowerCase().includes(q))&&(flt==='all'||(flt==='on'&&p.t>d)||(flt==='acct'&&p.acct)||(flt==='ban'&&p.ban)||(flt==='fin'&&p.fin)));
+ L.sort((a,b)=>(+b[1][sk]||0)-(+a[1][sk]||0));$('#cnt').textContent=L.length+' oyuncu';
+ $('#list').innerHTML=L.length?L.slice(0,300).map(([u,p])=>`<div class="pl" data-u="${esc(u)}"><div class="av">${esc((p.name||'?')[0].toUpperCase())}</div>
+  <div class="tx"><b>${esc(p.name||'?')}${p.ban?'<span class="bd ban">Durduruldu</span>':''}${p.t>Date.now()-6e5?'<span class="bd on">Oyunda</span>':''}${p.fin?'<span class="bd fin">İkon</span>':''}</b><span class="sm">Sv ${esc(p.lvl||1)} · ${esc(CN[p.city]||p.city||'')} · ${esc(p.code||'')}</span></div>
+  <div class="rt">${ago(p.t)}<br>${p.coins!=null?fmt(p.coins)+' altın':''}</div></div>`).join(''):'<div class="empty">Oyuncu yok</div>'}
+$('#list').onclick=e=>{const r=e.target.closest('[data-u]');if(r)openP(r.dataset.u)};
+$('#dr').onclick=e=>{if(e.target.id==='dr')closeP()};
+function closeP(){cur=null;$('#dr').classList.add('hid');document.body.style.overflow=''}
+function openP(u,refresh){
+ if(refresh&&$('#pn').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+ cur=u;const p=P[u]||{};const sc=$('#pn').scrollTop;
+ $('#pn').innerHTML=`<div class="row" style="align-items:center"><h2 style="flex:3">${esc(p.name||'?')}</h2><button class="g" style="flex:0 0 auto" id="cls">Kapat</button></div>
+ <div class="sm" style="margin-top:6px">${p.ban?'<span class="bd ban" style="margin:0 6px 0 0">Durduruldu</span>':''}<span class="bd ac" style="margin:0 6px 0 0">${p.acct?'Hesaplı':'Misafir'}</span>Kod ${esc(p.code||'-')} · ${p.mode==='e'?'Erkek modu':'Kız modu'} · sürüm ${esc(p.v||'?')} · ${ago(p.t)}</div>
+ <div class="sec"><div class="kv"><div><b>${esc(p.lvl||1)}</b><span>Seviye</span></div><div><b>${p.coins!=null?fmt(p.coins):'?'}</b><span>Altın</span></div><div><b>${p.gems!=null?fmt(p.gems):'?'}</b><span>Elmas</span></div><div><b>${fmt(p.fame)}</b><span>Ün</span></div><div><b>${p.trophy!=null?fmt(p.trophy):'?'}</b><span>Kupa</span></div><div><b>${p.cities??'?'}</b><span>Şehir</span></div></div>
+ ${p.coins==null?'<p class="sm">Soru işaretli bilgiler oyuncu yeni sürümle oyunu açınca görünür.</p>':''}</div>
+ <div class="sm" id="pend" style="margin-top:10px"></div>
+ <div class="sec"><h4>Hediye / ceza (ekler ya da çıkarır)</h4><div class="row"><input id="sC" type="number" inputmode="numeric" placeholder="Altın ±"><input id="sG" type="number" inputmode="numeric" placeholder="Elmas ±"></div><div style="height:8px"></div><div class="row"><input id="sF" type="number" inputmode="numeric" placeholder="Ün ±"><input id="sT" type="number" inputmode="numeric" placeholder="Kupa ±"></div><div style="height:8px"></div><input id="sM" placeholder="Mesaj (isteğe bağlı)"><div style="height:8px"></div><button id="sGo" style="width:100%">Gönder</button></div>
+ <div class="sec"><h4>Değeri doğrudan ayarla</h4><div class="row"><input id="xC" type="number" inputmode="numeric" placeholder="Altın ="><input id="xG" type="number" inputmode="numeric" placeholder="Elmas ="></div><div style="height:8px"></div><div class="row"><input id="xF" type="number" inputmode="numeric" placeholder="Ün ="><input id="xT" type="number" inputmode="numeric" placeholder="Kupa ="></div><div style="height:8px"></div><button id="xGo" style="width:100%">Ayarla</button></div>
+ <div class="sec"><h4>Eşya ve ilerleme</h4><div class="row"><button class="g" id="xI5">5 kıyafet ver</button><button class="g" id="xIA">Tüm kıyafetler</button></div><div style="height:8px"></div><div class="row"><button class="g" id="xV">Tüm şehirleri aç</button><button class="g" id="xFin">Finali sıfırla</button></div></div>
+ <div class="sec"><h4>İsim</h4><div class="row"><input id="xN" placeholder="Yeni isim" maxlength="16" value="${esc(p.name||'')}"><button class="g" id="xNGo" style="flex:0 0 auto">Değiştir</button></div></div>
+ <div class="sec"><h4>Yaptırım</h4><div class="row">${p.ban?'<button class="ok" id="sUnban">Durdurmayı kaldır</button>':'<button class="r" id="sBan">Hesabı durdur</button>'}<button class="r" id="xLb">Sıralamadan sil</button></div><div style="height:8px"></div><button class="r" id="xRs" style="width:100%">Oyununu tamamen sıfırla</button></div>
+ <p class="sm" style="margin-top:16px">Gönderdiklerin oyuncu oyundaysa hemen, değilse oyunu bir sonraki açışında uygulanır.</p>`;
+ $('#dr').classList.remove('hid');document.body.style.overflow='hidden';$('#pn').scrollTop=refresh?sc:0;
+ $('#cls').onclick=closeP;
+ const send=(o,ok)=>run(DB.ref('cmd/'+u).push(Object.assign({t:Date.now()},o)),ok||'Gönderildi.').then(pend);
+ $('#sGo').onclick=()=>{const o={};[['coins','#sC'],['gems','#sG'],['fame','#sF'],['tro','#sT']].forEach(([k,s])=>{const v=Math.round(+$(s).value||0);if(v)o[k]=v});const m=$('#sM').value.trim();if(m)o.msg=m.slice(0,400);if(!Object.keys(o).length)return toast('Bir şey yaz.',1);['#sC','#sG','#sF','#sT','#sM'].forEach(s=>$(s).value='');send(o)};
+ $('#xGo').onclick=()=>{const o={};[['coins','#xC'],['gems','#xG'],['fame','#xF'],['trophy','#xT']].forEach(([k,s])=>{if($(s).value!=='')o[k]=Math.max(0,Math.round(+$(s).value));$(s).value=''});if(!Object.keys(o).length)return toast('Bir değer yaz.',1);send({set:o},'Ayarlandı.')};
+ $('#xI5').onclick=()=>send({items:5},'5 kıyafet gönderildi.');$('#xIA').onclick=()=>{if(confirm('Bütün kıyafetler verilsin mi?'))send({items:'all'},'Tüm kıyafetler gönderildi.')};
+ $('#xV').onclick=()=>send({visitAll:1},'Şehirler açıldı.');$('#xFin').onclick=()=>send({finReset:1},'Final sıfırlandı.');
+ $('#xNGo').onclick=()=>{const n=$('#xN').value.trim();if(!n)return;send({name:n.slice(0,16),msg:'İsmin oyun ekibi tarafından değiştirildi.'},'İsim değiştirildi.');DB.ref('players/'+u+'/name').set(n.slice(0,16)).catch(()=>{})};
+ if($('#sBan'))$('#sBan').onclick=()=>{if(confirm((p.name||'Bu oyuncu')+' durdurulsun mu?')){send({ban:1},'Hesap durduruldu.');DB.ref('players/'+u+'/ban').set(1).catch(()=>{})}};
+ if($('#sUnban'))$('#sUnban').onclick=()=>{send({ban:2,msg:'Hesabın yeniden açıldı. İyi oyunlar!'},'Durdurma kaldırıldı.');DB.ref('players/'+u+'/ban').set(0).catch(()=>{})};
+ $('#xLb').onclick=()=>{if(confirm('Sıralamadan silinsin mi? Oyunu açınca geri gelir; kalıcı için hesabı durdur.')){closeP();run(DB.ref('players/'+u).remove(),'Silindi.')}};
+ $('#xRs').onclick=()=>{if(confirm((p.name||'Bu oyuncu')+' için oyun tamamen sıfırlansın mı? Geri alınamaz.'))send({reset:1},'Sıfırlama gönderildi.')};
+ pend();
+ async function pend(){try{const s=await DB.ref('cmd/'+u).get();const n=s.exists()?Object.keys(s.val()).length:0;if(cur!==u)return;
+  $('#pend').innerHTML=n?`Bekleyen ${n} işlem var (oyuncu oyunu açınca uygulanacak) <button class="g" id="pendX" style="padding:5px 10px;font-size:12px;margin-left:6px">İptal et</button>`:'';
+  if(n)$('#pendX').onclick=()=>run(DB.ref('cmd/'+u).remove(),'Bekleyenler iptal edildi.').then(pend)}catch(e){}}}
+
 $('#aGo').onclick=async()=>{const o={};[['coins','#aC'],['gems','#aG'],['fame','#aF']].forEach(([k,s])=>{const v=Math.round(+$(s).value||0);if(v)o[k]=v});const m=$('#aM').value.trim();if(m)o.msg=m.slice(0,400);
- if(!Object.keys(o).length){$('#aE').textContent='Bir şey yaz.';return}const U=Object.keys(P);if(!confirm(U.length+' oyuncuya gönderilsin mi?'))return;o.t=Date.now();
- const up={};U.forEach(u=>{up['cmd/'+u+'/'+DB.ref().push().key]=o});try{await DB.ref().update(up);$('#aE').textContent=U.length+' oyuncuya gönderildi.'}catch(e){$('#aE').textContent='Hata: '+e.message}};
-$('#nGo').onclick=()=>{const t=$('#nT').value.trim(),m=$('#nM').value.trim();if(!m){$('#nE').textContent='Metin yaz.';return}DB.ref('ann').set({id:Date.now(),title:t||'Duyuru',msg:m}).then(()=>$('#nE').textContent='Yayınlandı.').catch(e=>$('#nE').textContent=e.message)};
-DB.ref('cfg').on('value',s=>{const c=s.val()||{};$('#cfgNow').innerHTML=`<b>Şu an</b><br>2x ödül: ${c.x2&&c.x2>Date.now()?'açık, bitiş '+new Date(c.x2).toLocaleString('tr-TR'):'kapalı'}<br>Bakım: ${c.maint?esc(c.maint):'kapalı'}<br>En düşük sürüm: ${c.minV||'-'}`});
-$('#x2Go').onclick=()=>DB.ref('cfg/x2').set(Date.now()+ +$('#x2h').value*3600e3).then(()=>$('#x2E').textContent='Başladı.').catch(e=>$('#x2E').textContent=e.message);
-$('#x2Stop').onclick=()=>DB.ref('cfg/x2').remove().then(()=>$('#x2E').textContent='Bitti.');
-$('#mtGo').onclick=()=>{const m=$('#mtM').value.trim()||'Kısa bir bakım yapıyoruz, birazdan döneceğiz.';if(confirm('Bakım açılsın mı? Kimse oynayamaz.'))DB.ref('cfg/maint').set(m).then(()=>$('#mtE').textContent='Bakım açık.').catch(e=>$('#mtE').textContent=e.message)};
-$('#mtStop').onclick=()=>DB.ref('cfg/maint').remove().then(()=>$('#mtE').textContent='Bakım kapandı.');
-$('#mvGo').onclick=()=>{const v=Math.round(+$('#mvV').value||0);(v?DB.ref('cfg/minV').set(v):DB.ref('cfg/minV').remove()).then(()=>$('#mvE').textContent='Kaydedildi.').catch(e=>$('#mvE').textContent=e.message)};
-$('#nDel').onclick=()=>DB.ref('ann').remove().then(()=>$('#nE').textContent='Kaldırıldı.');
+ if(!Object.keys(o).length)return toast('Bir şey yaz.',1);const U=Object.keys(P).filter(u=>!P[u].ban);if(!confirm(U.length+' oyuncuya gönderilsin mi?'))return;o.t=Date.now();
+ const up={};U.forEach(u=>{up['cmd/'+u+'/'+DB.ref().push().key]=o});await run(DB.ref().update(up),U.length+' oyuncuya gönderildi.');['#aC','#aG','#aF','#aM'].forEach(s=>$(s).value='')};
+
+/* geri bildirim */
+const TY={oneri:'Öneri',hata:'Hata',diger:'Diğer'};
+function fbHtml(f){return `<div class="card"><div class="row" style="align-items:center"><div style="flex:3 1 160px"><span class="tag ${esc(f.type)}">${esc(TY[f.type]||f.type)}</span> <b>${esc(f.name)}</b><div class="sm">Sv ${esc(f.lvl)} · v${esc(f.ver)} · ${ago(f.t)}${f.mail?' · '+esc(f.mail):''}</div></div>
+ <div style="flex:0 0 auto;display:flex;gap:6px"><button class="g" data-pu="${esc(f.uid)}" style="padding:7px 10px">Oyuncu</button><button class="r" data-del="${esc(f.k)}" style="padding:7px 10px">Sil</button></div></div><p class="fb">${esc(f.text)}</p></div>`}
+function drawFb(){const L=FB.filter(f=>fbF==='all'||f.type===fbF);$('#fbl').innerHTML=L.length?L.map(fbHtml).join(''):'<div class="empty">Geri bildirim yok</div>'}
+$('#fbf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fbF=b.dataset.f;document.querySelectorAll('#fbf button').forEach(x=>x.classList.toggle('on',x===b));drawFb()};
+document.addEventListener('click',e=>{const d=e.target.dataset.del,u=e.target.dataset.pu;if(d&&confirm('Silinsin mi?'))run(DB.ref('feedback/'+d).remove(),'Silindi.');if(u){if(P[u])openP(u);else toast('Bu oyuncu sıralamada yok.',1)}});
+
+/* duyuru */
+$('#nGo').onclick=()=>{const t=$('#nT').value.trim(),m=$('#nM').value.trim();if(!m)return toast('Metin yaz.',1);run(DB.ref('ann').set({id:Date.now(),title:t||'Duyuru',msg:m}),'Yayınlandı.')};
+$('#nDel').onclick=()=>run(DB.ref('ann').remove(),'Kaldırıldı.');
+
+/* ayarlar */
+$('#x2Go').onclick=()=>run(DB.ref('cfg/x2').set(Date.now()+ +$('#x2h').value*3600e3),'2x ödül başladı.');
+$('#x2Stop').onclick=()=>run(DB.ref('cfg/x2').remove(),'2x ödül bitti.');
+$('#mtGo').onclick=()=>{const m=$('#mtM').value.trim()||'Kısa bir bakım yapıyoruz, birazdan döneceğiz.';if(confirm('Bakım açılsın mı? Kimse oynayamaz.'))run(DB.ref('cfg/maint').set(m),'Bakım açıldı.')};
+$('#mtStop').onclick=()=>run(DB.ref('cfg/maint').remove(),'Bakım kapandı.');
+$('#mvGo').onclick=()=>{const v=Math.round(+$('#mvV').value||0);if(!v)return toast('Sürüm yaz.',1);run(DB.ref('cfg/minV').set(v),'Kaydedildi.')};
+$('#mvDel').onclick=()=>run(DB.ref('cfg/minV').remove(),'Kapatıldı.');
 </script></body></html>

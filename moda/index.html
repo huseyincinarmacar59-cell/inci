@@ -1274,7 +1274,7 @@ let admOn=false;function listenAdmin(){if(admOn||!DB||!UID)return;admOn=true;
   if(c.visitAll)CITIES.forEach(x=>{if(!S.visited.includes(x.id))S.visited.push(x.id)});
   if(c.name)S.name=String(c.name).slice(0,16);if(c.finReset){S.fin=0;S.finNote=0}
   if(c.reset){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
-  if(c.ban)S.ban=c.ban===1?Date.now():0;fixSave();save();renderAll();publish(true);
+  if(c.ban){S.ban=c.ban===1?Date.now():0;if(!S.ban)closeModal()}fixSave();save();renderAll();publish(true);
   const bits=[c.coins?`${c.coins>0?'+':''}${fmt(k(c.coins))} altın`:'',c.gems?`${c.gems>0?'+':''}${k(c.gems)} elmas`:'',c.fame?`${c.fame>0?'+':''}${k(c.fame)} ün`:'',c.tro?`${c.tro>0?'+':''}${k(c.tro)} kupa`:'',gotIt?`${gotIt} yeni kıyafet`:'',c.set?'hesabın güncellendi':''].filter(Boolean).join(' · ');
   if(c.msg||bits)modal(`<div class="big-ic">${I('gift')}</div><h2>Oyun ekibinden</h2>${c.msg?`<p>${esc(String(c.msg).slice(0,400))}</p>`:''}${bits?`<p><b>${bits}</b></p>`:''}<button class="btn" data-close style="width:100%">Tamam</button>`);
   if(S.ban)banScreen()});
@@ -1296,7 +1296,7 @@ function openFeedback(){sheet(`<div class="in"><button class="xbtn" data-close>$
    localStorage.setItem('gm-fb',Date.now());closeSheet();SND.win();toast('Gönderildi, teşekkürler!')}catch(e){$('#fbErr').textContent='Gönderilemedi, sonra tekrar dene.';$('#fbSend').disabled=false}}}
 let pubT=0,bkT=0;
 function publish(force){if(!DB||!UID||!S.name)return;const now=Date.now();if(!force&&now-pubT<15000)return;pubT=now;
- DB.ref('players/'+UID).set({name:S.name,code:S.code||'',char:S.char,lvl:lvlOf(S.fame),fame:S.fame,city:S.city,shops:S.shops.map(s=>s?{t:s.type,l:s.lvl}:0),t:now}).catch(()=>{})}
+ DB.ref('players/'+UID).set({name:S.name,code:S.code||'',char:S.char,lvl:lvlOf(S.fame),fame:S.fame,city:S.city,shops:S.shops.map(s=>s?{t:s.type,l:s.lvl}:0),coins:Math.round(S.coins||0),gems:S.gems||0,trophy:S.trophy||0,cities:(S.visited||[]).length,ban:S.ban?1:0,fin:S.fin?1:0,mode:S.mode==='e'?'e':'k',acct:(AUTHU&&!AUTHU.isAnonymous)?1:0,v:APPV,t:now}).catch(()=>{})}
 function cloudSync(){if(!DB||!S.name)return;publish();pushUserSave().catch(()=>{});const now=Date.now();if(now-bkT<20000)return;bkT=now;DB.ref('backups/'+S.recKey).set({s:JSON.stringify(S),t:now}).catch(()=>{})}
 async function pullGifts(){if(!DB||!UID)return;try{const sn=await DB.ref('gifts/'+UID).get();if(!sn.exists())return;let sum=0,names=[];
  sn.forEach(ch=>{const g=ch.val();sum+=Math.min(200,+g.a||0);names.push(g.n||'Bir arkadaşın');DB.ref('gifts/'+UID+'/'+ch.key).remove()});
@@ -1397,7 +1397,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='34';
+const APPV='36';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
