@@ -274,10 +274,10 @@ button:disabled{cursor:not-allowed}
 .skdf{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-bottom:3px}.skdf.d0{background:rgba(74,222,128,.25);color:#bbf7d0}.skdf.d1{background:rgba(255,209,102,.25);color:#ffe6a3}.skdf.d2{background:rgba(255,95,168,.3);color:#ffd0e6}
 #worldTop.dense .lkname{display:none}
 @media (orientation:landscape) and (max-height:520px){
- #main.on{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
- #main>.hud{grid-column:2;grid-row:1}
- #main>.view{grid-column:2;grid-row:2}
- #main>.nav{grid-column:1;grid-row:1/3;flex-direction:column;justify-content:space-evenly;padding:6px 4px;width:74px}
+ #main.on{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:8px}
+ #main>.hud{grid-column:1;grid-row:1}
+ #main>.view{grid-column:1;grid-row:2}
+ #main>.nav{grid-column:2;grid-row:1/3;flex-direction:column;justify-content:space-evenly;padding:6px 4px;width:74px}
  .nav button{padding:5px 2px;font-size:10px;gap:2px}.nav button .ic{width:22px;height:22px}.nav .kbd{display:none}
  .me{padding:3px 12px 3px 3px;gap:8px}.me .av{width:32px;height:32px}.me b{font-size:13px}.me small{font-size:10.5px}
  .pill{padding:6px 10px;font-size:13px;gap:5px}.pill .ic{width:16px;height:16px}#oldBtn{font-size:12px}
@@ -670,6 +670,11 @@ function face(s){const m={...s.mk,skin:s.skin,g:s.g},f=fc(s),ex=f.extra||[],h0=h
  return o}
 
 /* =====================  bebek  ===================== */
+/* erkek saçı kafanın dışına taşmasın: kafa şekline (biraz büyütülmüş) + tepedeki hacme kırp */
+var HCLN=0;function hairClip(s,svg){const sh=fc(s).shape,id='hcl'+(++HCLN);
+ const hd={oval:'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>',yuvarlak:'<ellipse cx="150" cy="109" rx="51.5" ry="50.5"/>',uzun:'<ellipse cx="150" cy="112" rx="43.5" ry="55.5"/>',
+  kalp:'<path d="M102.5 102 Q102.5 56.5 150 56.5 Q197.5 56.5 197.5 102 L197.5 120 L102.5 120 Z"/>',kare:'<path d="M104.5 88 Q104.5 56.5 150 56.5 Q195.5 56.5 195.5 88 L195.5 124 L104.5 124 Z"/>'}[sh]||'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>';
+ return `<defs><clipPath id="${id}">${hd}<ellipse cx="152" cy="58" rx="32" ry="42"/></clipPath></defs><g clip-path="url(#${id})">${svg}</g>`}
 function doll(s){const k=s.skin,H=HAIR[s.hair.k]||HAIR[s.g==='e'?'m_kisa':'dalgali'],hc=hb(s.hair.c),hg=s.hair.c.startsWith('g:'),M=s.g==='e';
  const hf=str=>hg?str.split(`fill="${hc}"`).join('fill="url(#hairG)"'):str;let o=hf(H.back(hc));for(const a of s.acc)if(ACC[a]&&ACC[a].back)o+=ACC[a].back();
  o+=P(LEGL,k)+P(LEGR,k)+E(136,551,12,7,k)+E(164,551,12,7,k);if(s.socks&&s.socks!=='yok'&&SOCKS[s.socks])o+=sockSvg(s);
@@ -679,7 +684,7 @@ function doll(s){const k=s.skin,H=HAIR[s.hair.k]||HAIR[s.g==='e'?'m_kisa':'dalga
  if(s.dress!=='yok'&&DRESS[s.dress]){const d=DRESS[s.dress].f(s.col.dress);o+=pat(d.m,s,'dress');sl=pat(d.s,s,'dress')}
  else{o+=pat((BOTTOMS[s.bottom]||BOTTOMS.kot).f(s.col.bottom),s,'bottom');const t=(TOPS[s.top]||TOPS[M?'m_tisort':'tisort']).f(s.col.top);o+=pat(t.m,s,'top');sl=pat(t.s,s,'top')}
  o+=embOver(s);o+=M?P(ARML_M,k)+P(ARMR_M,k)+sl:P(ARML,k)+P(ARMR,k)+sl;
- o+=headSvg(s)+face(s)+hf(H.front(hc));
+ o+=headSvg(s)+face(s)+(H.g==='e'&&s.hair.k!=='m_uzun'?hairClip(s,hf(H.front(hc))):hf(H.front(hc)));
  for(const a of s.acc)if(ACC[a])o+=ACC[a].f();
  return o}
 
@@ -1370,7 +1375,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='32';
+const APPV='33';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
