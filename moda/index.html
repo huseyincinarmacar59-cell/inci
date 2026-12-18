@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Gezgin Moda">
 <meta name="theme-color" content="#7b5cd6">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" id="favIco" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>Gezgin Moda</title>
 <script>try{if(localStorage.getItem('moda-tercih')==='eski'&&!location.search.includes('yeni'))location.replace('eski.html')}catch(e){}</script>
@@ -291,7 +291,7 @@ body[data-th=okyanus]{--bg:#1f6fa8;--g1:#4fb3e8;--g2:#4ad6c0;--pn:26,92,146;--st
 body[data-th=orman]{--bg:#2f7d5a;--g1:#6cc98f;--g2:#c7d66a;--pn:38,104,74;--st1:#7fcf9c;--st2:#45a070;--st3:#2f7d5a;--sea1:#4fa3d8;--sea2:#3f8fb0}
 body[data-th=gunbatimi]{--bg:#cf5d3a;--g1:#ffb067;--g2:#e2508a;--pn:168,70,54;--st1:#ffad7a;--st2:#e57a4f;--st3:#cf5d3a;--sea1:#5f8fe0;--sea2:#b06ad0}
 body[data-th=gece]{--bg:#191633;--g1:#3b2f7a;--g2:#6a2f63;--pn:36,30,70;--st1:#3a3270;--st2:#25204d;--st3:#191633;--sea1:#1f2f5e;--sea2:#2a2350}
-.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.th{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.08);font-size:12.5px;font-weight:800;color:#fff}.th.on{border-color:#ffd166;background:rgba(255,255,255,.2)}.th i{width:100%;height:30px;border-radius:10px;display:block}
+.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.th{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.08);font-size:12.5px;font-weight:800;color:#fff}.th.on{border-color:#ffd166;background:rgba(255,255,255,.2)}.th i{width:100%;height:30px;border-radius:10px;display:block}.th img{width:44px;height:44px;border-radius:12px;display:block}.ilogo{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #intro{align-items:center;justify-content:center;overflow-y:auto}
 .ibox{width:min(480px,100%);padding:26px 22px;border-radius:28px;margin:auto;max-height:100%;overflow-y:auto}
 .ititle{margin:0;font-size:38px;font-weight:900;text-align:center;color:#fff;text-shadow:0 3px 0 #ff5fa8,0 6px 18px rgba(120,40,160,.35)}
@@ -313,6 +313,7 @@ body[data-th=gece]{--bg:#191633;--g1:#3b2f7a;--g2:#6a2f63;--pn:36,30,70;--st1:#3
 <body>
 <section class="screen" id="intro">
  <div class="ibox glass">
+  <img class="tlogo ilogo" src="logo/tema-mor.png" alt="">
   <h1 class="ititle">Gezgin Moda</h1>
   <p class="isub">Türkiye'yi gez, ünlüleri giydir, kendi dükkânlarını aç.</p>
   <div id="introStep1">
@@ -682,8 +683,9 @@ function face(s){const m={...s.mk,skin:s.skin,g:s.g},f=fc(s),ex=f.extra||[],h0=h
 /* erkek saçı kafanın dışına taşmasın: kafa şekline (biraz büyütülmüş) + tepedeki hacme kırp */
 var HCLN=0;const THEMES={mor:{n:'Lavanta',c:'#6a4bc4',a:'#9a7bf0',b:'#e57bbf'},pembe:{n:'Şeker Pembe',c:'#c2457f',a:'#f08bbf',b:'#ffb07a'},okyanus:{n:'Okyanus',c:'#1f6fa8',a:'#4fb3e8',b:'#4ad6c0'},orman:{n:'Orman',c:'#2f7d5a',a:'#6cc98f',b:'#c7d66a'},gunbatimi:{n:'Gün Batımı',c:'#cf5d3a',a:'#ffb067',b:'#e2508a'},gece:{n:'Gece',c:'#191633',a:'#3b2f7a',b:'#6a2f63'}};
 function setTheme(t){if(!THEMES[t])t='mor';document.body.dataset.th=t;try{localStorage.setItem('gm-tema',t)}catch(e){}if(typeof S!=='undefined'&&S)S.theme=t;
- const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[t].c}
-function themeGrid(cur){return `<div class="ths">${Object.entries(THEMES).map(([k,v])=>`<button class="th${k===cur?' on':''}" data-th="${k}"><i style="background:linear-gradient(135deg,${v.a},${v.c} 55%,${v.b})"></i>${v.n}</button>`).join('')}</div>`}
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[t].c;
+ const lg='logo/tema-'+t+'.png',fi=document.getElementById('favIco');if(fi)fi.href=lg;document.querySelectorAll('.tlogo').forEach(i=>i.src=lg)}
+function themeGrid(cur){return `<div class="ths">${Object.entries(THEMES).map(([k,v])=>`<button class="th${k===cur?' on':''}" data-th="${k}"><img src="logo/tema-${k}.png" alt="">${v.n}</button>`).join('')}</div>`}
 function hairClip(s,svg){const sh=fc(s).shape,id='hcl'+(++HCLN);
  const hd={oval:'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>',yuvarlak:'<ellipse cx="150" cy="109" rx="51.5" ry="50.5"/>',uzun:'<ellipse cx="150" cy="112" rx="43.5" ry="55.5"/>',
   kalp:'<path d="M102.5 102 Q102.5 56.5 150 56.5 Q197.5 56.5 197.5 102 L197.5 120 L102.5 120 Z"/>',kare:'<path d="M104.5 88 Q104.5 56.5 150 56.5 Q195.5 56.5 195.5 88 L195.5 124 L104.5 124 Z"/>'}[sh]||'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>';

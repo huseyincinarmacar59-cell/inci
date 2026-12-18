@@ -1,5 +1,5 @@
 /* Gezgin Moda: çevrimdışı açılış ve hızlı yükleme */
-const C='gezgin-moda-v2';
+const C='gezgin-moda-v3';
 const STATIC=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png','gizlilik.html','kosullar.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
