@@ -1,0 +1,39 @@
+{
+ "id": "/inci/moda3d/",
+ "name": "Gezgin Moda 3D",
+ "short_name": "Moda 3D",
+ "description": "Türkiye'yi gez, konserlerde ve defilelerde ünlüleri giydir, kendi dükkânlarını aç.",
+ "lang": "tr",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#6a4bc4",
+ "theme_color": "#7b5cd6",
+ "categories": [
+  "games",
+  "entertainment",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "../moda/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../moda/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../moda/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
