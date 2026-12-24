@@ -274,6 +274,9 @@ button:disabled{cursor:not-allowed}
 @media (max-height:360px){.sksumh{margin:9vh 0 0;font-size:15px}.sksum{gap:18px 6px;padding-top:16px}.sksum .sktag{padding:14px 4px 5px}.sksum .skth{height:24px;margin-bottom:2px}.sksum .skbig{width:22px;height:22px}.sksum .sktag b{font-size:10.5px}.sksum .sktag .skhook{top:-20px;height:16px;width:16px;margin-left:-8px}.sksum .sktag .skhole{top:5px;width:7px;height:7px}.skok{padding:10px 20px;font-size:15px;margin-top:4px}}
 .skdf{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-bottom:3px}.skdf.d0{background:rgba(74,222,128,.25);color:#bbf7d0}.skdf.d1{background:rgba(255,209,102,.25);color:#ffe6a3}.skdf.d2{background:rgba(255,95,168,.3);color:#ffd0e6}
 #worldTop.dense .lkname{display:none}
+@media (orientation:portrait) and (max-width:620px){#event .left{flex:1.25}#event .brief{margin:0;padding:10px 12px;flex:none}#event .reqs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-6px}#event .reqs::-webkit-scrollbar{display:none}#event .reqs span{flex:none}#event .reqs span.ok{order:1}#event .cbox{padding:6px 10px}#event .cbox span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (orientation:portrait) and (max-width:620px) and (max-height:760px){#event .brief>.row{display:none}#event .brief>b{margin-top:0!important}}
+@media (orientation:landscape) and (max-height:520px){#event .left{flex-direction:row;align-items:stretch}#event .brief{width:50%;flex:none;margin:0;padding:10px 12px;overflow-y:auto;scrollbar-width:none}#event .brief::-webkit-scrollbar{display:none}#event #npc{width:auto;min-width:0;height:100%}#event .reqs span.ok{order:1}}
 @media (orientation:landscape) and (max-height:520px){
  #main.on{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:8px}
  #main>.hud{grid-column:1;grid-row:1}
@@ -1433,7 +1436,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='37';
+const APPV='38';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
