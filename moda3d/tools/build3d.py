@@ -12,6 +12,7 @@ i=s.index("<script>try{if(localStorage.getItem('moda-tercih')");j=s.index("</scr
 r('href="icon-180.png"','href="../moda/icon-180.png"');r('href="icon-192.png"','href="../moda/icon-192.png"')
 r('src="logo/','src="../moda/logo/');r("'logo/tema-'","'../moda/logo/tema-'")
 s=re.sub(r'href="(kosullar|gizlilik)\.html"',r'href="../moda/\1.html"',s)
+r("$('#helpBtn').onclick=()=>{SND.tap();startTut()};","$('#helpBtn').onclick=()=>{SND.tap();modal(`<h2>Nasıl oynanır?</h2><p style=\"text-align:left;line-height:1.55\"><b>Yürü:</b> soldaki çubuk ya da W A S D<br><b>Etrafa bak:</b> ekranı sürükle<br><b>Zıpla:</b> ok düğmesi ya da boşluk<br><b>Araba:</b> araba düğmesi ya da F<br><b>Yapılacak iş:</b> sol üstteki kartı ve yerdeki oku takip et</p><p style=\"font-size:12px;opacity:.75\">İnsan modelleri MakeHuman (CC0). Hareketler mocap.cs.cmu.edu, NSF EIA-0196217 desteğiyle. <a href=\"KAYNAKLAR.txt\" target=\"_blank\" style=\"color:inherit\">Tüm kaynaklar</a></p><button class=\"btn gold\" data-close style=\"width:100%\">Devam</button>`)};")
 r('<a class="pill glass" id="oldBtn" href="eski.html" title="Eski Moda Dünyası">Eski oyun</a>','<a class="pill glass" id="oldBtn" href="../moda/" title="2B Gezgin Moda">2D oyun</a>')
 r('content="Gezgin Moda"','content="Gezgin Moda 3D"')
 # kayıt: ayrı anahtar, ilk açılışta 2B'den kopya
@@ -38,9 +39,13 @@ r("const ICONS={","const ICONS={\n car:'<path d=\"M3 16v-3l2-5a2 2 0 012-1.500h1
 # öğretici: 3B adımlar
 r("const TSTEPS=[\n","const TSTEPS=[\n ...(window.G3&&G3.on?[{ic:'pin',t:'Artık şehrin içindesin',p:'Karakterinle İstanbul\\'da serbestçe dolaşıyorsun. Pembe etiketler iş olan yerler: yaklaş, düğmeye bas ve hazırlığa gir. Arabana binebilir, dükkânlarını meydanda açabilir, iskeleden başka şehre gidebilirsin.'},{el:'#g3map',view:'sehir',ic:'map',t:'Mini harita',p:'Buraya dokununca bütün yerlerin listesi açılır, istediğine hemen gidersin.'}]:[]),\n")
 r("g=>b?`${MAGS[","g=>a?`${MAGS[")
+r("${EV.e.shop?I('store')+' Dükkân':","${EV.e.sokak?I('users')+' Sokak müşterisi':EV.e.shop?I('store')+' Dükkân':")
+r("if(!editMode){setTimeout(()=>startTut(),500)}","if(!editMode){if(window.G3&&G3.on){S.tutDone=1;S.g3={};save()}else setTimeout(()=>startTut(),500)}")
+r("function dailyCheck(){const d=dayNum();if(S.lastDay===d)return;","function dailyCheck(){const d=dayNum();if(S.lastDay===d)return;if(window.G3&&G3.on&&!(S.g3&&S.g3.giy>1))return;")
+r("const d=dayNum();if(S.name&&S.lastDay<d&&!TUT&&S.tutDone){dailyCheck()","const d=dayNum();if(S.name&&S.lastDay<d&&!TUT&&S.tutDone&&!$('#modal').classList.contains('on')&&$('#main').classList.contains('on')){dailyCheck()")
 css=open(OUT+'src/style.css').read()
 r("</style>\n</head>",css+"</style>\n<link rel=\"preload\" as=\"script\" href=\"motor.js?v=%s\">\n</head>"%VER)
-i=s.index("<script>\n\"use strict\";");s=s[:i]+'<script src="motor.js?v=%s"></script>\n'%VER+s[i:]
+i=s.index("<script>\n\"use strict\";");s=s[:i]+'<script>window.G3V="%s"</script><script src="motor.js?v=%s"></script>\n'%(VER,VER)+s[i:]
 k=s.rindex("</script>");s=s[:k]+"\nif(window.G3&&G3.on)try{G3.init()}catch(e){console.error(e);G3.on=false;document.body.classList.remove('g3');renderHud();setView('map')}\n"+s[k:]
 open(OUT+'index.html','w').write(s)
 subprocess.check_call("NODE_PATH=/home/claude/b3/node_modules npx esbuild %ssrc/engine.js --bundle --minify --format=iife --target=es2020 --charset=utf8 --outfile=%smotor.js --log-level=error"%(OUT,OUT),shell=True,cwd='/home/claude/b3')

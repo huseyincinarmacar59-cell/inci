@@ -11,7 +11,7 @@ const cr=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return .5*((2*b)+(-a+c)*t+(2*a-5*b+4
 // yumuşak ara değer: tablo [[x, v1, v2..]...]
 export function table(tb,x){if(x<=tb[0][0])return tb[0].slice(1);const n=tb.length;if(x>=tb[n-1][0])return tb[n-1].slice(1);let i=0;while(x>tb[i+1][0])i++;const a=tb[Math.max(0,i-1)],b=tb[i],c=tb[i+1],d=tb[Math.min(n-1,i+2)],t=(x-b[0])/(c[0]-b[0]);return b.slice(1).map((_,k)=>cr(a[k+1],b[k+1],c[k+1],d[k+1],t))}
 export class Geo{
- constructor(){this.p=[];this.n=[];this.c=[];this.m=[];this.u=[];this.si=[];this.sw=[];this.i=[];this.mx=null}
+ constructor(){this.p=[];this.n=[];this.c=[];this.m=[];this.u=[];this.si=[];this.sw=[];this.i=[];this.k=[];this.cen=[];this._c=null;this.mx=null}
  // ızgara yüzey: f(u,v)->[x,y,z]
  grid(nu,nv,f,o={}){const {col='#fff',mat=[.8,0,1],w=null,wrap=false,hole=null,out=null,uv=[1,1]}=o,b0=this.p.length/3,P=[],N=new Float32Array((nu+1)*(nv+1)*3),ix=[];
   for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)P.push(f(i/nu,j/nv,i,j));
@@ -22,7 +22,7 @@ export class Geo{
   let flip=false;if(out){let d=0;for(let q=0;q<P.length;q++){const O=out(P[q],Math.floor(q/(nu+1))/nv);d+=N[q*3]*(P[q][0]-O[0])+N[q*3+1]*(P[q][1]-O[1])+N[q*3+2]*(P[q][2]-O[2])}flip=d<0}else flip=!!o.flip;
   for(let q=0;q<P.length;q++){let x=N[q*3],y=N[q*3+1],z=N[q*3+2],l=Math.hypot(x,y,z)||1;if(flip)l=-l;const u=(q%(nu+1))/nu,v=Math.floor(q/(nu+1))/nv;this._v(P[q],[x/l,y/l,z/l],typeof col==='function'?col(u,v,P[q]):col,typeof mat==='function'?mat(u,v,P[q]):mat,[u*uv[0],v*uv[1]],w)}
   for(let k=0;k<ix.length;k+=3)flip?this.i.push(b0+ix[k],b0+ix[k+2],b0+ix[k+1]):this.i.push(b0+ix[k],b0+ix[k+1],b0+ix[k+2]);return this}
- _v(p,n,col,mat,uv,w){const c=lin(col);this.p.push(p[0],p[1],p[2]);this.n.push(n[0],n[1],n[2]);this.c.push(c[0],c[1],c[2]);this.m.push(mat[0],mat[1],mat[2]);this.u.push(uv[0],uv[1]);
+ _v(p,n,col,mat,uv,w){this.k.push((w&&w.k)||'g');this.cen.push(this._c);const c=lin(col);this.p.push(p[0],p[1],p[2]);this.n.push(n[0],n[1],n[2]);this.c.push(c[0],c[1],c[2]);this.m.push(mat[0],mat[1],mat[2]);this.u.push(uv[0],uv[1]);
   if(w){let W=typeof w==='function'?w(p[0],p[1],p[2]):[[w,1]];W=W.filter(x=>x[1]>.001).sort((a,b)=>b[1]-a[1]).slice(0,4);let s=0;for(const x of W)s+=x[1];for(let k=0;k<4;k++){this.si.push(W[k]?W[k][0]:0);this.sw.push(W[k]?W[k][1]/s:0)}}}
  // yatay kesitli gövde: rings [{y,rx,rz,x,z,e}]
  loft(rings,o={}){const seg=o.seg||24,sub=o.sub||3,n=rings.length,R=[];const g=(i,k,d)=>{const r=rings[clamp(i,0,n-1)];return r[k]===undefined?d:r[k]};
@@ -36,9 +36,10 @@ export class Geo{
   const up=new T.Vector3(...(o.up||[0,0,1])),A=new T.Vector3(),B=new T.Vector3(),t=new T.Vector3();
   for(let i=0;i<=n;i++){const p=cv.getPoint(i/n);cv.getTangent(i/n,t);A.crossVectors(up,t);if(A.lengthSq()<1e-4)A.set(1,0,0);A.normalize();B.crossVectors(t,A).normalize();C.push(p);F.push([A.clone(),B.clone()])}
   return this.grid(seg,n,(u,v,i,j)=>{const a=u*6.28318530718;let q=typeof r==='function'?r(v,a):r;if(!Array.isArray(q))q=[q,q];const [X,Y]=F[j],p=C[j],s=Math.cos(a)*q[0],k=Math.sin(a)*q[1];return [p.x+X.x*s+Y.x*k,p.y+X.y*s+Y.y*k,p.z+X.z*s+Y.z*k]},{...o,wrap:true,out:(p,v)=>{const c=C[Math.round(v*n)];return [c.x,c.y,c.z]}})}
- ell(c,r,o={}){const nu=o.nu||14,nv=o.nv||10;return this.grid(nu,nv,(u,v)=>{const a=(u-.5)*6.28318530718,b=v*Math.PI;let q=[Math.sin(b)*Math.sin(a)*r[0],-Math.cos(b)*r[1],Math.sin(b)*Math.cos(a)*r[2]];if(o.rot){q=rot(q,o.rot)}return [c[0]+q[0],c[1]+q[1],c[2]+q[2]]},{...o,wrap:true,out:()=>c})}
+ ell(c,r,o={}){const nu=o.nu||14,nv=o.nv||10;this._c=c;this.grid(nu,nv,(u,v)=>{const a=(u-.5)*6.28318530718,b=v*Math.PI;let q=[Math.sin(b)*Math.sin(a)*r[0],-Math.cos(b)*r[1],Math.sin(b)*Math.cos(a)*r[2]];if(o.rot){q=rot(q,o.rot)}return [c[0]+q[0],c[1]+q[1],c[2]+q[2]]},{...o,wrap:true,out:()=>c});this._c=null;return this}
  // three geometrisini ekle
- add(g,o={}){const {col='#fff',mat=[.8,0,1],w=null,at=[0,0,0],rot:r=null,s=1,flat=false}=o;if(flat&&g.index)g=g.toNonIndexed(),g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,b0=this.p.length/3,S=Array.isArray(s)?s:[s,s,s];
+ add(g,o={}){this._c=o.at||null;this._add(g,o);this._c=null;return this}
+ _add(g,o={}){const {col='#fff',mat=[.8,0,1],w=null,at=[0,0,0],rot:r=null,s=1,flat=false}=o;if(flat&&g.index)g=g.toNonIndexed(),g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,b0=this.p.length/3,S=Array.isArray(s)?s:[s,s,s];
   for(let i=0;i<p.count;i++){let q=[p.getX(i)*S[0],p.getY(i)*S[1],p.getZ(i)*S[2]],m=[n.getX(i)/S[0],n.getY(i)/S[1],n.getZ(i)/S[2]];const l=Math.hypot(...m)||1;m=m.map(x=>x/l);if(r){q=rot(q,r);m=rot(m,r)}q=[q[0]+at[0],q[1]+at[1],q[2]+at[2]];this._v(q,m,typeof col==='function'?col(0,0,q):col,mat,uv?[uv.getX(i),uv.getY(i)]:[0,0],w)}
   if(g.index)for(let i=0;i<g.index.count;i++)this.i.push(b0+g.index.getX(i));else for(let i=0;i<p.count;i++)this.i.push(b0+i);return this}
  box(x,y,z,w,h,d,o={}){return this.add(BOX,{...o,at:[x,y,z],s:[w,h,d]})}

@@ -1,0 +1,8 @@
+Gezgin Moda 3D - kaynaklar
+
+Insan bedeni ve yuzu: MakeHuman temel modeli (CC0)
+Kiyafet, sac ve ten dokulari: MakeHuman topluluk paketleri (CC0)
+Hareketler: The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+3D motoru: three.js (MIT)
+Sehir, araclar, kalan kiyafet ve aksesuarlar, arayuz: bu oyun icin yazildi.

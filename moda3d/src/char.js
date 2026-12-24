@@ -39,10 +39,14 @@ const armP=(M)=>M?[[372,30,3,0],[366,36.5,11,0],[345,42,11.2,0],[306,48,8.6,-1],
 const JO=M=>({hips:[0,262,0],spine:[0,300,0],chest:[0,338,0],neck:[0,386,-1],head:[0,404,1],a:[M?37:31,362,0],f:[M?48:42,306,-1],h:[M?54:49.5,254,4],t:[14,258,0],s:[14.5,146,0],o:[14.5,18,-1]});
 const wTor=(x,y)=>{const o=[];const s1=ss(286,316,y),s2=ss(316,346,y),n1=ss(379,392,y),h=ss(394,406,y);const th=(1-ss(236,268,y))*.55;const hip=(1-s1);if(hip>0){o.push([0,hip*(1-th)]);const l=ss(-10,10,x);o.push([B.tL,hip*th*l],[B.tR,hip*th*(1-l)])}
  o.push([1,s1*(1-s2)],[2,s2*(1-n1)],[3,n1*(1-h)],[4,h]);const a=ss(24,34,Math.abs(x))*ss(340,362,y)*(1-ss(372,382,y))*.45;if(a>0){for(const q of o)q[1]*=1-a;o.push([x>0?B.aL:B.aR,a])}return o};
-const wArm=s=>(x,y)=>{const a=s>0?5:8,ch=ss(350,370,y)*(1-ss(28,37,Math.abs(x)))*.8,e=1-ss(296,316,y),h=1-ss(247,257,y);return [[2,ch],[a,(1-ch)*(1-e)],[a+1,(1-ch)*e*(1-h)],[a+2,h]]};
-const wLeg=s=>(x,y)=>{const a=s>0?11:14,hp=ss(244,272,y),k=1-ss(134,160,y),f=1-ss(12,28,y);return [[0,hp],[a,(1-hp)*(1-k)],[a+1,(1-hp)*k*(1-f)],[a+2,f]]};
-const wSk=(yt=285)=>(x,y,z)=>{const t=ss(yt,170,y)*.72,l=ss(-16,16,x),k=ss(150,60,y)*.62;return [[0,1-t],[B.tL,t*l*(1-k)],[B.tR,t*(1-l)*(1-k)],[B.sL,t*l*k],[B.sR,t*(1-l)*k]]};
-const wB=i=>[[i,1]],W=i=>()=>wB(i);
+wTor.k='g';
+const wArm0=s=>(x,y)=>{const a=s>0?5:8,ch=ss(350,370,y)*(1-ss(28,37,Math.abs(x)))*.8,e=1-ss(296,316,y),h=1-ss(247,257,y);return [[2,ch],[a,(1-ch)*(1-e)],[a+1,(1-ch)*e*(1-h)],[a+2,h]]};
+const wArm=s=>{const f=wArm0(s);f.k='k'+s;return f};
+const wLeg0=s=>(x,y)=>{const a=s>0?11:14,hp=ss(244,272,y),k=1-ss(134,160,y),f=1-ss(12,28,y);return [[0,hp],[a,(1-hp)*(1-k)],[a+1,(1-hp)*k*(1-f)],[a+2,f]]};
+const wLeg=s=>{const f=wLeg0(s);f.k='b'+s;return f};
+const wSk0=(yt=285)=>(x,y,z)=>{const t=ss(yt,170,y)*.72,l=ss(-16,16,x),k=ss(150,60,y)*.62;return [[0,1-t],[B.tL,t*l*(1-k)],[B.tR,t*(1-l)*(1-k)],[B.sL,t*l*k],[B.sR,t*(1-l)*k]]};
+const wSk=y=>{const f=wSk0(y);f.k='s';return f};
+const wB=i=>[[i,1]],W=i=>{const f=()=>wB(i);f.k=i===4?'h':i===7||i===6?'e1':i===10||i===9?'e-1':i===13?'f1':i===16?'f-1':'g';return f};
 /* ---- gövde ölçüleri ---- */
 const TF=[[246,24,12,-1],[256,30,18,-1.6],[262,31.6,21,-2],[276,32.5,23,-2.5],[294,28.5,20.5,-1],[312,22.8,17,0],[330,24.5,18.5,0],[346,27.8,20,0],[360,29,17.5,-.5],[370,24,14,-1],[377,14,11.5,-1.5],[383,10.2,10,-1],[392,9.4,9.4,0],[402,9.6,9.6,1]];
 const TM=[[246,24,13,-1],[256,28.6,18.4,-1.3],[262,30,20.6,-1.5],[276,30,21.5,-1.5],[294,28.8,20,0],[312,28.5,19,0],[330,31.5,21,0],[346,35.5,22.5,0],[360,36.5,20,-.5],[370,30,15.5,-1],[377,18.5,13,-1.5],[383,13.4,12.4,-1],[392,12,12,0],[402,12,12,1]];
@@ -90,7 +94,8 @@ function faceTex(s,q){const f=s.face,m=s.mk,M=s.g==='e',sk=s.skin,Z=q?256:512,ks
 const lin2=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(',')};
 const mixHex=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),t)).toString(16).padStart(2,'0')).join('');
 /* ==================  KARAKTER ÜRETİMİ  ================== */
-export function buildGeo(s,LOD=0){const G=new Geo(),M=s.g==='e',TB=M?TM:TF,AP=armP(M),LG=M?LM:LF,sk=s.skin,q=LOD?.6:1,N=n=>Math.max(6,Math.round(n*q));const D=s.dress!=='yok'?s.dress:null,top=D?null:s.top,bot=D?null:s.bottom;
+export const OLC={TF,TM,LF,LM,armP};
+export function buildGeo(s,LOD=0,PR=null){const G=new Geo(),M=s.g==='e',TB=M?TM:TF,AP=armP(M),LG=M?LM:LF,sk=s.skin,q=LOD?.6:1,N=n=>Math.max(6,Math.round(n*q));const D=s.dress!=='yok'?s.dress:null,top=D?null:s.top,bot=D?null:s.bottom;
  const seg=N(28),sh=s.face.shape;
  const prof=(y,o=0,lo=0)=>{let [rx,rz,z]=table(TB,y);if(lo&&y<264){const k=ss(264,196,y);rx=mix(M?30.4:32,29.4,k);rz=mix(21.4,17.4,k);z=-1.6}return {y,rx:rx+o,rz:rz+o,z,e:2.15}};
  const bust=(k=1)=>M?null:(p,t)=>{const c=Math.cos(t);if(c>0&&p[1]>326&&p[1]<368){const a=5.6*k*c*(Math.exp(-(((p[0]-11)/9)**2)-(((p[1]-346)/11)**2))+Math.exp(-(((p[0]+11)/9)**2)-(((p[1]-346)/11)**2)));p[2]+=a}return p};
@@ -109,6 +114,7 @@ export function buildGeo(s,LOD=0){const G=new Geo(),M=s.g==='e',TB=M?TM:TF,AP=ar
  const HL={etek:192,maxi:26,tul:215,tutu:262,sort:206,m_sort:172,prenses:30,yazlik:176,denizkizi:18,gece:22,parti:204,kaban:150,bale:262,abiye:14,gelinlik:12,simli:196,gokkusagi:30}[D||bot]||30,cov=y=>-3.4*ss(HL+6,HL+22,y)*(D==='abiye'?ss(200,240,y):1);
  const longLeg=['pantolon','kot','m_esofman','m_kargo','m_kot'].includes(bot)||['tulum','salopet','m_takim','m_esofmant','m_smokin'].includes(D);
  const fullTop=['kazak','ceket','kapusonlu','m_kapson','m_kazak','m_kolej','m_deri','gomlek','m_gomlek'].includes(top)||['kaban','m_takim','m_esofmant','m_smokin'].includes(D);
+ if(PR){const F={bust,skB,HEM,longLeg,G,N,s,M,sk,shell,arm,leg,both,skirt,belt,btn,fz,ringN,prof,LOD,seg,AP,LG,TB,PR};if(PR.giysi)clothes(F,D,top,bot);(s.acc||[]).forEach(k=>acc(F,k));if(s.shoes==='paten')both(s1=>{const X=s1*14.5,w=W(s1>0?13:16);G.box(X,15,9,8,2.4,36,{col:'#ffffff',mat:PL,w});for(const z of [-4,6,14,24])G.add(new T.CylinderGeometry(5.4,5.4,5,14),{at:[X,5.6,z],rot:[0,0,PI/2],col:'#ff8fc8',mat:PL,w})});return G}
  shell(246,402,y=>-1.6*(1-ss(288,300,y)),{col:sk,mat:SK});G.ell([0,250,-1],[12,11,15],{col:sk,mat:SK,w:wTor});
  both(s1=>{arm(s1,248,0,{col:sk,mat:SK,cap0:true,cap1:true});
   // el
@@ -127,14 +133,14 @@ export function buildGeo(s,LOD=0){const G=new Geo(),M=s.g==='e',TB=M?TM:TF,AP=ar
 /* ---- çorap ---- */
 function socks({s,leg,both}){const k=s.socks;if(!k||k==='yok')return;const c=s.col.socks||'#ffffff',Y={kisa:48,dizalti:128,dizustu:186,cizgili:118,kalpli:118,tayt:262}[k];if(!Y)return;both(s1=>leg(s1,Y,8,1,{col:k==='cizgili'?(u,v)=>(Math.floor(v*11)%2?shade(c,c==='#ffffff'?.62:1.5):c):k==='kalpli'?(u,v)=>(((Math.floor(u*8)+Math.floor(v*10))%3)?c:'#ff5fa2'):c,mat:k==='tayt'?SATIN:KNIT}))}
 /* ---- kıyafetler ---- */
-function clothes(F,D,top,bot){const {G,N,s,M,shell,arm,leg,both,skirt,belt,btn,fz,ringN,prof,LOD,AP,skB,HEM}=F,hh=y=>skB?Math.max(y,300):y,und=y=>1-ss(HEM-15,HEM-5,y),C=s.col;
+function clothes(F,D,top,bot){const {G,N,s,M,both,skirt,belt,btn,fz,ringN,prof,LOD,AP,skB,HEM,PR}=F,NO=()=>{},shell=PR?NO:F.shell,arm=PR?NO:F.arm,leg=PR?NO:F.leg,hh=y=>skB?Math.max(y,300):y,und=y=>1-ss(HEM-15,HEM-5,y),C=s.col;
  const Wc=c=>c.toLowerCase()==='#ffffff',dk=(c,k=.72)=>shade(c,Wc(c)?.86:k),acc2=c=>Wc(c)?'#ff9ccf':'#ffffff';
  const V=(d,w)=>(u,v,y0,y1)=>0;
- const neck=(y,r,col,mat=CL,o={})=>ringN(y,o.off===undefined?2:o.off,r,col,mat,{dy:o.v?t=>-o.v*Math.pow(Math.max(0,Math.cos(t)),3):null});
+ const neck=PR?NO:(y,r,col,mat=CL,o={})=>ringN(y,o.off===undefined?2:o.off,r,col,mat,{dy:o.v?t=>-o.v*Math.pow(Math.max(0,Math.cos(t)),3):null});
  // boyun açıklığı: ön tarafta V ya da yuvarlak kesim
  const cut=(yN,v=0)=>(p,t)=>{const c=Math.max(0,Math.cos(t));const lim=yN-v*Math.pow(c,2.2);if(p[1]>lim){p[1]=lim}return p};
  const body=(y0,yN,off,col,mat,o={})=>shell(hh(y0),yN,off,{col,mat,wr:o.wr===undefined?.55:o.wr,mod:o.v?cut(yN,o.v):o.mod});
- const slv=(y1,off,col,mat,o={})=>both(s1=>{arm(s1,y1,off,{col,mat,cap0:true,mod:LOD||o.nw?null:(p,t)=>{const w=.6*Math.sin(p[1]*.33+t*2)*ss(372,340,p[1]);p[0]+=Math.sin(t)*w;p[2]+=Math.cos(t)*w;return p}});if(o.cuff)arm(s1,y1-(o.cl||5),y=>(typeof off==='function'?off(y1):off)*.55+.6,{col:o.cuff,mat:o.cm||mat,y0:y1+2});if(o.hemr)arm(s1,y1-1,(typeof off==='function'?off(y1):off)+.5,{col:o.hemr,mat,y0:y1+2.6})});
+ const slv=PR?NO:(y1,off,col,mat,o={})=>both(s1=>{arm(s1,y1,off,{col,mat,cap0:true,mod:LOD||o.nw?null:(p,t)=>{const w=.6*Math.sin(p[1]*.33+t*2)*ss(372,340,p[1]);p[0]+=Math.sin(t)*w;p[2]+=Math.cos(t)*w;return p}});if(o.cuff)arm(s1,y1-(o.cl||5),y=>(typeof off==='function'?off(y1):off)*.55+.6,{col:o.cuff,mat:o.cm||mat,y0:y1+2});if(o.hemr)arm(s1,y1-1,(typeof off==='function'?off(y1):off)+.5,{col:o.hemr,mat,y0:y1+2.6})});
  const collar=(col,h=7,spread=1,mat=CL)=>{for(const s1 of [-1,1])G.grid(8,3,(u,v)=>{const t=s1*(.12+u*2.9),b=prof(382,2+v*3.6*spread);return [Math.sin(t)*b.rx*(1+.05*v),384+ (1-Math.cos(v*1.6))*0+ (h*.55)*Math.sin(v*2.2)-v*h*.75-(u<.2?(1-u*5)*v*5:0),b.z+Math.cos(t)*b.rz]},{col,mat,w:wTor,out:()=>[0,380,0]})};
  const lapel=(col,mat,y=322,o=4.6)=>{for(const s1 of [-1,1]){const p=[[s1*5,384],[s1*15,372],[s1*18,356],[s1*10,338],[s1*1.5,y]],q=[[s1*4,384],[s1*6,368],[s1*5,352],[s1*3,338],[s1*1,y]];G.grid(4,14,(u,v)=>{const i=Math.min(3.999,v*4),k=Math.floor(i),f=i-k,A=[mix(p[k][0],p[k+1][0],f),mix(p[k][1],p[k+1][1],f)],Bq=[mix(q[k][0],q[k+1][0],f),mix(q[k][1],q[k+1][1],f)];const x=mix(Bq[0],A[0],u),y=mix(Bq[1],A[1],u);return [x,y,fz(x,Math.min(y,376),o+u*.6)+(y>376?-(y-376)*.7:0)]},{col,mat,w:wTor,out:()=>[0,350,-20]})}};
  const open=(y0,yN,off,col,mat,g=.2)=>{const bs=F.bust(1);G.grid(N(34),Math.round((yN-y0)/6),(u,v)=>{const y=mix(hh(y0),yN,v),a0=PI*g*(.28+1.05*v),t=a0+u*(2*PI-2*a0),b=prof(y,off);let q=[Math.sin(t)*b.rx,y,b.z+Math.cos(t)*b.rz];if(bs)q=bs(q,t);const w=.5*Math.sin(t*5+y*.16);q[0]+=Math.sin(t)*w;q[2]+=Math.cos(t)*w;return q},{col,mat,w:wTor,out:p=>[0,p[1],0]})};
@@ -144,7 +150,7 @@ function clothes(F,D,top,bot){const {G,N,s,M,shell,arm,leg,both,skirt,belt,btn,f
  const bow=(p,k,col,w,mat=SATIN)=>{for(const s1 of [-1,1]){G.ell([p[0]+s1*k*.75,p[1]+k*.05,p[2]],[k*.8,k*.5,k*.32],{nu:10,nv:8,col,mat,w,rot:[0,0,s1*.25]});G.tube([[p[0],p[1],p[2]],[p[0]+s1*k*.5,p[1]-k*.7,p[2]+k*.1],[p[0]+s1*k*.62,p[1]-k*1.5,p[2]]],t=>[k*.2*(1+t*.6),k*.07],{seg:6,n:6,col,mat,w})}G.ell(p,[k*.24,k*.26,k*.3],{nu:8,nv:6,col:shade2(col,.86),mat,w})};
  const shade2=(c,k)=>typeof c==='string'?shade(c,k):c;
  // ---- alt parçalar
- const pants=(col,mat,o={})=>{const {y1=16,off=2.2,fl=0,cuff=null,wb=null,wr=.7}=o;shell(246,o.rise||296,y=>.3+(off-.3)*und(y),{col,mat,bk:0});G.ell([0,250,-1],[11,10+off*.6,15+off],{col,mat,w:wTor});both(s1=>{leg(s1,287,y1,y=>(.3+(off-.3)*und(y))*(1+.2*ss(262,200,y))+fl*ss(170,20,y)+2.4*ss(60,34,y),{col,mat,wr});if(cuff)leg(s1,y1+4,y1-3,off+fl+3.4,{col:cuff,mat:o.cm||mat})});if(wb&&HEM>300)belt((o.rise||296)-3,6,wb,o.wm||mat,off+.6)};
+ const pants=PR?NO:(col,mat,o={})=>{const {y1=16,off=2.2,fl=0,cuff=null,wb=null,wr=.7}=o;shell(246,o.rise||296,y=>.3+(off-.3)*und(y),{col,mat,bk:0});G.ell([0,250,-1],[11,10+off*.6,15+off],{col,mat,w:wTor});both(s1=>{leg(s1,287,y1,y=>(.3+(off-.3)*und(y))*(1+.2*ss(262,200,y))+fl*ss(170,20,y)+2.4*ss(60,34,y),{col,mat,wr});if(cuff)leg(s1,y1+4,y1-3,off+fl+3.4,{col:cuff,mat:o.cm||mat})});if(wb&&HEM>300)belt((o.rise||296)-3,6,wb,o.wm||mat,off+.6)};
  const shortT=D||['crop','askili','bluz'].includes(top),seams=(col)=>{if(LOD)return;both(s1=>{G.tube(range(258,22,12).map(y=>{const [rx]=table([...F.LG].reverse(),y);return [s1*(14.2+rx+2.7),y,-.5]}),.45,{seg:5,n:24,col,mat:CL,w:wLeg(s1)});if(shortT)G.tube([[s1*12,292,fz(12,292,2.6)],[s1*18,284,fz(18,284,2.6)],[s1*26,280,fz(26,280,2.6)]],.45,{seg:5,n:10,col,mat:CL,w:wTor})});if(!shortT)return;G.tube([[0,292,fz(0,292,2.6)],[0,274,fz(0,274,2.6)]],.45,{seg:5,n:6,col,mat:CL,w:wTor});btn(0,293,fz(0,293,3),1.6,GC,GOLD)};
  const bc=C.bottom;
  switch(bot){
@@ -180,7 +186,7 @@ function clothes(F,D,top,bot){const {G,N,s,M,shell,arm,leg,both,skirt,belt,btn,f
   case 'm_deri':body(280,381,2,'#ffffff',CL,{v:5});open(270,380,5,tc,LEA,.2);slv(256,5.4,tc,LEA,{cuff:dk(tc,.8),cl:4});lapel(dk(tc,.86),LEA,330,5.8);G.tube(range(274,330,6).map(y=>[4.5,y,fz(4.5,y,5.6)]),.7,{seg:5,n:16,col:SC,mat:GOLD,w:wTor});G.tube([[10,344,fz(10,344,5.8)],[20,334,fz(20,334,5.8)]],.7,{seg:5,n:5,col:SC,mat:GOLD,w:wTor});if(!skB)belt(272,5,dk(tc,.8),LEA,5.6);break}
  // ---- elbiseler
  const dc=C.dress,bod=(y0,yN,o={})=>body(y0,yN,o.off||2.3,o.col||dc,o.mat||SATIN,{wr:.25,v:o.v||0,mod:o.mod});
- const strap=(col,x=15,r=1.7)=>{for(const s1 of [-1,1])G.tube([[s1*x,356,fz(x,356,2.6)],[s1*(x+2),371,11],[s1*(x+2.4),378.6,-1],[s1*(x+2),370,-14],[s1*x,356,-17.5]],[r,.7],{seg:6,n:18,col,mat:SATIN,w:wTor})};
+ const strap=(col,x=15,r=1.7)=>{if(PR)return;for(const s1 of [-1,1])G.tube([[s1*x,356,fz(x,356,2.6)],[s1*(x+2),371,11],[s1*(x+2.4),378.6,-1],[s1*(x+2),370,-14],[s1*x,356,-17.5]],[r,.7],{seg:6,n:18,col,mat:SATIN,w:wTor})};
  const sweet=(p,t)=>{const c=Math.cos(t);if(p[1]>348)p[1]=Math.min(p[1],352+9*Math.pow(Math.abs(c),1.2)*(c>0?1:.7)-(c>0?7*Math.exp(-((p[0]/6)**2)):0));return p};
  const L2=shade(dc,Wc(dc)?.95:1.35),D2=dk(dc,.78);
  switch(D){
