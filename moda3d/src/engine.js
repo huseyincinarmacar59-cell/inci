@@ -6,7 +6,7 @@ import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {Geo,mix,clamp,ss,rng,shade} from './geo.js';
+import {Geo,mix,clamp,ss,rng,shade,lin} from './geo.js';
 import {insanLod,Char,basla,insanHazir,insanYukle,kafaOlc,H as INS} from './insan.js';
 import {oyun,ritim} from './oyun.js';
 import {City,U,makeSky,setTime,carGeo,ferryGeo,boatGeo,tramGeo,gullGeo,shopMesh,CARC,RX,RZ,BX,BZ,rb} from './world.js';
