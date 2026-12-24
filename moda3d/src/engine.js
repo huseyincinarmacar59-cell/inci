@@ -7,7 +7,7 @@ import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Geo,mix,clamp,ss,rng,shade} from './geo.js';
-import {Char,basla,insanHazir,insanYukle,kafaOlc,H as INS} from './insan.js';
+import {insanLod,Char,basla,insanHazir,insanYukle,kafaOlc,H as INS} from './insan.js';
 import {oyun,ritim} from './oyun.js';
 import {City,U,makeSky,setTime,carGeo,ferryGeo,boatGeo,tramGeo,gullGeo,shopMesh,CARC,RX,RZ,BX,BZ,rb} from './world.js';
 const PI=Math.PI,$=s=>document.querySelector(s),qp=new URLSearchParams(location.search);
@@ -162,12 +162,13 @@ function sea(dt){try{if(!AC||!city.coast)return;if(!ambient.a){const n=AC.sample
 let slow=0,fr=0,acc=0;
 function loop(t){requestAnimationFrame(loop);const now=t/1000;let dt=Math.min(.05,now-last||.016);const raw=now-last;last=now;if(document.hidden)return;frame(dt);if(raw<.3){acc+=raw;if(++fr===80){const a=acc/80;fr=acc=0;if(a>.027&&!qp.has('q')){if(++slow>=2){slow=0;lower()}}else slow=0}}}
 function lower(){if((G3.scale||1)>.62){G3.scale=(G3.scale||1)*.84;size()}else if(!G3.nob){G3.nob=1;bloom.enabled=false}else if(!G3.az){G3.az=1;OY.azalt()}else if(ppl.length>5){for(const p of ppl.splice(5)){W.remove(p.c.g);p.c.dispose()}}else if(Q>1){Q=1;L.sun.shadow.mapSize.set(1024,1024);L.sz=1024;if(L.sun.shadow.map){L.sun.shadow.map.dispose();L.sun.shadow.map=null}size()}}
+let golgeTur=false;
 function frame(dt){const scr=document.querySelector('.screen.on'),id=scr?scr.id:'';mode=showing?mode:id==='create'||id==='event'||id==='intro'?'studio':'world';U.time.value+=dt;thumbTick();
  if(showing){if(showTick(dt))return}
  else if(mode==='studio'){if(id==='intro')stage(CH,'dolap');studio.foc=id==='intro'?'full':focus(id);const el=id==='create'?$('#avatar'):id==='event'?$('#npc'):null;studioTick(dt,el&&el.getBoundingClientRect())}
  else{h=(h+dt/42)%24;if(!G3.fixH)setTime(h,L);else setTime(h=G3.fixH,L);const idle=view!=='sehir';control(dt);lifeTick(dt);OY.tick(dt);if(drive){me.g.position.set(car.p.x+Math.cos(car.a)*.36*1+Math.sin(car.a)*-.2,car.p.y-.02+.06,car.p.z-Math.sin(car.a)*.36+Math.cos(car.a)*-.2);me.g.rotation.y=car.a;me.pose(dt,0,{mode:'otur'});for(const i of [5,8]){me.b[i].rotation.set(-1.0,0,i===5?-.05:.05)}for(const i of [6,9])me.b[i].rotation.set(-.55,0,0);me.root.position.y=.98}else{me.g.position.copy(pos);me.g.rotation.y=yaw;me.pose(dt,me.v||0,{zu:clamp(zip.t/.62)})}if(!OY.fotoTick(dt,cam))camTick(dt);else{me.g.visible=true;me.g.position.copy(pos)}sky.position.copy(cam.position);rp.scene=W;if(me.sig===undefined||me.src!==S.char||(ui_.f%30===0&&me.sig!==JSON.stringify(S.char))){me.src=S.char;const sg=JSON.stringify(S.char);if(sg!==me.sig){me.sig=sg;me.set(S.char)}}uiTick()}
  sea(dt);if(rp.scene===W){lightTick();if(Math.abs(h-envH)>.45){envH=h;const n=pm.fromScene(envS,0,1,2000);W.environment=n.texture;if(envT)envT.dispose();envT=n}}
- bloom.strength=rp.scene===W?mix(.2,.6,U.night.value):.14;if(!G3.nr){comp.render(dt);if(OY&&rp.scene===W)OY.fotoSon(cv)}}
+ bloom.strength=rp.scene===W?mix(.2,.6,U.night.value):.14;if(!G3.nr){if(rp.scene===W)insanLod(W,cam,me,!!G3.tamlod);golgeTur=!golgeTur;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=golgeTur||rp.scene!==W||Q>=4;comp.render(dt);if(OY&&rp.scene===W)OY.fotoSon(cv)}}
 G3.frame=frame;G3.dbg=()=>({OY,me,R,W,city,pos,car,studio,cam,ppl,traf,set(o){if(o.h!==undefined)h=G3.fixH=o.h;if(o.x!==undefined){pos.set(o.x,.16,o.z);yaw=o.yaw||0}if(o.cy!==undefined)cy=o.cy;if(o.cp!==undefined)cp=o.cp;if(o.cd)cd=cdNow=o.cd;manual=99},showing:()=>showing,drive:()=>drive,lower,tq,W,L,comp,bloom,rp,sky});
 function focus(id){const c=id==='create'?cat:ecat;return {ten:'face',goz:'face',yuz:'face',mk:'face',sac:'head',top:'body',shoes:'feet',bottom:'legs',acc:'full',dress:'full'}[c]||'full'}
 /* ==================  OYUNA BAĞLA  ================== */

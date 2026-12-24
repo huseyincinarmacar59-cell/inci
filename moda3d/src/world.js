@@ -79,7 +79,7 @@ export function makeWater(shoreX,w=760,l=1500){const g=new T.PlaneGeometry(w,l,1
 /* ---------- örnekli çizim ---------- */
 const m4=new T.Matrix4(),qt=new T.Quaternion(),v3=new T.Vector3(),sc=new T.Vector3(),eu=new T.Euler();
 export class Inst{constructor(){this.L=[]}add(x,y,z,ry=0,s=1,col=null){this.L.push([x,y,z,ry,s,col])}
- mesh(geo,mat,sh=true){if(!this.L.length)return new T.Group();const M=new T.InstancedMesh(geo,mat,this.L.length);this.L.forEach(([x,y,z,r,s,c],i)=>{const S=Array.isArray(s)?s:[s,s,s];m4.compose(v3.set(x,y,z),qt.setFromEuler(eu.set(0,r,0)),sc.set(...S));M.setMatrixAt(i,m4);if(c)M.setColorAt(i,cA.set(c))});M.castShadow=sh;M.receiveShadow=true;M.computeBoundingSphere();return M}}
+ mesh(geo,mat,sh=true){if(!this.L.length)return new T.Group();const tr=(geo.index?geo.index.count:geo.attributes.position.count)/3*this.L.length;if(tr>9000&&!this.alt){const K=new Map(),A=this.L,grp=new T.Group();for(const q of A){const k=Math.floor((q[0]+400)/52)+'_'+Math.floor((q[2]+800)/52);let I=K.get(k);if(!I){I=new Inst();I.alt=1;K.set(k,I)}I.L.push(q)}for(const I of K.values())grp.add(I.mesh(geo,mat,sh));return grp}const M=new T.InstancedMesh(geo,mat,this.L.length);this.L.forEach(([x,y,z,r,s,c],i)=>{const S=Array.isArray(s)?s:[s,s,s];m4.compose(v3.set(x,y,z),qt.setFromEuler(eu.set(0,r,0)),sc.set(...S));M.setMatrixAt(i,m4);if(c)M.setColorAt(i,cA.set(c))});M.castShadow=sh;M.receiveShadow=true;M.computeBoundingSphere();return M}}
 /* ---------- modeller ---------- */
 export const CARC=['#ffffff','#2f3b57','#d9374a','#9aa4b2','#2c2c34','#3f7fbf','#4c9a78','#e9dcc3'];
 export function carGeo(col,o={}){const G=new Geo(),gl='#1c2836';// uzunluk z, ön +z
