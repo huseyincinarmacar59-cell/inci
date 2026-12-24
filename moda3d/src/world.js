@@ -52,7 +52,7 @@ export function makeSky(){const m=new T.ShaderMaterial({side:T.BackSide,depthWri
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
- }`});const k=new T.Mesh(new T.SphereGeometry(900,32,20),m);k.frustumCulled=false;k.renderOrder=-10;return k}
+ }`});const k=new T.Mesh(new T.SphereGeometry(900,32,20),m);k.frustumCulled=false;k.renderOrder=9;return k}
 const DAY=[[0,'#0a1236','#26305e','#2b3568','#8fa8ff',.05],[5,'#121a48','#45406f','#4a4678','#9fb0ff',.08],[6.4,'#4a6fc0','#f7b38a','#f4c3a8','#ffb27a',1.3],[8,'#4a93e6','#d3e4f4','#ffffff','#fff0d8',2.5],[13,'#3f8ce4','#cfe4f6','#ffffff','#fff6e8',3.1],[16.5,'#4a8fe0','#f2e2cb','#fff4e6','#ffe2b4',2.9],[18.2,'#4f74c4','#ffb27c','#ffd0ae','#ffab66',2.3],[19.3,'#3a4796','#f28a7c','#c98aa8','#ff8458',.9],[20.4,'#141c50','#4d4580','#3d3c70','#93a6ff',.1],[24,'#0a1236','#26305e','#2b3568','#8fa8ff',.05]];
 const cA=new T.Color(),cB=new T.Color();
 export function setTime(h,L){let i=0;while(i<DAY.length-2&&h>=DAY[i+1][0])i++;const a=DAY[i],b=DAY[i+1],t=clamp((h-a[0])/(b[0]-a[0])),mx=(k,o)=>o.copy(cA.set(a[k])).lerp(cB.set(b[k]),t);mx(1,U.top.value);mx(2,U.hor.value);mx(3,U.cloud.value);mx(4,U.sunC.value);const I=mix(a[5],b[5],t),an=(h-6)/13.6*PI;U.sun.value.set(-Math.cos(an)*-.72,Math.sin(an)*.86,.5).normalize();const n=h<12?1-ss(5.4,6.9,h):ss(18.7,20.1,h);U.night.value=n;U.stars.value=n;U.fogC.value.copy(U.hor.value).lerp(cA.set('#8fb6e0'),.18*(1-n));
@@ -114,7 +114,9 @@ export const RX=[24,-42,-102],RW=[12,10,10],RZ=[-110,-40,35,105],BX=[[-150,-107]
 export class City{
  constructor(scene,cfg){this.S=scene;this.cfg=cfg;this.root=new T.Group();scene.add(this.root);this.col=[];this.mat=worldMat();this.mat2=worldMat({side:T.DoubleSide});this.anim=[];this.lamps=[];this.map=[];this.V={};this.R=rng(cfg.seed||7);this.coast=cfg.coast!==false;this.build()}
  wall(x0,z0,x1,z1,h=9){this.col.push([Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1),h])}
- mesh(G,m,sh=true){const M=new T.Mesh(G.build?G.build():G,m||this.mat);M.castShadow=sh;M.receiveShadow=true;this.root.add(M);return M}
+ mesh(G,m,sh=true){const g=G.build?G.build():G,ix=g.index&&g.index.array;if(ix&&ix.length>5400){const p=g.attributes.position.array,K=new Map();for(let i=0;i<ix.length;i+=3){const a=ix[i]*3,b=ix[i+1]*3,c=ix[i+2]*3,k=Math.floor((p[a]+p[b]+p[c])/3/48+50)*1000+Math.floor((p[a+2]+p[b+2]+p[c+2])/3/48+50);let L=K.get(k);if(!L)K.set(k,L=[]);L.push(ix[i],ix[i+1],ix[i+2])}
+  if(K.size>1){const grp=new T.Group();for(const L of K.values()){const q=new T.BufferGeometry();for(const n in g.attributes)q.setAttribute(n,g.attributes[n]);q.setIndex(new T.BufferAttribute(new ix.constructor(L),1));const B=new T.Box3();for(const v of L)B.expandByPoint(v3.set(p[v*3],p[v*3+1],p[v*3+2]));q.boundingBox=B;q.boundingSphere=B.getBoundingSphere(new T.Sphere());const M=new T.Mesh(q,m||this.mat);M.castShadow=sh;M.receiveShadow=true;grp.add(M)}this.root.add(grp);return grp}}
+  const M=new T.Mesh(g,m||this.mat);M.castShadow=sh;M.receiveShadow=true;this.root.add(M);return M}
  build(){const c=this.cfg,G=new Geo(),R=this.R,X1=42;const pal=c.pal,I=this.I={win:new Inst(),win2:new Inst(),tr0:new Inst(),tr1:new Inst(),tr2:new Inst(),lamp:new Inst(),bench:new Inst(),pot:new Inst(),far:new Inst()};
   // zemin
   G.box(-59,-.5,0,202,1,360,{col:'#5e5d5b',mat:ASF});

@@ -383,7 +383,7 @@ body.g3showing .screen{visibility:hidden}
 #g3rit b.v{animation:g3pop .7s ease-out}#g3rit b.m{color:#ffe27a}#g3rit b.k{color:#ff9db0}
 @media (prefers-reduced-motion:reduce){.g3pop,#g3rit b.v{animation-duration:.01s}}
 </style>
-<link rel="preload" as="script" href="motor.js?v=3">
+<link rel="preload" as="script" href="motor.js?v=4">
 </head>
 <body>
 <section class="screen" id="intro">
@@ -476,7 +476,7 @@ body.g3showing .screen{visibility:hidden}
 <div id="tut"><div class="hole"></div><div class="tcard glass"></div></div>
 <div id="toast"></div>
 
-<script>window.G3V="3"</script><script src="motor.js?v=3"></script>
+<script>window.G3V="4"</script><script src="motor.js?v=4"></script>
 <script>
 "use strict";
 /* =====================  yardımcılar  ===================== */
@@ -1497,7 +1497,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='3';
+const APPV='4';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
