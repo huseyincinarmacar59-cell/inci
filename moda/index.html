@@ -310,7 +310,7 @@ body[data-th=gece]{--bg:#191633;--g1:#3b2f7a;--g2:#6a2f63;--pn:36,30,70;--st1:#3
 #npc{transition:transform .4s cubic-bezier(.2,1,.3,1)}
 #yantab{position:absolute;left:8px;bottom:8px;z-index:5;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;min-height:46px;border-radius:999px;background:linear-gradient(135deg,#ffd166,#ff8a5c);color:#2a1300;font-weight:900;font-size:13px;box-shadow:0 5px 14px rgba(40,10,80,.4);transition:opacity .15s,transform .15s}#yantab .eav{width:40px;height:40px}
 #yantab.yok{background:rgba(40,20,80,.72);color:#e9ddff}#yantab:active{transform:scale(.95)}#event.ececik #yantab{opacity:0;pointer-events:none;transform:translateX(-30px)}
-#laf{position:absolute;left:12px;bottom:calc(min(58%,300px) + 6px);z-index:4;max-width:min(47%,210px);padding:8px 11px;border-radius:15px 15px 15px 4px;background:#fff;color:#33204a;font-size:13.5px;font-weight:800;line-height:1.25;box-shadow:0 6px 16px rgba(40,10,80,.35);pointer-events:none;opacity:0;transform:translateY(8px) scale(.85);transform-origin:12% 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.5,.5,1)}#laf.on{opacity:1;transform:none;transition-delay:.14s}
+#laf{position:absolute;left:12px;bottom:calc(min(58%,300px) + 6px);z-index:4;max-width:min(47%,210px);padding:8px 11px;border-radius:15px 15px 15px 4px;background:rgba(var(--pn),.95);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:13.5px;font-weight:800;line-height:1.25;box-shadow:0 6px 16px rgba(40,10,80,.35);pointer-events:none;opacity:0;transform:translateY(8px) scale(.85);transform-origin:12% 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.5,.5,1)}#laf.on{opacity:1;transform:none;transition-delay:.14s}
 @media (orientation:portrait){#event.ececik #npc{transform:translateX(16%)}}
 @media (orientation:landscape) and (max-height:520px){#yan{height:62%}#laf{left:min(45%,172px);bottom:14px;max-width:min(38%,140px);font-size:12.5px;border-radius:15px 15px 15px 4px}#event.yanli .brief{padding-bottom:60px}}
 .pirpir{position:absolute;left:50%;top:54%;width:0;height:0;z-index:4;pointer-events:none}.pirpir i{position:absolute;width:12px;height:12px;margin:-6px;background:#ffd166;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:pir .7s ease-out forwards}@keyframes pir{from{transform:scale(.3)}to{transform:translate(var(--x),var(--y)) scale(1.5) rotate(90deg);opacity:0}}
@@ -324,39 +324,43 @@ body[data-th=gece]{--bg:#191633;--g1:#3b2f7a;--g2:#6a2f63;--pn:36,30,70;--st1:#3
 @keyframes prm{0%,100%{transform:translate(9px,11px)}45%,55%{transform:translate(0,0) scale(.93)}}
 /* ---- Ece'nin araya girişi ---- */
 .eav{width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#ffe3b0,#ffb7d5);flex:none;border:2px solid #fff}.eav svg{width:100%;height:100%;display:block}
-.etip{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:18px;background:#fff;color:#3a2350;text-align:left;font-size:14px;line-height:1.35;font-weight:600;box-shadow:0 8px 22px rgba(40,10,90,.28)}
-.etip b{display:block;font-size:12px;color:#8b3f8f}.etip>div:nth-child(2){flex:1;min-width:0}
-.etip button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:#6a4a86;background:#f1e8fa}
+.etip{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:18px;background:rgba(var(--pn),.95);border:1.5px solid rgba(255,255,255,.34);color:#fff;text-align:left;font-size:14px;line-height:1.35;font-weight:600;box-shadow:0 8px 22px rgba(40,10,90,.28)}
+.etip b{display:block;font-size:12px;color:#ffd166}.etip>div:nth-child(2){flex:1;min-width:0}
+.etip button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:rgba(255,255,255,.16)}
 .etip.ic{margin:10px 12px 0;flex:none}
 #ipu{position:fixed;left:0;bottom:calc(84px + env(safe-area-inset-bottom));width:min(440px,100vw);z-index:45;display:flex;align-items:flex-end;pointer-events:none;visibility:hidden;transition:visibility 0s .3s}
 #ipu .sah2{width:112px;height:150px;flex:none;transform:translateX(-125%) rotate(-16deg);transform-origin:0 100%;transition:transform .26s cubic-bezier(.5,0,.8,.4)}#ipu .sah2 svg{width:100%;height:100%;display:block;overflow:visible}#ipu .sah2 svg{clip-path:inset(-40px -60px 0 -60px)}
 #ipu .etip{flex:1;min-width:0;margin:0 14px 46px -12px;border-radius:18px 18px 18px 4px;opacity:0;transform:scale(.85);transform-origin:0 100%;transition:opacity .12s,transform .22s cubic-bezier(.3,1.5,.5,1)}
 #ipu.on{visibility:visible;transition:none}#ipu.on .sah2{transform:translateX(-12%) rotate(8deg);transition:transform .46s cubic-bezier(.2,1.45,.4,1)}#ipu.on .etip{opacity:1;transform:none;transition-delay:.16s;pointer-events:auto}
 @media (orientation:landscape) and (max-height:520px){#ipu{bottom:0;width:min(400px,60vw)}#ipu .etip{margin-bottom:26px}.etip.ic{margin:6px 10px 0;padding:6px 8px;font-size:13px}.etip.ic .eav{width:34px;height:34px}}
-/* ---- Ece sahnesi ---- */
-#ece{position:fixed;inset:0;z-index:75;display:none;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,var(--st1),var(--st2) 55%,var(--st3))}
-#ece.on{display:flex;animation:skin .25s ease}
-#ece .sah{position:relative;flex:1;min-height:0;overflow:hidden}
+/* ---- Ece sahnesi: oyunun üstünde, soldan sarkar; söz ortada yarı saydam kutuda ---- */
+#ece{position:fixed;inset:0;z-index:75;display:none;overflow:hidden;background:rgba(20,8,45,.38)}
+#ece.on{display:block;animation:skin .18s ease}
+#ece .sah{position:absolute;inset:0;overflow:hidden}
 #ece .oda{position:absolute;inset:0;width:100%;height:100%}
-#ece .fig{position:absolute;left:50%;bottom:0;height:94%;aspect-ratio:200/270;transform:translateX(-50%);animation:egir .55s cubic-bezier(.2,1.05,.3,1)}
-#ece .fig svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 100%;animation:enef 3.4s ease-in-out infinite}
-#ece.ev .fig{aspect-ratio:320/590;height:86%;bottom:1%}
+#ece .fig{position:absolute;left:0;bottom:-3vh;height:50vh;aspect-ratio:200/270;transform:translateX(-13%) rotate(9deg);transform-origin:0 100%;animation:sark .5s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 10px 22px rgba(20,5,50,.45))}
+@keyframes sark{from{transform:translateX(-115%) rotate(-18deg)}}
+#ece .fig svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:30% 100%;animation:salla 3.2s ease-in-out infinite}
+@keyframes salla{50%{transform:rotate(1.8deg) scale(1.01)}}
+#ece .fig.der svg{animation:der .3s ease-in-out infinite}@keyframes der{50%{transform:rotate(1.2deg) scale(1.012,.985)}}
+#ece.ev{background:none}#ece.ev .fig{left:50%;bottom:5vh;height:56vh;aspect-ratio:320/590;transform:translateX(-50%);transform-origin:50% 100%;animation:egir .45s cubic-bezier(.2,1.05,.3,1)}
 @keyframes egir{from{transform:translateX(calc(-50% - 130px));opacity:0}}
-@keyframes enef{50%{transform:scale(1.004,1.012)}}
-#ece .pan{position:relative;flex:none;padding:18px max(18px,env(safe-area-inset-right)) max(18px,calc(env(safe-area-inset-bottom) + 12px)) max(18px,env(safe-area-inset-left));background:#fff;color:#33204a;border-radius:28px 28px 0 0;box-shadow:0 -12px 34px rgba(40,10,90,.28)}
-#ece .pan>*{max-width:560px;margin-left:auto;margin-right:auto}
-#ece .ad{font-weight:900;font-size:15px;color:#a2387f;display:flex;align-items:center;gap:8px}#ece .ad .sp{flex:1}
-#ece .ad .kira{font-size:12.5px;font-weight:800;color:#5a3f7a;background:#f3ebfb;padding:5px 10px;border-radius:999px}
-#ece .soz{font-size:18px;line-height:1.42;font-weight:600;margin-top:6px;min-height:78px}
-#ece .sec{display:grid;gap:9px;margin-top:12px;min-height:114px;align-content:start}
-#ece .sec button{min-height:52px;padding:11px 16px;border-radius:17px;background:#f1e8fc;color:#4a2782;font-weight:800;font-size:16px;text-align:left;line-height:1.25;transition:transform .1s;animation:esec .32s cubic-bezier(.2,1,.3,1) backwards}
+#ece .pan{position:absolute;left:14px;right:14px;top:max(13vh,calc(env(safe-area-inset-top) + 20px));max-width:460px;margin:0 auto;padding:20px 16px 14px;border-radius:24px;background:rgba(var(--pn),.88);border:2px solid rgba(255,255,255,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(20,5,50,.42);color:#fff;animation:kutu .34s .1s cubic-bezier(.3,1.35,.5,1) backwards}
+@keyframes kutu{from{transform:scale(.86) translateY(14px);opacity:0}}
+#ece .ad{position:absolute;left:18px;right:16px;top:-15px;display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px}#ece .ad::before{content:"Ece";padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#ff5fa8,#8b5cff);box-shadow:0 4px 12px rgba(20,5,50,.35)}#ece .ad .sp{flex:1}
+#ece .ad .kira{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#fff;color:#4a2782}
+#ece .soz{font-size:18px;line-height:1.38;font-weight:700;min-height:50px;padding:0 2px}
+#ece .sec{display:grid;gap:8px;margin-top:10px;min-height:0;align-content:start}
+#ece .sec button{min-height:46px;padding:9px 15px;border-radius:15px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.26);color:#fff;font-weight:800;font-size:15.5px;text-align:left;line-height:1.25;transition:transform .1s;animation:esec .3s cubic-bezier(.2,1,.3,1) backwards}
 #ece .sec button:nth-child(2){animation-delay:.05s}#ece .sec button:nth-child(3){animation-delay:.1s}
-#ece .sec button:active{transform:scale(.975)}#ece .sec button.ana{background:linear-gradient(135deg,#ff5fa8,#8b5cff);color:#fff;text-align:center}
-#ece .sec button.son{background:none;color:#765f92;min-height:44px;padding:6px;text-align:center;font-size:15px}
-@keyframes esec{from{transform:translateY(12px);opacity:0}}
+#ece .sec button:active{transform:scale(.97)}#ece .sec button.ana{background:linear-gradient(135deg,#ff5fa8,#8b5cff);text-align:center}
+#ece .sec button.son{background:none;border:0;min-height:44px;padding:4px;text-align:center;font-size:14.5px;opacity:.85}
+@keyframes esec{from{transform:translateY(10px);opacity:0}}
 #ece .modlar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#ece .modlar button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:8px}#ece .modlar svg{height:118px;width:100%}
-@media (orientation:landscape) and (max-height:620px){#ece{flex-direction:row}#ece .sah{flex:.8}#ece .pan{flex:1.2;border-radius:28px 0 0 28px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}#ece .pan>*{width:100%;margin-left:0;margin-right:0}#ece .soz{font-size:16px;min-height:66px}#ece .sec{margin-top:8px;gap:7px;min-height:104px}#ece .sec button{min-height:44px;padding:8px 14px;font-size:15px}#ece .modlar svg{height:86px}}
+#ece .modlar button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:8px}#ece .modlar svg{height:104px;width:100%}
+@media (orientation:portrait){#ece.ev{background:var(--st3)}#ece.ev .sah{bottom:max(35vh,262px)}#ece.ev .fig{height:88%;bottom:3%}#ece.ev .pan{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}}
+@media (orientation:landscape){#ece .fig{height:78vh;bottom:-5vh}#ece .pan{left:max(34vw,calc(78vh*.62));right:max(20px,env(safe-area-inset-right));top:50%;margin:0;max-width:520px;transform:translateY(-50%);animation-name:kutu2}@keyframes kutu2{from{transform:translateY(-46%) scale(.86);opacity:0}}#ece.ev .fig{left:21vw;height:82vh;bottom:4vh}}
+@media (orientation:landscape) and (max-height:520px){#ece .fig{height:92vh}#ece .pan{left:max(36vw,calc(92vh*.66));padding:18px 14px 10px}#ece .soz{font-size:16px;min-height:44px}#ece .sec{gap:6px;margin-top:6px}#ece .sec button{min-height:44px;font-size:15px;padding:6px 14px}#ece .modlar svg{height:78px}#ece.ev .fig{height:90vh}}
 /* ---- kutlama ---- */
 #kut{position:fixed;inset:0;z-index:74;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--st1),var(--st3))}
 #kut.on{display:flex;animation:skin .25s ease}#kut>*{position:relative}
@@ -385,7 +389,7 @@ body[data-th=gece]{--bg:#191633;--g1:#3b2f7a;--g2:#6a2f63;--pn:36,30,70;--st1:#3
 @media (max-width:620px) and (orientation:portrait){#seri{top:10px;left:52%}#v-map .loc{top:10px;left:10px;height:42px;max-width:36%;overflow:hidden;white-space:nowrap;font-size:14px;padding:0 12px}#zoomBox{top:10px;right:10px}}
 @media (orientation:landscape) and (max-height:520px){#seri{top:8px;height:36px}#seri .es .eav{width:28px;height:28px}#seri .sr{font-size:15px}}
 .odl{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);margin-top:8px}.odl.al{background:rgba(255,209,102,.2)}.odl>b{width:64px;white-space:nowrap;flex:none}.odl span{flex:1}
-@media (prefers-reduced-motion:reduce){#yan,#ipu .sah2{transition:none!important}#yan.kos,#ece .fig,#ece .fig svg,#ece .sec button,.gz::before,#parmak svg,#kut .alev{animation:none}.konf{display:none}#ipu{transition:opacity .2s}}
+@media (prefers-reduced-motion:reduce){#yan,#ipu .sah2{transition:none!important}#yan.kos,#ece .fig,#ece .pan,#ece .fig svg,#ece .sec button,.gz::before,#parmak svg,#kut .alev{animation:none}.konf{display:none}#ipu{transition:opacity .2s}}
 </style>
 </head>
 <body>
@@ -804,7 +808,9 @@ function hairClip(s,svg){const sh=fc(s).shape,id='hcl'+(++HCLN);
  const hd={oval:'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>',yuvarlak:'<ellipse cx="150" cy="109" rx="51.5" ry="50.5"/>',uzun:'<ellipse cx="150" cy="112" rx="43.5" ry="55.5"/>',
   kalp:'<path d="M102.5 102 Q102.5 56.5 150 56.5 Q197.5 56.5 197.5 102 L197.5 120 L102.5 120 Z"/>',kare:'<path d="M104.5 88 Q104.5 56.5 150 56.5 Q195.5 56.5 195.5 88 L195.5 124 L104.5 124 Z"/>'}[sh]||'<ellipse cx="150" cy="108" rx="47.5" ry="51.5"/>';
  return `<defs><clipPath id="${id}">${hd}<ellipse cx="152" cy="58" rx="32" ry="42"/></clipPath></defs><g clip-path="url(#${id})">${svg}</g>`}
-function doll(s){const k=s.skin,H=HAIR[s.hair.k]||HAIR[s.g==='e'?'m_kisa':'dalgali'],hc=hb(s.hair.c),hg=s.hair.c.startsWith('g:'),M=s.g==='e';
+/* her çizimin kırpma kimlikleri ayrı olsun: gizli bir kopya gözleri silmesin */
+var dolN=0;function doll(s){const h=dollCiz(s),I2=[...h.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);if(!I2.length)return h;const n='_'+(++dolN).toString(36);let o=h;for(const i of new Set(I2))o=o.split('id="'+i+'"').join('id="'+i+n+'"').split('url(#'+i+')').join('url(#'+i+n+')');return o}
+function dollCiz(s){const k=s.skin,H=HAIR[s.hair.k]||HAIR[s.g==='e'?'m_kisa':'dalgali'],hc=hb(s.hair.c),hg=s.hair.c.startsWith('g:'),M=s.g==='e';
  const hf=str=>hg?str.split(`fill="${hc}"`).join('fill="url(#hairG)"'):str;let o=hf(H.back(hc));for(const a of s.acc)if(ACC[a]&&ACC[a].back)o+=ACC[a].back();
  o+=P(LEGL,k)+P(LEGR,k)+E(136,551,12,7,k)+E(164,551,12,7,k);if(s.socks&&s.socks!=='yok'&&SOCKS[s.socks])o+=sockSvg(s);
  o+=M?`<rect x="137" y="146" width="26" height="36" rx="7" fill="${k}" stroke="${OL}" stroke-width="3"/>`+P(TORSO_M,k):`<rect x="140" y="146" width="20" height="36" rx="6" fill="${k}" stroke="${OL}" stroke-width="3"/>`+P(TORSO,k);
@@ -1547,7 +1553,7 @@ setInterval(()=>{if($('#main').classList.contains('on')){renderNav();if(view==='
 
 
 /* ---------- otomatik güncelleme ---------- */
-const APPV='41';
+const APPV='42';
 async function checkUpd(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='(\d+)';/);
  if(!m||+m[1]<=+APPV)return;const k='gmUpd'+m[1];let n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}if(n>=1)return;/* aynı sürüm için tek deneme: döngü olmasın */
  try{sessionStorage.setItem(k,n+1)}catch(e){}try{sessionStorage.setItem('gm-atla','1')}catch(e){}saveNow();location.replace(location.pathname+'?v='+m[1])}catch(e){}}
@@ -2001,11 +2007,11 @@ const KISA=[['Bugün yağmur havası var, saçım karar veremedi. Sen nasılsın
  ['Bugün kimi giydirelim?','Bir şarkıcı','Simli bir şey seç, ışıkta güzel durur.','Bir manken','Dik yürüsün diye ben de dik duruyorum, bak.'],
  ['Aynaya bakıp kendime ne dedim, bil.','Çok güzelsin','Aynen öyle! Ayna da itiraz etmedi.','Geç kaldın','Evet. Ayna benden dakik çıktı.']];
 let EK=null;/* açık sahne: {k:konuşma, n:düğüm, bit, cik, son} */
-function eceSah(ust,ev){const e=$('#ece');e.className='on'+(ev?' ev':'');e.innerHTML=`<div class="sah">${ev?odaSvg():''}<div class="fig">${eceSvg('gul',ev?'-10 20 320 590':undefined)}</div></div><div class="pan"><div class="ad">Ece<span class="sp"></span>${ust||''}</div><div class="soz" aria-live="polite"></div><div class="sec"></div></div>`;ipKapat()}
+function eceSah(ust,ev){const e=$('#ece');e.className='on'+(ev?' ev':'');e.innerHTML=`<div class="sah">${ev?odaSvg():''}<div class="fig">${eceSvg('gul',ev?'-10 20 320 590':undefined)}</div></div><div class="pan"><div class="ad"><span class="sp"></span>${ust||''}</div><div class="soz" aria-live="polite"></div><div class="sec"></div></div>`;ipKapat()}
 const eceRuh=m=>{const f=$('#ece .fig');if(f)f.innerHTML=eceSvg(m,$('#ece').classList.contains('ev')?'-10 20 320 590':undefined)};
 let yzT=0;function eceSoz(t,m,sonra){eceRuh(m);const s=$('#ece .soz');$('#ece .sec').innerHTML='';clearInterval(yzT);t=t.replace('{ad}',S.name||'Yıldız');let i=0,bitti=0;
- const bit=()=>{if(bitti)return;bitti=1;clearInterval(yzT);s.textContent=t;$('#ece .pan').onclick=null;sonra()};if(matchMedia('(prefers-reduced-motion:reduce)').matches){bit();return}
- s.textContent='';yzT=setInterval(()=>{i+=2;s.textContent=t.slice(0,i);if(i%8===0)tone(300+(i*37%90),.03,'triangle',.02);if(i>=t.length)bit()},28);setTimeout(()=>{if(!bitti)$('#ece .pan').onclick=bit},120)}
+ const bit=()=>{if(bitti)return;bitti=1;clearInterval(yzT);s.textContent=t;$('#ece .fig').classList.remove('der');$('#ece .pan').onclick=null;sonra()};if(matchMedia('(prefers-reduced-motion:reduce)').matches){bit();return}
+ s.textContent='';s.style.minHeight='';$('#ece .fig').classList.add('der');yzT=setInterval(()=>{i+=2;s.textContent=t.slice(0,i);if(i%8===0)tone(300+(i*37%90),.03,'triangle',.02);if(i>=t.length)bit()},28);setTimeout(()=>{if(!bitti)$('#ece .pan').onclick=bit},120)}
 /* seçenekler: [yazı, iş, sınıf] */
 function eceSec(L){const s=$('#ece .sec');s.innerHTML=L.map(([t,,c],i)=>`<button class="${c||''}" data-es="${i}">${esc(t)}</button>`).join('');s.onclick=e=>{const b=e.target.closest('[data-es]');if(!b)return;e.stopPropagation();s.onclick=null;SND.tap();L[+b.dataset.es][1]()}}
 function eceKapat(){clearInterval(yzT);$('#ece').className='';$('#ece').innerHTML='';EK=null}
@@ -2081,13 +2087,13 @@ function ozelCik(){const o=EV.e.ozel;isaret(null);icTip('');if(o==='ilk'){EV=nul
  EV=null;openMain();if(o==='giy')evAc()}
 function ozelBit(){const o=EV.e.ozel,c=EV.c;if(o==='ilk'){if(ILKR.some(x=>!x.ok())){toast('Az kaldı, bir istek daha var');ilkHedef();return}
   isaret(null);icTip('');S.coins+=150;S.fame+=24;S.ec.is=1;S.ec.onb='tanis';S.done[`s${slotNum()}-ilk`]=3;S.album.unshift({d:dayNum(),c:'ist',n:'İlk işin',t:'cekim',st:3,who:'Mina',char:c});EV=null;save();SND.win();
-  kutla({svg:c,h:'Mükemmel!',p:'Mina bayıldı. İlk işin tamam.',hed:`<span class="chip gold">${I('coin')} +150</span><span class="chip">${I('star')} +24 ün</span>`,yildiz:1,bit:()=>{arka();eceTanis()}});return}
+  kutla({svg:c,h:'Mükemmel!',p:'Mina bayıldı. İlk işin tamam.',hed:`<span class="chip gold">${I('coin')} +150</span><span class="chip">${I('star')} +24 ün</span>`,yildiz:1,bit:eceTanis});return}
  S.ec.c=clone(c);EV=null;save();SND.ok();if(o==='giy'){openMain();evAc('kah')}else vedaSon()}
 function eceTanis(){S.ec.onb='tanis';konus('tani',{sonYazi:'Geçelim aynaya',bit:modSec,cik:modSec})}
 function modSec(){if(!$('#ece').classList.contains('on'))eceSah();EK={};eceSoz('Karakterin kız mı olsun, erkek mi? Sonra profilden değişir.','gul',()=>{const s=$('#ece .sec');s.innerHTML=`<div class="modlar">${['k','e'].map(g=>`<button data-m="${g}"><svg viewBox="60 24 180 170">${doll(defChar(g))}</svg>${g==='k'?'Kız':'Erkek'}</button>`).join('')}</div>`;
  s.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;s.onclick=null;SND.ok();pickMode=S.mode=b.dataset.m;S.ec.onb='kar';CH=defChar(S.mode);S.char=CH;save();eceKapat();cat='ten';openCreate(false);karTip()}})}
 const karTip=()=>icTip('Kendini istediğin gibi yap, adını da yaz. Kararsızsan Rastgele\'ye bas.','gul');
-function karBitti(){icTip('');S.ec.onb='giris';save();if(S.termsOk){openMain();return}arka();girisKonus()}
+function karBitti(){icTip('');S.ec.onb='giris';save();if(S.termsOk){openMain();return}girisKonus()}
 function girisKonus(){const git=()=>{eceKapat();pickMode=S.mode||'k';authMode='kayit';openIntro(2);$('.isub').textContent='Hesabını aç, emeğin kaybolmasın.';$('#aBack').style.display='none'};konus('giris',{sonYazi:'Tamam, yapalım',bit:git,cik:git})}
 function onbBitti(){const e=S.ec;e.onb='bitti';e.st='var';S.tutDone=1;S.lastDay=dayNum();if(e.is>0&&e.sg!==dayNum()){e.sg=dayNum();S.streak=1}skEnsure();e.seen.harita=1;save();setTimeout(()=>{renderAll();ipucu(ILK.harita[0],'kah',14000);isaret('#worldTop .pin[data-i="0"] .halo')},500)}
 
